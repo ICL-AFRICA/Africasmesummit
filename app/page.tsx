@@ -11,36 +11,41 @@ import VenueHoverButton from "@/components/VenueHoverButton";
 import Reveal from "@/components/Reveal";
 import HeroVideo from "@/components/HeroVideo";
 import EdgeMosaic from "@/components/EdgeMosaic";
-import AfricaCutout from "@/components/AfricaCutout";
 import { HEADLINE, HOME_FIGURES, HOST_FIGURE, figure, figureCredit } from "@/lib/africa-data";
 import RoadToTimeline from "@/components/RoadToTimeline";
 import TicketSignupForm from "@/components/TicketSignupForm";
 import {
-  EVENT, FAQ, PARTNERS, PHOTOS, NEXT_SUMMIT, SUMMIT_PHOTOS, VENUE_SHORT,
+  EVENT, FAQ, PARTNERS, PARTNER_LINE, PHOTOS, NEXT_SUMMIT, SUMMIT_PHOTOS, VENUE_SHORT,
   AWARDS_2026, VOICES_2026, COMMITMENTS_2026, PLAN_2026_2030, DATE_LONG,
   TICKETS_2027, EARLY_BIRD_SAVING_2027, usdFromKes, USD_NOTE,
+  KEYNOTES, SPEAKERS, TRACKS, AGENDA, PROGRAMME_URL, PROGRAMME_MOMENTS, HOME_CHAPTERS,
 } from "@/lib/event";
 
 /**
- * The homepage, rebuilt 19 October 2026 around the NEXT summit (2027), from
- * ICL's mock-up. The 2026 summit is over, so this page no longer sells it:
- * the ticket sections, early-bird bars and per-tier booking buttons are gone
- * from the homepage (the 2026 programme lives at /2026/ and its sub-pages),
- * and every ticket button follows the TICKETING_OPEN switch in lib/event.ts.
+ * The homepage, restructured 8 November 2026 as one spoken story, so that
+ * someone can open it in a meeting and talk it through from the top:
  *
- * Order: hero (venue + trailer, Africa cut-out, headline, date, call to
- * action) → four reasons to come → the case → 2026 in review → road to 2027
- * → the summit in pictures → ways to take part → updates sign-up → partners
- * → questions → close.
+ *   01 What, when, where   the trailer, the headline, the date, the venue
+ *   02 Who is behind it    the partner logos, directly under the trailer
+ *   03 Why it matters      the figures, what you take home, proof from 2026
+ *   04 Who is on stage     keynote speakers, then the panel
+ *   05 What happens        the six tracks, how the day runs, the programme PDF
+ *   06 Where               the venue, and last year in the same room
+ *   07 How much            the two ticket prices, and the other ways to take part
+ *   08 When to act         the countdown, the road to 2027, the sign-up form
+ *
+ * then the questions and a close. The words for each chapter's heading live
+ * in HOME_CHAPTERS (lib/event.ts). Every ticket button follows the
+ * TICKETING_OPEN switch. The Africa-map hero is archived in /archive.
  */
 
 /* Section heading: mono eyebrow, then the line. */
-function Head({ eyebrow, children, center = false, dark = false }: {
-  eyebrow: string; children: React.ReactNode; center?: boolean; dark?: boolean;
+function Head({ n, eyebrow, children, center = false, dark = false }: {
+  n?: string; eyebrow: string; children: React.ReactNode; center?: boolean; dark?: boolean;
 }) {
   return (
     <div className={center ? "text-center" : ""}>
-      <p className={`eyebrow mb-5 ${dark ? "text-white" : "text-ink/45"}`}>{eyebrow}</p>
+      <p className={`eyebrow mb-5 ${dark ? "text-white" : "text-ink/45"}`}>{n ? `${n} · ${eyebrow}` : eyebrow}</p>
       <h2 className={`h-lg text-4xl sm:text-5xl lg:text-[3.4rem] ${dark ? "text-white" : "text-ink"} ${center ? "mx-auto max-w-3xl" : "max-w-3xl"}`}>
         {children}
       </h2>
@@ -75,12 +80,9 @@ const VALUE_PROPS = [
   },
 ] as const;
 
-/* The two pictures that play inside the Africa outline in the hero. Portrait
-   dance picture: centred on the jumper, who sits above its middle. */
-const MAP_SLIDES = [
-  { src: "/img/hero/map-lion.webp", ratio: 1, cx: 0.5, cy: 0.48, zoom: 1.14 },
-  { src: "/img/hero/map-dance.webp", ratio: 1392 / 816, cx: 0.5, cy: 0.35, zoom: 1.0 },
-] as const;
+/* Accent for the six track numbers: three of the four brand colours in
+   rotation. Clay is left out on purpose — it is reserved for deadlines. */
+const TRACK_ACCENT = ["bg-marigold text-ink", "bg-indigo text-white", "bg-palm text-ink"] as const;
 
 const TAKE_PART = [
   { href: "/exhibit", title: "Exhibit", body: "Put your product in front of the buyers, investors and government officials in the room." },
@@ -91,6 +93,11 @@ const TAKE_PART = [
 export default function Page() {
   const award = AWARDS_2026[0];
   const voice = VOICES_2026[0];
+  const C = HOME_CHAPTERS;
+  const stageCount = KEYNOTES.length + SPEAKERS.length;
+  // The day's headline moments, looked up in the running order by time so a
+  // re-timed programme can never show a time that no longer exists.
+  const moments = PROGRAMME_MOMENTS.filter((m) => AGENDA.some((a) => a.time === m.time));
   return (
     <>
       <StickyBar mobileOnly />
@@ -100,114 +107,93 @@ export default function Page() {
       <SiteHeader variant="glass" current="/" />
 
       <main>
-        {/* ── Hero: the trailer, full viewport ──────────────────────────
-            Refined 27 October 2026 ("cinematic, premium, immersive"). The
-            glass navigation is position:fixed and out of the flow, so this
-            section is the first thing in the page and the footage starts at
-            the very top edge, behind the panel — no bar, no frame. Layers,
-            back to front: the trailer (muted, looping, poster as fallback); a
-            light navy wash, graded rather than flat; a gradient behind the
-            text; a vignette; the faint gold edge mosaic; then the content.
-            Hierarchy, in order: the headline, the footage, the map, the call
-            to action, the details. */}
-        <section className="relative isolate min-h-[100svh] overflow-hidden bg-ink lg:h-[100svh] lg:min-h-[40rem] lg:max-h-[72rem]">
+        {/* ── 01 · What, when, where: the trailer ───────────────────────
+            The glass navigation is position:fixed and out of the flow, so
+            this section starts at the very top edge. Layers, back to front:
+            the trailer (muted, looping, poster as fallback); a navy wash; a
+            centred darkening behind the text; a vignette; the faint gold
+            edge mosaic; then the content, centred. */}
+        <section className="relative isolate min-h-[100svh] overflow-hidden bg-ink lg:h-[100svh] lg:min-h-[40rem] lg:max-h-[60rem]">
           <HeroVideo cinema />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,12,42,0.5) 0%, rgba(12,14,46,0.3) 40%, rgba(12,14,46,0.4) 100%)" }} />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block" style={{ background: "linear-gradient(90deg, rgba(10,12,40,0.86) 0%, rgba(10,12,40,0.66) 34%, rgba(10,12,40,0.14) 64%, rgba(10,12,40,0) 100%)" }} />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 lg:hidden" style={{ background: "linear-gradient(180deg, rgba(10,12,40,0.5) 0%, rgba(10,12,40,0.68) 100%)" }} />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,12,42,0.6) 0%, rgba(12,14,46,0.5) 45%, rgba(12,14,46,0.62) 100%)" }} />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 55% at 50% 50%, rgba(10,12,40,0.7) 0%, rgba(10,12,40,0.3) 100%)" }} />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 45%, rgba(6,8,30,0) 55%, rgba(6,8,30,0.55) 100%)" }} />
           <EdgeMosaic />
 
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] items-center px-5 pb-12 pt-28 sm:px-8 lg:h-full lg:min-h-0 lg:px-14 lg:pb-10 lg:pt-24 xl:px-20">
-            <div className="grid w-full items-center gap-10 md:grid-cols-2 md:gap-8 lg:gap-12">
-              <div>
-                <p className="hero-rise text-[16px] font-semibold uppercase tracking-[0.2em] text-gold sm:tracking-[0.3em]">
-                  Connect <span aria-hidden="true">•</span> Invest <span aria-hidden="true">•</span> Grow
-                </p>
-                <h1 className="hero-rise hero-serif mt-4 text-[clamp(2.9rem,12vw,4.5rem)] text-white md:text-[clamp(2.6rem,5.6vw,5.75rem)] lg:text-[clamp(3.2rem,6.2vw,6.25rem)]" style={{ ["--d" as string]: "120ms" }}>
-                  <span className="block">Africa SME</span>
-                  <span className="block">Summit <span className="text-gold">{NEXT_SUMMIT.year}</span></span>
-                </h1>
-                <p className="hero-rise mt-6 max-w-[30rem] text-[19px] leading-snug text-white sm:text-[22px]" style={{ ["--d" as string]: "240ms" }}>
-                  {NEXT_SUMMIT.tagline}
-                </p>
-                <p className="hero-rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-[17px] text-white" style={{ ["--d" as string]: "340ms" }}>
-                  <span className="flex items-center gap-3">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-gold">
-                      <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01" />
-                    </svg>
-                    {NEXT_SUMMIT.label}
-                  </span>
-                  <span aria-hidden="true" className="h-6 w-px bg-white"></span>
-                  <span className="flex items-center gap-3">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-gold">
-                      <path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" />
-                    </svg>
-                    {NEXT_SUMMIT.place}
-                  </span>
-                </p>
-                <div className="hero-rise mt-9 flex flex-wrap items-center gap-4" style={{ ["--d" as string]: "440ms" }}>
-                  <TicketBtn tone="gold" className="rounded-full px-8 text-[18px] font-semibold shadow-[0_12px_28px_-12px_rgba(227,164,40,0.9)]" />
-                  <VenueHoverButton
-                    images={SUMMIT_PHOTOS.slice(0, 5).map((p) => ({ src: p.thumb, alt: p.alt }))}
-                    href="/2026"
-                    tag="Recap"
-                    label={String(EVENT.year)}
-                  />
-                </div>
-              </div>
-
-              <div className="hero-map-in relative mx-auto flex w-full max-w-[34rem] flex-col items-center md:max-w-none md:items-end">
-                <AfricaCutout
-                  slides={MAP_SLIDES}
-                  alt="The outline of Africa, with a charging lion and a Maasai jumping dance at sunset shown in turn inside it"
-                  className="h-auto w-full max-w-[26rem] sm:max-w-[30rem] md:max-w-none lg:h-[min(38rem,calc(100svh-15rem))] lg:w-auto xl:mr-6"
-                />
-                <p className="mt-6 text-center font-serif text-[22px] italic leading-tight text-gold md:text-right lg:text-[26px] xl:mr-6" style={{ fontFamily: 'Georgia, "Times New Roman", serif', textShadow: "0 1px 12px rgba(6,8,30,0.9)" }}>
-                  Stronger SMEs. A richer Africa.
-                </p>
-              </div>
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-5xl flex-col items-center justify-center px-5 pb-16 pt-28 text-center sm:px-8 lg:h-full lg:min-h-0 lg:pb-14 lg:pt-24">
+            <p className="hero-rise text-[16px] font-semibold uppercase tracking-[0.2em] text-gold sm:tracking-[0.3em]">
+              Connect <span aria-hidden="true">•</span> Invest <span aria-hidden="true">•</span> Grow
+            </p>
+            <h1 className="hero-rise hero-serif mt-4 text-[clamp(2.9rem,12vw,4.5rem)] text-white md:text-[clamp(3rem,7.4vw,6.5rem)]" style={{ ["--d" as string]: "120ms" }}>
+              <span className="block">Africa SME</span>
+              <span className="block">Summit <span className="text-gold">{NEXT_SUMMIT.year}</span></span>
+            </h1>
+            <p className="hero-rise mt-6 max-w-[34rem] text-[19px] leading-snug text-white sm:text-[22px]" style={{ ["--d" as string]: "240ms" }}>
+              {NEXT_SUMMIT.tagline}
+            </p>
+            <p className="hero-rise mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[17px] text-white" style={{ ["--d" as string]: "340ms" }}>
+              <span className="flex items-center gap-3">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-gold">
+                  <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01" />
+                </svg>
+                {NEXT_SUMMIT.label}
+              </span>
+              <span aria-hidden="true" className="hidden h-6 w-px bg-white sm:block"></span>
+              <span className="flex items-center gap-3">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-gold">
+                  <path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" />
+                </svg>
+                {NEXT_SUMMIT.venue}, {NEXT_SUMMIT.place}
+              </span>
+            </p>
+            <div className="hero-rise mt-9 flex flex-wrap items-center justify-center gap-4" style={{ ["--d" as string]: "440ms" }}>
+              <TicketBtn tone="gold" className="rounded-full px-8 text-[18px] font-semibold" />
+              <VenueHoverButton
+                images={SUMMIT_PHOTOS.slice(0, 5).map((p) => ({ src: p.thumb, alt: p.alt }))}
+                href="/2026"
+                tag="Recap"
+                label={String(EVENT.year)}
+              />
             </div>
           </div>
         </section>
 
-        {/* ── Four benefits: the bright band under the hero ───────────── */}
-        <section aria-label="Why attend" className="bg-paper">
-          <div className="mx-auto grid max-w-[1600px] gap-x-0 gap-y-7 px-5 py-9 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-12 lg:py-8">
-            {VALUE_PROPS.map((v, i) => (
-              <div
-                key={v.title}
-                className={`benefit flex items-center gap-5 lg:flex-col lg:gap-3 lg:px-6 lg:text-center ${i > 0 ? "lg:border-l lg:border-rule" : ""}`}
-              >
-                <span className="benefit-icon flex h-[60px] w-[60px] flex-none items-center justify-center rounded-full border-[1.5px] border-gold text-gold lg:h-[66px] lg:w-[66px]">{v.icon}</span>
-                <div>
-                  <h2 className="h-sm text-[19px] font-semibold text-ink">{v.title}</h2>
-                  <p className="mt-1 text-[16px] leading-snug text-ink/80">{v.body}</p>
-                </div>
-              </div>
-            ))}
+        {/* ── 02 · Who is behind it: partner logos, directly under the trailer ── */}
+        <section id="partners" aria-label="Partners" className="scroll-mt-24 bg-card">
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+            <Reveal className="mx-auto max-w-3xl text-center">
+              <p className="eyebrow mb-4 text-ink/45">{C.who.n} · {C.who.eyebrow}</p>
+              <h2 className="h-lg text-3xl sm:text-4xl">{C.who.title}</h2>
+              <p className="lede mt-4 text-[18px] text-ink/70">{PARTNER_LINE}</p>
+            </Reveal>
+            <ul className="mx-auto mt-10 grid max-w-6xl grid-cols-2 items-center gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+              {PARTNERS.map((p) => (
+                <li key={p.name} className="flex h-24 items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.logo} alt={p.name} width={400} height={192} loading="lazy" decoding="async" className="h-auto w-full max-w-[190px] object-contain" />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* ── The case ─────────────────────────────────────────────────── */}
-        <section id="about" className="scroll-mt-24 bg-card tint-marigold">
-          <div className="mx-auto max-w-[1600px] px-5 py-24 text-center sm:px-8 sm:py-32">
-            <Reveal>
-              <p className="eyebrow mb-6 text-ink/45">Next: {NEXT_SUMMIT.label}</p>
+        {/* ── 03 · Why it matters ──────────────────────────────────────── */}
+        <section id="about" className="scroll-mt-24 border-t border-rule bg-paper tint-marigold">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+            <Reveal className="text-center">
+              <p className="eyebrow mb-6 text-ink/45">{C.why.n} · {C.why.eyebrow}</p>
               <h2 className="h-lg mx-auto max-w-4xl text-4xl sm:text-6xl lg:text-[4.2rem]">
                 {figure(HEADLINE).value} businesses.<br />One of them is yours.
               </h2>
-              <p className="lede mx-auto mt-6 max-w-3xl text-[18px] text-ink/70">
-                {NEXT_SUMMIT.purpose}
-              </p>
+              <p className="lede mx-auto mt-6 max-w-3xl text-[18px] text-ink/70">{C.why.lede}</p>
             </Reveal>
             {/* Every figure below is read from lib/africa-data.ts, with its
                 source and year printed under it. To update one, edit that file. */}
-            <div className="mx-auto mt-12 grid max-w-6xl gap-x-8 gap-y-9 text-left sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mx-auto mt-14 grid max-w-6xl gap-x-8 gap-y-9 text-left sm:grid-cols-2 lg:grid-cols-4">
               {HOME_FIGURES.map((id) => {
                 const f = figure(id);
                 return (
-                  <Reveal key={id} as="div">
+                  <Reveal key={id} as="div" className="border-t-2 border-ink pt-5">
                     <p className="h-lg text-4xl text-ink sm:text-[2.6rem]">{f.value}</p>
                     <p className="mt-2 text-[17px] leading-snug text-ink">{f.label}</p>
                     <p className="mt-3 text-[16px] leading-snug text-ink/70">
@@ -220,125 +206,216 @@ export default function Page() {
                 );
               })}
             </div>
-            <p className="mx-auto mt-9 max-w-3xl text-[16px] leading-snug text-ink/70">
+            <p className="mx-auto mt-9 max-w-6xl text-[16px] leading-snug text-ink/70">
               Host country, for scale: {figure(HOST_FIGURE).value} {figure(HOST_FIGURE).label} in Kenya.{" "}
               <a href={figure(HOST_FIGURE).url} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/40 decoration-1 underline-offset-4 hover:decoration-ink">
                 {figureCredit(figure(HOST_FIGURE))}
               </a>
             </p>
-            <div className="mt-11 flex flex-wrap justify-center gap-3">
-              <TicketBtn />
-              <Btn href="/exhibit" tone="outline" internal>Exhibit</Btn>
-              <Btn href="/partner" tone="outline" internal>Partner with us</Btn>
-            </div>
-            <div className="mt-14 flex justify-center">
-              <Countdown
-                tone="light"
-                target={NEXT_SUMMIT.starts}
-                activeLabel={`Until ${EVENT.name} ${NEXT_SUMMIT.year}`}
-                endedLabel="The summit is under way."
-              />
-            </div>
-            {!NEXT_SUMMIT.dateConfirmed && (
-              <p className="mx-auto mt-5 max-w-md text-[16px] text-ink/70">
-                Counting to the start of {NEXT_SUMMIT.label}. The exact date is still to be announced.
-              </p>
-            )}
-          </div>
-        </section>
 
-        {/* ── 2026 in review ───────────────────────────────────────────── */}
-        <section className="border-t border-rule bg-paper tint-indigo">
-          <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
-            <Reveal>
-              <Head eyebrow={`${EVENT.year} in review`}>The summit happened. This is what came out of it.</Head>
-              <p className="lede mt-6 max-w-2xl text-[18px] text-ink/70">
-                {DATE_LONG}, {EVENT.venue}, {VENUE_SHORT}: an awards stage, five keynote voices and
+            {/* What you take home: the four benefits. */}
+            <div className="mx-auto mt-20 max-w-6xl">
+              <p className="eyebrow mb-6 text-ink/45">What you take home</p>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {VALUE_PROPS.map((v, i) => (
+                  <Reveal key={v.title} delay={i * 70} className="benefit panel-card flex h-full flex-col bg-card p-7">
+                    <span className="benefit-icon flex h-[60px] w-[60px] flex-none items-center justify-center rounded-full border-[1.5px] border-gold text-gold">{v.icon}</span>
+                    <h3 className="h-sm mt-5 text-[20px] font-semibold text-ink">{v.title}</h3>
+                    <p className="mt-2 text-[16px] leading-snug text-ink/80">{v.body}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Proof from 2026. */}
+            <div className="mx-auto mt-20 max-w-6xl">
+              <p className="eyebrow mb-3 text-ink/45">Proof from {EVENT.year}</p>
+              <p className="lede max-w-2xl text-[18px] text-ink/70">
+                {DATE_LONG}, {EVENT.venue}, {VENUE_SHORT}: an awards stage, {KEYNOTES.length} keynote voices and
                 six commitments from county, industry and academia.
               </p>
-            </Reveal>
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
-              <Reveal className="panel-card flex flex-col bg-ink p-7 text-white sm:p-8">
-                <p className="eyebrow text-marigold">{award.place} · Awards</p>
-                <h3 className="h-sm mt-4 text-3xl text-white">{award.brand}</h3>
-                <p className="mt-1 text-[16px] text-white">{award.who}</p>
-                <p className="mt-5 flex-1 text-[16px] leading-relaxed text-white">{award.line}</p>
-                <p className="mt-5 text-[16px] text-white">
-                  Second: {AWARDS_2026[1].brand}. Third: {AWARDS_2026[2].brand}.
-                </p>
-              </Reveal>
-              <Reveal delay={80} className="panel-card flex flex-col bg-ink p-7 text-white sm:p-8">
-                <p className="eyebrow text-marigold">In their words</p>
-                <blockquote className="h-sm mt-4 flex-1 text-2xl leading-snug text-white">
-                  &ldquo;{voice.quote}&rdquo;
-                </blockquote>
-                <p className="mt-6 border-t border-line pt-4 text-[16px] text-white">
-                  <span className="font-semibold">{voice.name}</span><br />{voice.role}
-                </p>
-              </Reveal>
-              <Reveal delay={160} className="panel-card flex flex-col bg-ink p-7 text-white sm:p-8">
-                <p className="eyebrow text-marigold">What was agreed</p>
-                <h3 className="h-sm mt-4 text-3xl text-white">{COMMITMENTS_2026.length} commitments</h3>
-                <ul className="mt-5 flex-1 space-y-3">
-                  {COMMITMENTS_2026.slice(0, 3).map((c) => (
-                    <li key={c.what} className="flex gap-3 text-[16px] leading-snug text-white">
-                      <span aria-hidden="true" className="flex-none text-marigold">✓</span>{c.what}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 text-[16px] text-white">…and {COMMITMENTS_2026.length - 3} more.</p>
-              </Reveal>
-            </div>
-            <div className="mt-10">
-              <Btn href="/2026" internal>Read the full 2026 recap</Btn>
+              <div className="mt-8 grid gap-5 lg:grid-cols-3">
+                <Reveal className="panel-card flex flex-col bg-ink p-7 text-white sm:p-8">
+                  <p className="eyebrow text-marigold">{award.place} · Awards</p>
+                  <h3 className="h-sm mt-4 text-3xl text-white">{award.brand}</h3>
+                  <p className="mt-1 text-[16px] text-white">{award.who}</p>
+                  <p className="mt-5 flex-1 text-[16px] leading-relaxed text-white">{award.line}</p>
+                  <p className="mt-5 text-[16px] text-white">
+                    Second: {AWARDS_2026[1].brand}. Third: {AWARDS_2026[2].brand}.
+                  </p>
+                </Reveal>
+                <Reveal delay={80} className="panel-card flex flex-col bg-ink p-7 text-white sm:p-8">
+                  <p className="eyebrow text-marigold">In their words</p>
+                  <blockquote className="h-sm mt-4 flex-1 text-2xl leading-snug text-white">
+                    &ldquo;{voice.quote}&rdquo;
+                  </blockquote>
+                  <p className="mt-6 border-t border-line pt-4 text-[16px] text-white">
+                    <span className="font-semibold">{voice.name}</span><br />{voice.role}
+                  </p>
+                </Reveal>
+                <Reveal delay={160} className="panel-card flex flex-col bg-ink p-7 text-white sm:p-8">
+                  <p className="eyebrow text-marigold">What was agreed</p>
+                  <h3 className="h-sm mt-4 text-3xl text-white">{COMMITMENTS_2026.length} commitments</h3>
+                  <ul className="mt-5 flex-1 space-y-3">
+                    {COMMITMENTS_2026.slice(0, 3).map((c) => (
+                      <li key={c.what} className="flex gap-3 text-[16px] leading-snug text-white">
+                        <span aria-hidden="true" className="flex-none text-marigold">✓</span>{c.what}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 text-[16px] text-white">…and {COMMITMENTS_2026.length - 3} more.</p>
+                </Reveal>
+              </div>
+              <div className="mt-8">
+                <Btn href="/2026" internal tone="outline">Read the full {EVENT.year} recap</Btn>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ── The road to 2027 ─────────────────────────────────────────── */}
-        <section className="bg-ink tint-palm">
-          <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
+        {/* ── 04 · Who is on stage ─────────────────────────────────────── */}
+        <section id="speakers" className="scroll-mt-24 bg-ink tint-clay">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
             <Reveal>
-              <Head eyebrow="The road to 2027" dark>From this summit to the next.</Head>
-              <p className="lede mt-6 max-w-2xl text-[18px] text-white">
-                {PLAN_2026_2030.name}. {PLAN_2026_2030.aim} {NEXT_SUMMIT.label} is where the plan launches.
-              </p>
+              <Head n={C.speakers.n} eyebrow={`${C.speakers.eyebrow} · ${EVENT.year} line-up`} dark>{C.speakers.title}</Head>
+              <p className="lede mt-6 max-w-2xl text-[18px] text-white">{C.speakers.lede}</p>
             </Reveal>
-            <Reveal className="mt-14"><RoadToTimeline /></Reveal>
+            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+              {KEYNOTES.map((k, i) => (
+                <Reveal key={k.slug} delay={(i % 4) * 70}>
+                  <Link href={`/speakers/#${k.slug}`} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <span className="portrait-tint block aspect-[4/5] overflow-hidden rounded-xl bg-raise">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={k.photo} alt={k.name} loading="lazy" decoding="async" className="portrait h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    </span>
+                    <span className="mt-4 block text-[19px] font-semibold leading-snug text-white">{k.name}</span>
+                    <span className="mt-1 block text-[16px] leading-snug text-white">{k.role}</span>
+                    <span className="block text-[16px] leading-snug text-white">{k.org}</span>
+                  </Link>
+                </Reveal>
+              ))}
+              {/* The eighth tile: the panel speakers, with a way to meet them all. */}
+              <Reveal delay={210}>
+                <Link href="/speakers" className="group flex h-full min-h-[18rem] flex-col justify-between rounded-xl border border-line bg-raise p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                  <span className="flex -space-x-3" aria-hidden="true">
+                    {PHOTOS.speakers.slice(0, 5).map((src) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={src} src={src} alt="" loading="lazy" decoding="async" className="h-12 w-12 rounded-full border-2 border-raise object-cover" />
+                    ))}
+                  </span>
+                  <span>
+                    <span className="h-lg block text-4xl text-white">{SPEAKERS.length}</span>
+                    <span className="mt-2 block text-[18px] leading-snug text-white">panel speakers across the six tracks, from banks and universities to founders.</span>
+                    <span className="btn-glass mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-3 text-[16px] font-medium">
+                      Meet all {stageCount} <span aria-hidden="true" className="text-[12px]">→</span>
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            </div>
           </div>
         </section>
 
-        {/* ── The summit in pictures ───────────────────────────────────── */}
-        <section className="border-t border-line bg-ink">
-          <div className="mx-auto max-w-[1600px] px-5 pb-24 pt-16 sm:px-8 sm:pb-28">
+        {/* ── 05 · What happens: tracks, the day, the programme ─────────── */}
+        <section id="agenda" className="scroll-mt-24 bg-paper tint-indigo">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
             <Reveal>
-              <p className="eyebrow mb-5 text-white">{EVENT.year}, in pictures</p>
+              <Head n={C.programme.n} eyebrow={C.programme.eyebrow}>{C.programme.title}</Head>
+              <p className="lede mt-6 max-w-2xl text-[18px] text-ink/70">{C.programme.lede}</p>
             </Reveal>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
-              {SUMMIT_PHOTOS.slice(0, 6).map((p, i) => (
-                <Reveal key={p.src} delay={i * 50}>
-                  <Link href="/2026" className="block aspect-[3/2] overflow-hidden rounded-xl bg-raise transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.thumb} alt={p.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            {/* Track anchors on /tracks are positional (#track-1…6), so the
+                link is built from the array index, never from a slug. */}
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {TRACKS.map((t, i) => (
+                <Reveal key={t.slug} delay={(i % 3) * 70}>
+                  <Link href={`/tracks/#track-${i + 1}`} className="panel-card block h-full bg-card p-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                    <span className={`inline-flex h-11 w-11 items-center justify-center rounded-full font-mono text-[16px] font-semibold ${TRACK_ACCENT[i % TRACK_ACCENT.length]}`}>{t.n}</span>
+                    <h3 className="h-sm mt-5 text-[22px] font-semibold text-ink">{t.name}</h3>
+                    <p className="mt-3 text-[16px] leading-snug text-ink/80">{t.line}</p>
+                    <p className="mt-5 text-[16px] font-medium text-ink">See the track <span aria-hidden="true">→</span></p>
                   </Link>
                 </Reveal>
               ))}
             </div>
-            <div className="mt-8">
-              <Btn href="/2026" internal tone="onDark">See all {SUMMIT_PHOTOS.length} photos</Btn>
+
+            <div className="mt-16 grid items-start gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+              <Reveal>
+                <h3 className="h-lg text-3xl sm:text-4xl">{C.programme.dayTitle}</h3>
+                <p className="lede mt-3 max-w-xl text-[17px] text-ink/70">{C.programme.dayLede}</p>
+                <ol className="mt-8 border-l-2 border-rule">
+                  {moments.map((m, i) => (
+                    <li key={m.time} className="relative flex items-baseline gap-5 py-3 pl-6">
+                      <span aria-hidden="true" className={`absolute -left-[7px] top-[1.15rem] h-3 w-3 rounded-full ${["bg-marigold", "bg-indigo", "bg-palm"][i % 3]}`} />
+                      <span className="w-14 flex-none font-mono text-[16px] tabular-nums text-ink">{m.time}</span>
+                      <span className="text-[17px] text-ink">{m.label}</span>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+              <Reveal delay={100} className="panel-card bg-card p-8 sm:p-10">
+                <p className="eyebrow text-ink/45">The full programme</p>
+                <p className="h-sm mt-4 text-[24px] leading-snug text-ink">Every session, every facilitator, on one document you can share.</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href={PROGRAMME_URL} download className="btn-navy inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3.5 text-[16px] font-medium">
+                    {C.programme.download} <span aria-hidden="true" className="text-[12px]">↓</span>
+                  </a>
+                  <Btn href="/tracks" internal tone="outline">Explore the tracks</Btn>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        {/* ── Tickets (2027 prices, restored 29 October 2026) ───────────── */}
+        {/* ── 06 · Where ───────────────────────────────────────────────── */}
+        <section id="venue" className="scroll-mt-24 border-t border-rule bg-paper tint-palm">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.2fr]">
+            <Reveal>
+              <Head n={C.where.n} eyebrow={C.where.eyebrow}>{NEXT_SUMMIT.venue}, Nairobi.</Head>
+              <p className="lede mt-6 max-w-lg text-[18px] text-ink/70">
+                The summit returns on {NEXT_SUMMIT.label} to {EVENT.venue}, {EVENT.venueDetail},
+                where the 2026 summit was held.
+              </p>
+            </Reveal>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {PHOTOS.venue.slice(0, 3).map((p, i) => (
+                <Reveal key={p.src} delay={i * 90} className={i === 0 ? "col-span-2" : ""}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" className={`w-full rounded-xl object-cover ${i === 0 ? "aspect-[16/8]" : "aspect-[4/3]"}`} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <div className="bg-ink">
+            <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8">
+              <Reveal>
+                <p className="eyebrow mb-5 text-white">The same room, {EVENT.year}</p>
+              </Reveal>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+                {SUMMIT_PHOTOS.slice(0, 6).map((p, i) => (
+                  <Reveal key={p.src} delay={i * 50}>
+                    <Link href="/2026" className="block aspect-[3/2] overflow-hidden rounded-xl bg-raise transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.thumb} alt={p.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    </Link>
+                  </Reveal>
+                ))}
+              </div>
+              <div className="mt-8">
+                <Btn href="/2026" internal tone="onDark">See all {SUMMIT_PHOTOS.length} photos</Btn>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 07 · How much ────────────────────────────────────────────── */}
         {/* Planned prices only: nothing is on sale yet (TICKETING_OPEN in
-            lib/event.ts), so both buttons go to the updates sign-up. No
-            closing date is shown for the early bird because none has been
-            announced. Prices live in TICKETS_2027. */}
+            lib/event.ts), so both buttons go to the sign-up form. No closing
+            date is shown for the early bird because none has been announced.
+            Prices live in TICKETS_2027. */}
         <section id="tickets" className="scroll-mt-24 bg-paper tint-indigo">
-          <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
             <Reveal className="text-center" as="div">
-              <p className="eyebrow mb-5 text-ink/45">Tickets · {NEXT_SUMMIT.year}</p>
+              <p className="eyebrow mb-5 text-ink/45">{C.price.n} · {C.price.eyebrow} · {NEXT_SUMMIT.year}</p>
               <h2 className="h-lg mx-auto max-w-2xl text-4xl sm:text-5xl">
                 Book early and save KES {EARLY_BIRD_SAVING_2027.toLocaleString("en-US")}
               </h2>
@@ -374,9 +451,7 @@ export default function Page() {
                   <div className="mt-auto pt-9">
                     <Link
                       href={`/?ticket=${t.slug}#updates`}
-                      className={`inline-flex w-full justify-center rounded-lg px-6 py-3.5 text-[16px] font-medium transition-colors ${
-                        t.urgent ? "bg-gold text-ink hover:brightness-110" : "bg-ink text-white hover:bg-raise"
-                      }`}
+                      className={`inline-flex w-full justify-center rounded-lg px-6 py-3.5 text-[16px] font-medium ${t.urgent ? "btn-gold" : "btn-navy"}`}
                     >
                       Choose {t.tier.toLowerCase()}
                     </Link>
@@ -384,107 +459,74 @@ export default function Page() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-8 text-center text-[16px] text-ink/60">
-              {USD_NOTE} Exhibiting or sponsoring?{" "}
-              <Link href="/exhibit" className="underline underline-offset-4 hover:text-ink">Exhibit</Link> ·{" "}
-              <Link href="/partner" className="underline underline-offset-4 hover:text-ink">Partner</Link>.
-            </p>
-          </div>
-        </section>
+            <p className="mt-8 text-center text-[16px] text-ink/60">{USD_NOTE}</p>
 
-        {/* ── Venue ────────────────────────────────────────────────────── */}
-        <section id="venue" className="scroll-mt-24 border-t border-rule bg-paper tint-palm">
-          <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.2fr]">
-            <Reveal>
-              <Head eyebrow="The venue">{NEXT_SUMMIT.venue}, Nairobi.</Head>
-              <p className="lede mt-6 max-w-lg text-[18px] text-ink/70">
-                The summit returns on {NEXT_SUMMIT.label} to {EVENT.venue}, {EVENT.venueDetail},
-                where the 2026 summit was held.
-              </p>
-              <div className="mt-8"><Btn href="/2026" internal tone="outline">See the 2026 summit here</Btn></div>
-            </Reveal>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {PHOTOS.venue.slice(0, 3).map((p, i) => (
-                <Reveal key={p.src} delay={i * 90} className={i === 0 ? "col-span-2" : ""}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" className={`w-full rounded-xl object-cover ${i === 0 ? "aspect-[16/8]" : "aspect-[4/3]"}`} />
-                </Reveal>
-              ))}
+            {/* The other ways to be in the room. */}
+            <div className="mx-auto mt-16 max-w-6xl">
+              <p className="eyebrow mb-5 text-ink/45">Or take part another way</p>
+              <div className="grid gap-4 md:grid-cols-3">
+                {TAKE_PART.map((t, i) => (
+                  <Reveal key={t.href} delay={i * 80}>
+                    <Link href={t.href} className="panel-card block h-full bg-card p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                      <h3 className="h-sm text-[22px] font-semibold text-ink">{t.title} →</h3>
+                      <p className="mt-3 text-[16px] leading-snug text-ink/80">{t.body}</p>
+                    </Link>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ── Take part ────────────────────────────────────────────────── */}
-        <section className="bg-card tint-clay">
-          <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
-            <Reveal><Head eyebrow={`Take part in ${NEXT_SUMMIT.year}`}>Three ways to be in the room.</Head></Reveal>
-            <div className="mt-12 grid gap-5 md:grid-cols-3">
-              {TAKE_PART.map((t, i) => (
-                <Reveal key={t.href} delay={i * 80}>
-                  <Link href={t.href} className="panel-card block h-full bg-ink p-8 text-white transition-colors hover:bg-raise">
-                    <h3 className="h-sm text-3xl text-white">{t.title} →</h3>
-                    <p className="mt-4 text-[16px] leading-relaxed text-white">{t.body}</p>
-                  </Link>
-                </Reveal>
-              ))}
+        {/* ── 08 · When to act ─────────────────────────────────────────── */}
+        <section id="when" className="scroll-mt-24 bg-ink tint-marigold">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+            <Reveal className="text-center">
+              <Head n={C.when.n} eyebrow={C.when.eyebrow} center dark>{C.when.title}</Head>
+              <p className="h-lg mt-8 text-4xl text-gold sm:text-5xl">{NEXT_SUMMIT.label}</p>
+              <p className="mt-2 text-[18px] text-white">{NEXT_SUMMIT.venue}, {NEXT_SUMMIT.place}</p>
+            </Reveal>
+            <div className="mt-10 flex justify-center">
+              <Countdown
+                tone="dark"
+                target={NEXT_SUMMIT.starts}
+                activeLabel={`Until ${EVENT.name} ${NEXT_SUMMIT.year}`}
+                endedLabel="The summit is under way."
+              />
             </div>
-          </div>
-        </section>
+            {!NEXT_SUMMIT.dateConfirmed && (
+              <p className="mx-auto mt-5 max-w-md text-center text-[16px] text-white">
+                Counting to the start of {NEXT_SUMMIT.label}. The exact date is still to be announced.
+              </p>
+            )}
 
-        {/* ── Updates sign-up ──────────────────────────────────────────── */}
-        <section id="updates" className="scroll-mt-24 bg-ink tint-marigold">
-          <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-2">
-            <Reveal>
-              <Head eyebrow="Be first to know" dark>Get {NEXT_SUMMIT.year} updates.</Head>
-              <p className="lede mt-6 max-w-lg text-[18px] text-white">
-                Tell us who you are, pick the tracks you care about and choose a ticket. You will see
-                your price straight away, and an Africa SME Summit associate will reach out to complete
-                your booking. We will also send you the date and tell you when tickets open.
+            <Reveal className="mt-20">
+              <p className="eyebrow mb-4 text-white">The road to {NEXT_SUMMIT.year}</p>
+              <p className="lede max-w-2xl text-[18px] text-white">
+                {PLAN_2026_2030.name}. {PLAN_2026_2030.aim} {NEXT_SUMMIT.label} is where the plan launches.
               </p>
             </Reveal>
-            <Reveal delay={100}>
-              <TicketSignupForm />
-            </Reveal>
-          </div>
-        </section>
+            <Reveal className="mt-12"><RoadToTimeline /></Reveal>
 
-        {/* ── Partners ─────────────────────────────────────────────────── */}
-        <section className="overflow-hidden border-t border-rule bg-card tint-palm">
-          <div className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8">
-            <Reveal>
-              <p className="eyebrow mb-4 text-ink/45">2026 partners</p>
-              <h2 className="h-lg max-w-2xl text-3xl sm:text-4xl">Convened alongside</h2>
-            </Reveal>
-          </div>
-          {/* Full-bleed strip, duplicated once so it loops without a seam
-              (.partner-track in globals.css); the second copy is aria-hidden. */}
-          <div className="relative pb-16 [mask-image:linear-gradient(to_right,transparent,black_64px,black_calc(100%-64px),transparent)]">
-            <div className="partner-track flex w-max items-center gap-16 py-4">
-              {[...PARTNERS, ...PARTNERS].map((p, i) => (
-                <div
-                  key={`${p.name}-${i}`}
-                  className="flex h-24 w-[190px] shrink-0 items-center justify-center"
-                  aria-hidden={i >= PARTNERS.length}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.logo}
-                    alt={i < PARTNERS.length ? p.name : ""}
-                    width={400}
-                    height={192}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-full max-w-[190px]"
-                  />
-                </div>
-              ))}
+            <div id="updates" className="mt-24 grid scroll-mt-24 gap-12 border-t border-line pt-16 lg:grid-cols-2">
+              <Reveal>
+                <Head eyebrow="Register" dark>Register for {NEXT_SUMMIT.year}.</Head>
+                <p className="lede mt-6 max-w-lg text-[18px] text-white">
+                  Tell us who you are, pick the tracks you care about and choose a ticket. You will see
+                  your price straight away, and an Africa SME Summit associate will reach out to complete
+                  your booking. We will also send you the date and tell you when tickets open.
+                </p>
+              </Reveal>
+              <Reveal delay={100}>
+                <TicketSignupForm />
+              </Reveal>
             </div>
           </div>
         </section>
 
         {/* ── FAQ ──────────────────────────────────────────────────────── */}
         <section id="faq" className="bg-paper tint-marigold">
-          <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
             <Reveal><Head eyebrow="Questions">What people ask</Head></Reveal>
             <dl className="mt-14 grid gap-x-16 border-t border-rule sm:grid-cols-2">
               {FAQ.map((f, i) => (
@@ -499,7 +541,7 @@ export default function Page() {
 
         {/* ── Close ────────────────────────────────────────────────────── */}
         <section className="bg-ink tint-clay">
-          <div className="mx-auto max-w-[1600px] px-5 pb-16 pt-24 text-center sm:px-8">
+          <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 text-center sm:px-8">
             <Reveal>
               <h2 className="h-lg mx-auto max-w-3xl text-4xl text-white sm:text-6xl">
                 One day. One room. Bring the business.

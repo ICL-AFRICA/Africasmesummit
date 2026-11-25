@@ -3140,3 +3140,68 @@ export const SEALS_2026 = {
   values: ["Diversity", "Innovation", "Collaboration", "Excellence"],
   charge: ["To live a healthy lifestyle", "To learn and innovate", "To be employable and entrepreneurial", "To be a responsible citizen"],
 } as const;
+
+/**
+ * THE HOMEPAGE NARRATIVE — added 8 November 2026.
+ *
+ * The homepage is written to be talked through, top to bottom, in a meeting:
+ * what, who, why, who is on stage, what happens, where, how much, when. Each
+ * chapter has a number, a question-shaped eyebrow and one sentence. The copy
+ * lives here (CLAUDE.md: all content in lib/event.ts) so the page and the
+ * design note cannot drift apart. The order is fixed by the page itself —
+ * these are only the words.
+ */
+export const HOME_CHAPTERS = {
+  who: {
+    n: "02", eyebrow: "Who is behind it",
+    title: "Convened by I Choose Life – Africa, with the partners who back it.",
+  },
+  why: {
+    n: "03", eyebrow: "Why it matters",
+    lede: "Small businesses are most of Africa's economy and most of its jobs, and most of them cannot reach the capital, markets or skills to grow. The summit exists to close that gap.",
+  },
+  speakers: {
+    n: "04", eyebrow: "Who is on stage",
+    title: "The people you came to meet.",
+    lede: "Ministers and principal secretaries, vice-chancellors, investors and founders, in one room for one day.",
+  },
+  programme: {
+    n: "05", eyebrow: "What happens",
+    title: "Six tracks, one day.",
+    lede: "Pick the tracks that fit your business. Each one ends with something you can act on the next morning.",
+    dayTitle: "How the day runs",
+    dayLede: "The running order from last year's summit, as a guide to the shape of the day.",
+    download: "Download the programme (PDF)",
+  },
+  where: {
+    n: "06", eyebrow: "Where",
+  },
+  price: {
+    n: "07", eyebrow: "How much",
+  },
+  when: {
+    n: "08", eyebrow: "When to act",
+    title: "Register now. Here is what happens next.",
+  },
+} as const;
+
+/** Who is behind it, in one line for the logo strip. */
+export const PARTNER_LINE =
+  "Delivered with government, universities and development partners.";
+
+/**
+ * Eight moments that tell the shape of the day, picked from AGENDA by time.
+ * `time` must match an AGENDA slot: the homepage looks each one up and drops
+ * any that no longer exists, so a re-timed programme can never show a wrong
+ * time. `label` is a short plain-English summary of that slot.
+ */
+export const PROGRAMME_MOMENTS = [
+  { time: "07:30", label: "Arrival and registration" },
+  { time: "08:50", label: "Welcome remarks" },
+  { time: "09:00", label: "Industry and academia on one stage" },
+  { time: "10:30", label: "Launches" },
+  { time: "12:00", label: "Parallel sessions across the tracks" },
+  { time: "15:00", label: "Networking, deal making and exhibition" },
+  { time: "15:45", label: "Africa SME Award ceremony" },
+  { time: "17:00", label: "Closing remarks" },
+] as const;
