@@ -47,7 +47,7 @@ export default function AgendaPreview() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="btn-glow rounded-lg inline-flex items-center gap-3 bg-ink text-white px-6 py-3.5 text-[16px] font-medium hover:bg-raise transition-colors"
+        className="btn-navy rounded-lg inline-flex items-center gap-3 px-6 py-3.5 text-[16px] font-medium"
       >
         {open ? "Hide the programme" : "Expand to see more of the programme"}
         <svg
@@ -96,7 +96,7 @@ export default function AgendaPreview() {
               <a
                 href={PROGRAMME_URL}
                 download
-                className="btn-glow rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium transition-all border border-ink/20 text-ink hover:border-ink"
+                className="btn-outline rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium"
               >
                 Get the full programme (PDF)
                 <span aria-hidden="true" className="text-[12px]">↓</span>

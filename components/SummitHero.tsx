@@ -230,7 +230,7 @@ export default function SummitHero({
           onClick={() => setShowAll((s) => !s)}
           aria-expanded={showAll}
           aria-controls="summit-all-photos"
-          className="btn-glow inline-flex items-center gap-3 rounded-lg border border-white px-6 py-3.5 text-[16px] font-medium text-white transition-colors hover:bg-raise"
+          className="btn-glass inline-flex items-center gap-3 rounded-lg px-6 py-3.5 text-[16px] font-medium"
         >
           {showAll ? "Hide all photos" : `See all ${total} photos`}
           <svg

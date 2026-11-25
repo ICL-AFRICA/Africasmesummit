@@ -223,7 +223,7 @@ export default function Accelerator() {
               <a
                 href={ACCELERATOR_SYLLABUS.url}
                 download
-                className="btn-glow rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium border border-line text-white transition-all hover:border-marigold hover:text-marigold-t"
+                className="btn-glass rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium"
               >
                 {ACCELERATOR_SYLLABUS.label}
                 <span aria-hidden="true" className="text-[12px]">↓</span>

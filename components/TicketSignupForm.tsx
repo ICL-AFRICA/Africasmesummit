@@ -155,7 +155,7 @@ export default function TicketSignupForm() {
       {/* Honeypot — bots fill it, people never see it. */}
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="absolute left-[-9999px]" aria-hidden="true" />
 
-      <button type="submit" disabled={state === "sending"} className="btn-glow rounded-lg bg-gold px-7 py-3.5 text-[16px] font-medium text-ink transition-all hover:brightness-110 disabled:opacity-60">
+      <button type="submit" disabled={state === "sending"} className="btn-gold rounded-lg px-7 py-3.5 text-[16px] font-medium disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Get my ticket price"}
       </button>
       <p className="text-[16px] text-white">An Africa SME Summit associate will reach out to complete your booking. Nothing is charged on this page.</p>

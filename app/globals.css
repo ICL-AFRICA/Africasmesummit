@@ -384,29 +384,72 @@ body {
   .notify-card { animation: none; }
 }
 
-/* ── Buttons: ambient glow ──────────────────────────────────────────────
-   Added 19 September 2026 at ICL's request, sitewide this time rather than
-   scoped to one card: every button and button-styled link gets a slow,
-   low-amplitude pulse of marigold light around its edge — Btn (the one
-   button component every CTA on the site already routes through, per its
-   own comment in components/Btn.tsx), the enquiry form's submit button,
-   the floating ticket popup's two "Book ticket now" buttons, the two PDF
-   download links (brochure and programme), and the floating summit
-   countdown badge. Same shape as .notify-card-glow above — a shadow pulse,
-   nothing that moves or resizes — just generalised into its own class
-   instead of copied per component. Deliberately left off small utility
-   controls (the ticket popup's × dismiss, the cookie-consent buttons, nav
-   toggles): those aren't calls to action, and glowing a consent button in
-   particular would read as a dark pattern rather than a design choice. */
-@keyframes btn-glow {
-  0%, 100% { box-shadow: 0 0 0 rgba(227, 164, 40, 0); }
-  50%      { box-shadow: 0 0 18px 3px rgba(227, 164, 40, 0.5); }
+/* ── Buttons: three glossy tiers ───────────────────────────────────────
+   Replaces the ambient pulse (.btn-glow) of 19 September 2026. Gloss is
+   made of a vertical gradient (light at the top, deeper at the base), a
+   one-pixel inner highlight and a soft contact shadow. Nothing animates
+   by default, nothing pulses, and no button follows the cursor.
+
+   Tier 1  .btn-gold   the one action: Register. Marigold, with a single
+                       diagonal sheen that crosses it on hover/focus only.
+   Tier 2  .btn-navy   everything else that is primary, on paper.
+   Tier 3  .btn-glass  secondary: translucent white with an inset ring on
+                       dark fields (.btn-glass), ink-ringed on paper
+                       (.btn-outline).
+
+   The only glow left on the site is .glow-clay, which is reserved for
+   deadlines, so red still means time is running out. */
+.btn-gold, .btn-navy, .btn-glass, .btn-outline {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease, border-color 180ms ease;
 }
-.btn-glow {
-  animation: btn-glow 2.6s ease-in-out infinite;
+.btn-gold {
+  color: var(--color-ink);
+  background-image: linear-gradient(180deg, #F6C85F 0%, #E3A428 52%, #CB8D14 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(120,70,0,0.28), 0 1px 2px rgba(25,21,57,0.25), 0 10px 22px -12px rgba(203,141,20,0.85);
 }
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.btn-gold:hover, .btn-gold:focus-visible { transform: translateY(-1px); filter: brightness(1.04); }
+.btn-gold:hover::after, .btn-gold:focus-visible::after { opacity: 1; left: 130%; transition: left 650ms ease, opacity 120ms ease; }
+.btn-gold:active { transform: translateY(0); }
+.btn-navy {
+  color: #fff;
+  background-image: linear-gradient(180deg, #34308a 0%, #221d5c 50%, #191539 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.35), 0 1px 2px rgba(25,21,57,0.3), 0 8px 18px -12px rgba(25,21,57,0.9);
+}
+.btn-navy:hover, .btn-navy:focus-visible { transform: translateY(-1px); filter: brightness(1.12); }
+.btn-navy:active { transform: translateY(0); }
+.btn-glass {
+  color: #fff;
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45), inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -14px rgba(0,0,0,0.8);
+}
+.btn-glass:hover, .btn-glass:focus-visible {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.1) 100%);
+  box-shadow: inset 0 0 0 1px rgba(227,164,40,0.9), inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 18px -14px rgba(0,0,0,0.8);
+}
+.btn-outline {
+  color: var(--color-ink);
+  background-image: linear-gradient(180deg, #ffffff 0%, #F3EEE5 100%);
+  box-shadow: inset 0 0 0 1px rgba(25,21,57,0.22), inset 0 1px 0 #fff, 0 6px 14px -10px rgba(25,21,57,0.5);
+}
+.btn-outline:hover, .btn-outline:focus-visible { box-shadow: inset 0 0 0 1px rgba(25,21,57,0.9), inset 0 1px 0 #fff, 0 6px 14px -10px rgba(25,21,57,0.5); }
 @media (prefers-reduced-motion: reduce) {
-  .btn-glow { animation: none; }
+  .btn-gold, .btn-navy, .btn-glass, .btn-outline { transition: none; }
+  .btn-gold::after { display: none; }
+  .btn-gold:hover, .btn-navy:hover { transform: none; }
 }
 
 /* ── Venue name: floating hover ──────────────────────────────────────────
@@ -550,7 +593,7 @@ body {
 /* ── Early bird sold out: clay-red urgency glow ──────────────────────────
    Added 23 September 2026 at ICL's request, on every section that says the
    early bird is gone: the ticket tile on the homepage, the top sticky bar,
-   the floating ticker, and its /press card. Same shape as .btn-glow above,
+   the floating ticker, and its /press card. Same shape as the old marigold pulse,
    just clay red instead of marigold — matching the brand rule that clay is
    reserved for the early-bird deadline specifically, so red only ever means
    time is running out. Box-shadow only, same as the other glows: nothing
@@ -789,39 +832,6 @@ body {
 .tint-clay     { background-image: radial-gradient(ellipse 60% 55% at 6% 96%, color-mix(in srgb, var(--color-clay) 9%, transparent) 0%, transparent 100%); }
 .tint-indigo   { background-image: radial-gradient(ellipse 60% 55% at 92% 4%, color-mix(in srgb, var(--color-indigo) 10%, transparent) 0%, transparent 100%); }
 .tint-palm     { background-image: radial-gradient(ellipse 60% 55% at 6% 96%, color-mix(in srgb, var(--color-palm) 9%, transparent) 0%, transparent 100%); }
-
-/* ── Cursor glow ──────────────────────────────────────────────────────
-   Added 25 September 2026 at ICL's request ("cursor affect on the site as
-   it moves around") — a single soft marigold light, mounted once in the
-   root layout (components/CursorGlow.tsx), that drifts toward the
-   pointer rather than snapping to it. Fixed and pointer-events: none, so
-   it never sits between a visitor and anything clickable; low enough
-   opacity that it reads as ambient light rather than a second cursor.
-   Desktop/mouse only — (hover: hover) and (pointer: fine), same gate
-   .venue-float and .keynote-frame use for their own hover-only touches —
-   there is no pointer to glow around on a phone. */
-.cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 460px;
-  height: 460px;
-  margin-left: -230px;
-  margin-top: -230px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(227, 164, 40, 0.12) 0%, rgba(227, 164, 40, 0) 68%);
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  will-change: transform;
-}
-@media (hover: none), (pointer: coarse) {
-  .cursor-glow { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cursor-glow { display: none; }
-}
 
 /* ── Hero title: fades in word by word on load ──────────────────────────
    Added 25 September 2026 at ICL's request ("Africa SME Summit" fading in

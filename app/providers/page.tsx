@@ -66,14 +66,14 @@ export default function Providers() {
               <a
                 href={SERVICE_PROVIDER_TEMPLATE_URL}
                 download
-                className="btn-glow rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium bg-gold text-ink transition-all hover:brightness-110"
+                className="btn-gold rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium"
               >
                 Download the profile template (DOCX)
                 <span aria-hidden="true" className="text-[12px]">↓</span>
               </a>
               <a
                 href={`mailto:${SERVICE_PROVIDER_EMAIL}?subject=${encodeURIComponent("Service provider profile submission")}&body=${encodeURIComponent("Hi ICL team,\n\nPlease find our completed service-provider profile template attached.\n\nCompany name: \nCategory (from the Providers page): \n\nThanks,")}`}
-                className="btn-glow rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium border border-line text-white transition-all hover:border-marigold hover:text-marigold-t"
+                className="btn-glass rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium"
               >
                 Email your profile
                 <span aria-hidden="true" className="text-[12px]">✉</span>

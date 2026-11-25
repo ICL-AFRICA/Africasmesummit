@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Analytics from "@/components/Analytics";
-import CursorGlow from "@/components/CursorGlow";
 import Splash from "@/components/Splash";
 import { EVENT, NEXT_SUMMIT, FAQ, TICKETING_OPEN, ACTIVE_TICKET, TICKET_PRICE_PLAIN, EARLY_BIRD_ENDS, SHARE_DESCRIPTION } from "@/lib/event";
 import "./globals.css";
@@ -144,8 +143,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Splash />
-        {/* One instance, sitewide — see components/CursorGlow.tsx. */}
-        <CursorGlow />
         {children}
         {/* Consent, and the two trackers behind it. The <noscript> beacons
             that used to sit here are gone on purpose: they fire without

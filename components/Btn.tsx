@@ -11,10 +11,10 @@ import Link from "next/link";
 type Tone = "primary" | "outline" | "onDark" | "gold";
 
 const TONES: Record<Tone, string> = {
-  primary: "bg-ink text-white hover:bg-raise",
-  outline: "border border-ink/20 text-ink hover:border-ink",
-  onDark: "border border-line text-white hover:border-grey",
-  gold: "bg-gold text-ink hover:brightness-110",
+  primary: "btn-navy",
+  outline: "btn-outline",
+  onDark: "btn-glass",
+  gold: "btn-gold",
 };
 
 export default function Btn({
@@ -26,15 +26,13 @@ export default function Btn({
   internal?: boolean;
   className?: string;
 }) {
-  // btn-glow (app/globals.css): a slow marigold pulse on every button in
-  // the system, added 19 September 2026 at ICL's request — one place to
-  // apply it, same as everything else about this component.
+  // Gloss lives in app/globals.css (.btn-gold / .btn-navy / .btn-outline /
+  // .btn-glass). The ambient pulse that used to sit here was removed on 8
+  // November 2026: nothing on a button animates unless it is hovered.
   //
-  // rounded-lg: added 20 September 2026, also at ICL's request — the site
-  // was deliberately sharp-cornered everywhere before this. Every other
-  // button in the system (below) uses the same rounded-lg so the curve
-  // reads as one rule, not a one-off on this component.
-  const cls = `btn-glow rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium transition-all ${TONES[tone]} ${className}`;
+  // rounded-lg: added 20 September 2026 at ICL's request; every button in
+  // the system uses the same curve so it reads as one rule.
+  const cls = `rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium transition-all ${TONES[tone]} ${className}`;
   const arrow = <span aria-hidden="true" className="text-[12px]">{internal ? "→" : "↗"}</span>;
 
   if (internal) {

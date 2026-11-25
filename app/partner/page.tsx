@@ -57,7 +57,7 @@ export default function Partner() {
             <a
               href={PARTNERSHIP_PROPOSAL_URL}
               download
-              className="btn-glow rounded-lg inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium border border-line text-white transition-all hover:border-marigold hover:text-marigold-t"
+              className="btn-glass rounded-lg inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium"
             >
               Download the partnership proposal (PDF)
               <span aria-hidden="true" className="text-[12px]">↓</span>
@@ -112,7 +112,7 @@ export default function Partner() {
                   </ul>
                   <a
                     href={t.tier === "Platinum" ? "#enquire" : BOOKING_ACTION.href}
-                    className="btn-glow rounded-lg mt-7 inline-flex justify-center px-5 py-3 text-[16px] font-medium transition-colors bg-ink text-white hover:bg-raise"
+                    className="btn-navy rounded-lg mt-7 inline-flex justify-center px-5 py-3 text-[16px] font-medium"
                   >
                     {TICKETING_OPEN || t.tier === "Platinum" ? t.cta : "Enquire"}
                   </a>
@@ -163,7 +163,7 @@ export default function Partner() {
               <a
                 href={BROCHURE_URL}
                 download
-                className="btn-glow rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium border border-line text-white transition-all hover:border-marigold hover:text-marigold-t"
+                className="btn-glass rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium"
               >
                 Get the full brochure (PDF)
                 <span aria-hidden="true" className="text-[12px]">↓</span>

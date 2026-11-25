@@ -144,7 +144,7 @@ export default function EnquiryForm({
       <button
         type="submit"
         disabled={state === "sending"}
-        className="btn-glow rounded-lg bg-gold text-ink px-7 py-3.5 text-[16px] font-medium hover:brightness-110 disabled:opacity-60 transition-all"
+        className="btn-gold rounded-lg px-7 py-3.5 text-[16px] font-medium disabled:opacity-60"
       >
         {state === "sending" ? "Sending…" : cta}
       </button>

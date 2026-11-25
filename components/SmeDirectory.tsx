@@ -222,7 +222,7 @@ export default function SmeDirectory() {
               href={c.profile}
               download
               aria-label={`Download ${c.name} company profile (PDF)`}
-              className="btn-glow rounded-lg mt-5 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14px] font-medium border border-line text-white transition-all hover:border-marigold hover:text-marigold-t"
+              className="btn-glass rounded-lg mt-5 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14px] font-medium"
             >
               Download company profile (PDF)
               <span aria-hidden="true" className="text-[12px]">↓</span>

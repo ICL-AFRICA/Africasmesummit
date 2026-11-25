@@ -89,8 +89,7 @@ export default function TicketTicker() {
             </p>
             <a
               href={EVENT.ticketUrl}
-              className="btn-glow rounded-lg ml-auto bg-marigold text-ink px-5 py-3 text-[16px] font-semibold
-                         hover:brightness-105 transition-all"
+              className="btn-gold rounded-lg ml-auto px-5 py-3 text-[16px] font-semibold"
             >
               Book ticket now
             </a>
@@ -145,8 +144,7 @@ export default function TicketTicker() {
 
           <a
             href={EVENT.ticketUrl}
-            className="btn-glow rounded-lg ml-auto bg-marigold text-ink px-5 py-3 text-[16px] font-semibold
-                       hover:brightness-105 transition-all"
+            className="btn-gold rounded-lg ml-auto px-5 py-3 text-[16px] font-semibold"
           >
             Book ticket now
           </a>
