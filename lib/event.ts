@@ -148,6 +148,9 @@ export const NEXT_SUMMIT = {
      in Nairobi; its agenda is African business. The Nairobi County plan launch
      (from the Summit Dispatch Issue 01) stays, as one item in the programme,
      in the last sentence — it is no longer the purpose. */
+  /** The one-sentence version, for the homepage statement. */
+  purposeShort:
+    "Founders, investors, banks, universities and governments in one room in Nairobi, to open markets across borders and close the gap between African SMEs and the capital they need.",
   purpose:
     "Africa SME Summit 2027 brings together the people who build, finance and serve Africa's small and medium businesses — founders, investors, banks, universities and governments — to open markets across borders and close the gap between African SMEs and the capital they need. Nairobi hosts; the agenda is Africa's. The programme also carries the launch of the Nairobi County Entrepreneurship Ecosystem Strengthening Strategic Plan 2026–2030.",
 } as const;

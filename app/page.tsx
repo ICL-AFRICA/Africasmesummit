@@ -105,28 +105,35 @@ export default function Page() {
         </section>
 
         {/* ── The statement ─────────────────────────────────────────────── */}
+        {/* Compact two-column block: the claim and the countdown on the left,
+            the one-sentence purpose and the three actions on the right. */}
         <section className="bg-card tint-marigold">
-          <div className="mx-auto max-w-[1600px] px-5 py-24 text-center sm:px-8 sm:py-32">
+          <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
             <Reveal>
-              <p className="eyebrow mb-6 text-ink/45">One day, {NEXT_SUMMIT.label}</p>
-              <h2 className="h-lg mx-auto max-w-4xl text-4xl sm:text-6xl lg:text-[4.2rem]">
+              <p className="eyebrow mb-4 flex items-center gap-3 text-ink/45">
+                <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-marigold" />
+                One day · {NEXT_SUMMIT.label}
+              </p>
+              <h2 className="h-lg text-4xl sm:text-5xl lg:text-[3.6rem]">
                 {figure(HEADLINE).value} businesses.<br />One of them is yours.
               </h2>
-              <p className="lede mx-auto mt-8 max-w-2xl text-[18px] text-ink/70">{NEXT_SUMMIT.purpose}</p>
+              <div className="mt-7">
+                <Countdown
+                  tone="light"
+                  target={NEXT_SUMMIT.starts}
+                  activeLabel={`Until ${EVENT.name} ${NEXT_SUMMIT.year}`}
+                  endedLabel="The summit is under way."
+                />
+              </div>
             </Reveal>
-            <div className="mt-11 flex flex-wrap justify-center gap-3">
-              <TicketBtn />
-              <Btn href="/exhibit" tone="outline" internal>Exhibit</Btn>
-              <Btn href="/partner" tone="outline" internal>Partner with us</Btn>
-            </div>
-            <div className="mt-14 flex justify-center">
-              <Countdown
-                tone="light"
-                target={NEXT_SUMMIT.starts}
-                activeLabel={`Until ${EVENT.name} ${NEXT_SUMMIT.year}`}
-                endedLabel="The summit is under way."
-              />
-            </div>
+            <Reveal delay={100} className="border-l-2 border-marigold pl-6 sm:pl-8">
+              <p className="lede text-[18px] text-ink/80">{NEXT_SUMMIT.purposeShort}</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <TicketBtn />
+                <Btn href="/exhibit" tone="outline" internal>Exhibit</Btn>
+                <Btn href="/partner" tone="outline" internal>Partner with us</Btn>
+              </div>
+            </Reveal>
           </div>
         </section>
 
