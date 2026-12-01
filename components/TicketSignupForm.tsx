@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COUNTRIES, EVENT, NEXT_SUMMIT, SIGNUP_ENDPOINT, TICKETS_2027, TRACKS, usdFromKes } from "@/lib/event";
+import { COUNTRIES, EVENT, NEXT_SUMMIT, SIGNUP_ENDPOINT, TICKETS_2027, TRACKS, passPrice } from "@/lib/event";
 import { saveToSheet } from "@/lib/submit";
 
 /**
@@ -26,7 +26,7 @@ const input =
 export default function TicketSignupForm() {
   const [ticket, setTicket] = useState<string>(TICKETS_2027[0].slug);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [done, setDone] = useState<{ name: string; email: string; phone: string; tier: string; price: string; usd: string; tracks: string[]; mailto?: boolean } | null>(null);
+  const [done, setDone] = useState<{ name: string; email: string; phone: string; tier: string; price: string; tracks: string[]; mailto?: boolean } | null>(null);
 
   const doneRef = useRef<HTMLDivElement>(null);
 
@@ -35,15 +35,18 @@ export default function TicketSignupForm() {
     if (state === "sent") doneRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [state]);
 
-  // A ticket button elsewhere on the page links here as /?ticket=standard#updates.
+  // A ticket button elsewhere on the page links here as /?ticket=five-day#updates.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("ticket");
     if (t && TICKETS_2027.some((x) => x.slug === t)) setTicket(t);
   }, []);
 
   const chosen = TICKETS_2027.find((t) => t.slug === ticket) ?? TICKETS_2027[0];
-  const priceText = `${chosen.currency} ${chosen.price}`;
-  const usdText = usdFromKes(chosen.price);
+  const price = passPrice(chosen);
+  // Delegate passes: USD for non-Kenyans, KES for Kenyan residents. Student: KES.
+  const priceText = price.kenya ? `${price.main} (${price.kenya} for Kenyan residents)` : price.main;
+  const kesText = price.kenya ?? price.main;
+  const usdText = price.kenya ? price.main : "n/a";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,13 +63,13 @@ export default function TicketSignupForm() {
       "Country": get("country"),
       "Tracks of interest": tracks,
       "Ticket type": chosen.tier,
-      "Checkout price (KES)": priceText,
+      "Checkout price (KES)": kesText,
       "Approx. USD": usdText,
       "Page": window.location.href,
     };
     const summary = {
       name: values["Full name"], email: values["Email"], phone: values["Phone"],
-      tier: chosen.tier, price: priceText, usd: usdText, tracks,
+      tier: chosen.tier, price: priceText, tracks,
     };
 
     if (!SIGNUP_ENDPOINT) {
@@ -90,7 +93,7 @@ export default function TicketSignupForm() {
         <dl className="mt-5 space-y-3 text-[16px] text-white">
           <div>
             <dt className="eyebrow text-white">Your ticket</dt>
-            <dd className="mt-1">{done.tier} — <strong>{done.price}</strong> <span>(≈ {done.usd})</span></dd>
+            <dd className="mt-1">{done.tier} — <strong>{done.price}</strong></dd>
           </div>
           {done.tracks.length > 0 && (
             <div>
@@ -143,12 +146,12 @@ export default function TicketSignupForm() {
           {TICKETS_2027.map((t) => (
             <label key={t.slug} className="flex cursor-pointer items-start gap-3 border border-line px-4 py-3 text-[16px] text-white has-[:checked]:border-gold has-[:checked]:bg-raise">
               <input type="radio" name="ticket" value={t.slug} checked={ticket === t.slug} onChange={() => setTicket(t.slug)} className="mt-1 h-4 w-4 flex-none accent-[#E3A428]" />
-              <span><strong>{t.tier}</strong><br />{t.currency} {t.price}</span>
+              <span><strong>{t.tier}</strong><br />{passPrice(t).main}</span>
             </label>
           ))}
         </div>
         <p className="mt-4 border-l-2 border-gold pl-4 text-[16px] text-white" aria-live="polite">
-          Your checkout price: <strong>{priceText}</strong> (≈ {usdText})
+          Your price: <strong>{priceText}</strong>
         </p>
       </fieldset>
 

@@ -16,7 +16,7 @@ import { HEADLINE, figure } from "@/lib/africa-data";
 import {
   EVENT, VENUE_SHORT, SPEAKERS, TRACKS, PATHS, FAQ, PARTNERS, PHOTOS, REASONS,
   SPEAKER_COUNT_CAP, KEYNOTES, KEYNOTE_SUMMARY, NEXT_SUMMIT, SUMMIT_PHOTOS,
-  TICKETS_2027, EARLY_BIRD_SAVING_2027, usdFromKes, USD_NOTE, programmeSpanLabel,
+  TICKETS_2027, PASS_KES_PER_USD, passPrice, programmeSpanLabel,
 } from "@/lib/event";
 
 /**
@@ -52,6 +52,10 @@ function Head({ eyebrow, children, center = false, dark = false }: {
 /* Track accents: marigold, indigo and palm in rotation. Clay is left out on
    purpose — it is reserved for deadlines. Whole class strings, never built
    with template literals, so Tailwind can see them. */
+/* Pass accents, in rotation: marigold, indigo, palm. Bars and ticks only. */
+const PASS_BAR = ["bg-marigold", "bg-indigo", "bg-palm"] as const;
+const PASS_TICK = ["text-marigold-t", "text-indigo-t", "text-palm-t"] as const;
+
 const TRACK_TEXT = ["text-marigold", "text-indigo", "text-palm", "text-marigold", "text-indigo", "text-palm"] as const;
 const TRACK_HOVER = [
   "border-line hover:border-marigold",
@@ -305,51 +309,54 @@ export default function Page() {
           </div>
         </section>
 
-        {/* ── Tickets: 2027 planned prices ──────────────────────────────── */}
-        {/* Nothing is on sale yet (TICKETING_OPEN in lib/event.ts), so both
-            buttons go to the sign-up form below with the tier preselected.
-            No closing date for the early bird: none has been announced. */}
+        {/* ── Tickets: the confirmed 2027 passes ───────────────────────── */}
+        {/* Nothing is on sale yet (TICKETING_OPEN in lib/event.ts), so each
+            button goes to the sign-up form below with the pass preselected.
+            Prices come from TICKETS_2027; accents rotate, clay is left out. */}
         <section id="tickets" className="scroll-mt-24 bg-paper tint-indigo">
           <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
             <Reveal className="text-center" as="div">
-              <p className="eyebrow mb-5 text-ink/45">Tickets · {NEXT_SUMMIT.year}</p>
+              <p className="eyebrow mb-5 text-ink/45">Passes · {NEXT_SUMMIT.year}</p>
               <h2 className="h-lg mx-auto max-w-2xl text-4xl sm:text-5xl">
-                Book early and save KES {EARLY_BIRD_SAVING_2027.toLocaleString("en-US")}
+                Choose your pass
               </h2>
-              <p className="lede mx-auto mt-6 max-w-xl text-[18px] text-ink/70">
-                Planned delegate prices for {NEXT_SUMMIT.label}. Choose a ticket below and an Africa SME Summit associate will reach out to complete your booking.
+              <p className="lede mx-auto mt-6 max-w-xl text-[18px] text-ink">
+                Delegate prices for {programmeSpanLabel()}. Non-Kenyans pay in USD; Kenyan residents pay in KES.
+                Choose a pass below and an Africa SME Summit associate will reach out to complete your booking.
               </p>
             </Reveal>
-            <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2 lg:gap-8">
-              {TICKETS_2027.map((t, i) => (
-                <Reveal key={t.tier} as="div" delay={i * 90} className={`panel-card flex flex-col p-8 sm:p-10 ${t.urgent ? "bg-ink text-white" : "bg-card"}`}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <p className={`eyebrow ${t.urgent ? "text-marigold" : "text-ink/45"}`}>{t.tier}</p>
-                    <p className={`font-mono text-[12px] font-semibold ${t.urgent ? "text-marigold" : "text-ink/45"}`}>{t.note}</p>
-                  </div>
-                  <p className={`h-lg mt-6 text-5xl ${t.urgent ? "text-white" : "text-ink"}`}>
-                    <span className="mr-2 align-top text-lg font-normal">{t.currency}</span>
-                    {t.price}
-                  </p>
-                  <p className={`mt-2 text-[16px] ${t.urgent ? "text-white" : "text-ink/70"}`}>≈ {usdFromKes(t.price)}</p>
-                  <ul className={`mt-8 space-y-3 border-t pt-6 ${t.urgent ? "border-line" : "border-rule"}`}>
-                    {t.includes.map((inc) => (
-                      <li key={inc} className={`flex gap-3 text-[16px] ${t.urgent ? "text-white" : "text-ink/70"}`}>
-                        <span className={t.urgent ? "text-marigold" : "text-ink/35"}>✓</span>
-                        {inc}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-9">
-                    <Link href={`/?ticket=${t.slug}#updates`} className={`inline-flex w-full justify-center rounded-lg px-6 py-3.5 text-[16px] font-medium ${t.urgent ? "btn-gold" : "btn-navy"}`}>
-                      Choose {t.tier.toLowerCase()}
-                    </Link>
-                  </div>
-                </Reveal>
-              ))}
+            <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3 lg:gap-8">
+              {TICKETS_2027.map((t, i) => {
+                const price = passPrice(t);
+                return (
+                  <Reveal key={t.slug} as="div" delay={i * 90} className="panel-card relative flex flex-col overflow-hidden bg-card p-8 sm:p-10">
+                    <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${PASS_BAR[i % PASS_BAR.length]}`} />
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="eyebrow text-ink/45">{t.tier}</p>
+                    </div>
+                    <p className="h-lg mt-6 text-5xl text-ink">{price.main}</p>
+                    <p className="mt-2 min-h-[1.5rem] text-[16px] text-ink">
+                      {price.kenya ? `${price.kenya} for Kenyan residents` : "Kenya shillings"}
+                    </p>
+                    <ul className="mt-8 space-y-3 border-t border-rule pt-6">
+                      {t.includes.map((inc) => (
+                        <li key={inc} className="flex gap-3 text-[16px] text-ink">
+                          <span aria-hidden="true" className={PASS_TICK[i % PASS_TICK.length]}>✓</span>
+                          {inc}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-9">
+                      <Link href={`/?ticket=${t.slug}#updates`} className={`inline-flex w-full justify-center rounded-lg px-6 py-3.5 text-[16px] font-medium ${i === 1 ? "btn-gold" : "btn-navy"}`}>
+                        Choose {t.tier}
+                      </Link>
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
-            <p className="mt-8 text-center text-[16px] text-ink/60">
-              {USD_NOTE} Exhibiting or sponsoring?{" "}
+            <p className="mt-8 text-center text-[16px] text-ink">
+              Kenyan resident prices are set at KES {PASS_KES_PER_USD} to the dollar. Exhibiting or sponsoring?{" "}
               <Link href="/exhibit" className="underline underline-offset-4 hover:text-ink">Exhibit</Link> ·{" "}
               <Link href="/partner" className="underline underline-offset-4 hover:text-ink">Partner</Link>.
             </p>
