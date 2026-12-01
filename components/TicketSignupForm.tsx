@@ -42,11 +42,10 @@ export default function TicketSignupForm() {
   }, []);
 
   const chosen = TICKETS_2027.find((t) => t.slug === ticket) ?? TICKETS_2027[0];
-  const price = passPrice(chosen);
-  // Delegate passes: USD for non-Kenyans, KES for Kenyan residents. Student: KES.
-  const priceText = price.kenya ? `${price.main} (${price.kenya} for Kenyan residents)` : price.main;
-  const kesText = price.kenya ?? price.main;
-  const usdText = price.kenya ? price.main : "n/a";
+  const priceText = passPrice(chosen);
+  // Sheet columns keep their old names: the dollar price for the delegate passes, KES for the Student pass.
+  const kesText = chosen.usd ? "n/a" : priceText;
+  const usdText = chosen.usd ? priceText : "n/a";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -146,7 +145,7 @@ export default function TicketSignupForm() {
           {TICKETS_2027.map((t) => (
             <label key={t.slug} className="flex cursor-pointer items-start gap-3 border border-line px-4 py-3 text-[16px] text-white has-[:checked]:border-gold has-[:checked]:bg-raise">
               <input type="radio" name="ticket" value={t.slug} checked={ticket === t.slug} onChange={() => setTicket(t.slug)} className="mt-1 h-4 w-4 flex-none accent-[#E3A428]" />
-              <span><strong>{t.tier}</strong><br />{passPrice(t).main}</span>
+              <span><strong>{t.tier}</strong><br />{passPrice(t)}</span>
             </label>
           ))}
         </div>
