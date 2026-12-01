@@ -10,13 +10,13 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import VenueHoverButton from "@/components/VenueHoverButton";
 import Reveal from "@/components/Reveal";
-import AgendaPreview from "@/components/AgendaPreview";
+import Timetable from "@/components/Timetable";
 import TicketSignupForm from "@/components/TicketSignupForm";
 import { HEADLINE, figure } from "@/lib/africa-data";
 import {
   EVENT, VENUE_SHORT, SPEAKERS, TRACKS, PATHS, FAQ, PARTNERS, PHOTOS, REASONS,
   SPEAKER_COUNT_CAP, KEYNOTES, KEYNOTE_SUMMARY, NEXT_SUMMIT, SUMMIT_PHOTOS,
-  TICKETS_2027, EARLY_BIRD_SAVING_2027, usdFromKes, USD_NOTE, PROGRAMME_URL,
+  TICKETS_2027, EARLY_BIRD_SAVING_2027, usdFromKes, USD_NOTE, programmeSpanLabel,
 } from "@/lib/event";
 
 /**
@@ -202,19 +202,21 @@ export default function Page() {
           </div>
         </section>
 
-        {/* ── Agenda ────────────────────────────────────────────────────── */}
-        {/* The running order is last year's (the 2027 programme is not set):
-            it is labelled so, and the PDF is one click away. */}
+        {/* ── Programme ─────────────────────────────────────────────────── */}
+        {/* The approved 2027 timetable: five days, the main summit on the
+            Tuesday. Tabs per day; the approved PDF sits under them. */}
         <section id="agenda" className="scroll-mt-24 bg-card tint-clay">
           <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
-            <Reveal><Head center eyebrow="Last year's running order">How the day runs, hour by hour</Head></Reveal>
+            <Reveal>
+              <Head center eyebrow={`${programmeSpanLabel()} · Nairobi`}>Five days, one main summit</Head>
+              <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-ink">
+                The summit itself is on {NEXT_SUMMIT.label}, at {NEXT_SUMMIT.venue}. The days around it hold
+                sessions on personal development and competitiveness, enterprise visits, and a game drive in
+                Nairobi National Park.
+              </p>
+            </Reveal>
             <Reveal delay={80} className="mt-10">
-              <AgendaPreview />
-              <div className="mt-6 flex justify-center">
-                <a href={PROGRAMME_URL} download className="btn-outline inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3.5 text-[16px] font-medium">
-                  Download the programme (PDF) <span aria-hidden="true" className="text-[12px]">↓</span>
-                </a>
-              </div>
+              <Timetable />
             </Reveal>
           </div>
         </section>

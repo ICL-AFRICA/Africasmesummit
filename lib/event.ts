@@ -213,14 +213,18 @@ export const BOOKING_URL = "/#updates";
 export const BROCHURE_URL = "/brochure/africa-sme-summit-brochure.pdf";
 
 /**
- * The confirmed running order, downloadable below the agenda on the
- * homepage — the same programme AGENDA below is transcribed from
- * ("Africa SME Summit 2026 Programme 13.10.2026", converted to PDF from
- * the Word file ICL supplied), so anyone can carry the whole running
- * order rather than re-scrolling the page. Same static-asset pattern as
- * BROCHURE_URL just above: no server, no download-tracking.
+ * The approved 2027 programme, downloadable from the homepage Programme
+ * section: "Africa SME Summit 2027 Timetable 27.11.2026", the approved
+ * five-day timetable (8–12 March 2027).
+ * TIMETABLE_2027 below is transcribed from this file, and the file stays the
+ * source of truth. Same static-asset pattern as BROCHURE_URL just above:
+ * no server, no download-tracking.
  */
-export const PROGRAMME_URL = "/programme/africa-sme-summit-2026-programme.pdf";
+export const PROGRAMME_URL = "/programme/africa-sme-summit-2027-programme.pdf";
+
+/** Last year's running order (13 October 2026 version) — the PDF that goes
+ *  with AGENDA below, kept for the 2026 record and AgendaPreview. */
+export const PROGRAMME_2026_URL = "/programme/africa-sme-summit-2026-programme.pdf";
 
 /**
  * "Mombasa Road" — everything after the first comma in `venueDetail`
@@ -1306,6 +1310,166 @@ export const AGENDA_SOURCE = "Confirmed programme, published 13 October 2026.";
  */
 export const AGENDA_START = AGENDA[0].time;
 export const AGENDA_END = AGENDA[AGENDA.length - 1].time;
+
+/**
+ * THE 2027 TIMETABLE — five days, 8–12 March 2027, transcribed from the
+ * approved PDF ("Africa SME Summit 2027 Timetable 27.11.2026"). The main
+ * summit is the Tuesday, at Ole Sereni; the other four days are the
+ * surrounding programme.
+ *
+ * Dates are not typed here: each day carries `offset`, its distance in days
+ * from NEXT_SUMMIT.starts (the main-summit day), so moving the summit moves
+ * the whole week and the weekday names follow.
+ *
+ * Times are as printed. Where the PDF draws a session across several rows
+ * the first row is used. The two Tuesday breakout blocks sit between printed
+ * time labels, so they read "Late morning" and "Afternoon" rather than a
+ * minute the PDF does not state. The PDF's 5:00 PM "Departure" bar runs
+ * Tuesday to Thursday here; Friday has its own 2:00 PM departure.
+ *
+ * `kind` only changes how a row looks: "break" rows are quiet, "arrival"
+ * and "departure" are the day's bookends.
+ */
+export type TimetableItem = {
+  time: string;
+  title: string;
+  /** Parallel sessions, listed under the title (the breakout rooms). */
+  list?: readonly string[];
+  kind?: "break" | "arrival" | "departure";
+};
+export type TimetableDay = {
+  id: string;
+  /** Days from NEXT_SUMMIT.starts: Monday −1, Tuesday 0 … Friday +3. */
+  offset: number;
+  /** True for the main summit day — the tab that opens first. */
+  main?: true;
+  items: readonly TimetableItem[];
+};
+
+const T_ARRIVE: TimetableItem = { time: "8:00 AM", title: "Arrivals and registration", kind: "arrival" };
+const T_TEA_AM: TimetableItem = { time: "10:30 AM", title: "Tea break", kind: "break" };
+const T_LUNCH: TimetableItem = { time: "1:00 PM", title: "Lunch break", kind: "break" };
+const T_TEA_PM: TimetableItem = { time: "4:00 PM", title: "Tea break", kind: "break" };
+const T_DEPART: TimetableItem = { time: "5:00 PM", title: "Departure", kind: "departure" };
+
+export const TIMETABLE_2027: readonly TimetableDay[] = [
+  {
+    id: "mon",
+    offset: -1,
+    items: [
+      T_ARRIVE,
+      { time: "8:30 AM", title: "Opening prayers" },
+      { time: "9:00 AM", title: "Personal Development", list: ["Sustainability Competitiveness"] },
+      T_TEA_AM,
+      { time: "11:00 AM", title: "Personal Development", list: ["Sustainability Competitiveness"] },
+      T_LUNCH,
+      { time: "2:00 PM", title: "Personal Development", list: ["Sustainability Competitiveness"] },
+      T_TEA_PM,
+    ],
+  },
+  {
+    id: "tue",
+    offset: 0,
+    main: true,
+    items: [
+      T_ARRIVE,
+      { time: "8:30 AM", title: "National anthem and opening prayer" },
+      { time: "9:00 AM", title: "Introductions and acknowledgements" },
+      { time: "9:10 AM", title: "Sustainable World Corporation vision" },
+      { time: "9:30 AM", title: "Scaling the growth of Africa's SMEs" },
+      { time: "10:00 AM", title: "Keynote address" },
+      { time: "10:15 AM", title: "Launches" },
+      T_TEA_AM,
+      { time: "11:00 AM", title: "Sustainable Business Competitiveness" },
+      {
+        time: "Late morning",
+        title: "Breakout sessions",
+        list: [
+          "Finance, Capital & Investment",
+          "Market acquisition, retention & growth",
+          "Adopting AI and Technology for business growth and efficiency",
+        ],
+      },
+      T_LUNCH,
+      {
+        time: "Afternoon",
+        title: "Breakout sessions",
+        list: [
+          "Industry and Academia collaboration",
+          "Kenya Entrepreneurship Ecosystem strengthening",
+          "Family Business Succession",
+        ],
+      },
+      T_TEA_PM,
+      { time: "4:30 PM", title: "Networking, deal making, pitching, exhibition" },
+      T_DEPART,
+    ],
+  },
+  {
+    id: "wed",
+    offset: 1,
+    items: [
+      T_ARRIVE,
+      { time: "8:30 AM", title: "Opening prayers" },
+      { time: "9:00 AM", title: "ESO visit 1: Manufacturing" },
+      T_TEA_AM,
+      { time: "11:00 AM", title: "ESO visit 2: Agri-Business" },
+      T_LUNCH,
+      { time: "2:00 PM", title: "Visit to Konza Technopolis in Machakos County" },
+      T_TEA_PM,
+      { time: "4:30 PM", title: "Evaluation and feedback" },
+      T_DEPART,
+    ],
+  },
+  {
+    id: "thu",
+    offset: 2,
+    items: [
+      T_ARRIVE,
+      { time: "8:30 AM", title: "Business Development", list: ["Sustainability Competitiveness"] },
+      T_TEA_AM,
+      { time: "11:00 AM", title: "Business Sustainability Competitiveness" },
+      T_LUNCH,
+      { time: "2:00 PM", title: "Business Sustainability Competitiveness" },
+      T_TEA_PM,
+      T_DEPART,
+    ],
+  },
+  {
+    id: "fri",
+    offset: 3,
+    items: [
+      T_ARRIVE,
+      { time: "8:30 AM", title: "Game safari drive at the Nairobi National Park" },
+      { time: "11:00 AM", title: "Shopping at Maasai Market" },
+      { time: "2:00 PM", title: "Departure", kind: "departure" },
+    ],
+  },
+];
+
+/** One programme day's calendar parts, from NEXT_SUMMIT.starts plus the
+ *  day's offset. Fixed to Nairobi time so server and browser agree. */
+export function programmeDay(offset: number) {
+  const d = new Date(Date.parse(NEXT_SUMMIT.starts) + offset * 86_400_000);
+  const f = (o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Nairobi", ...o }).format(d);
+  return {
+    weekday: f({ weekday: "long" }),
+    weekdayShort: f({ weekday: "short" }),
+    day: f({ day: "numeric" }),
+    month: f({ month: "long" }),
+    monthShort: f({ month: "short" }),
+    year: f({ year: "numeric" }),
+  };
+}
+
+/** "8–12 March 2027" — the five-day span, derived from the first and last
+ *  day offsets above, so it cannot drift from the timetable. */
+export function programmeSpanLabel(): string {
+  const first = programmeDay(TIMETABLE_2027[0].offset);
+  const last = programmeDay(TIMETABLE_2027[TIMETABLE_2027.length - 1].offset);
+  return `${first.day}–${last.day} ${last.month} ${last.year}`;
+}
 
 /** Full ISO timestamp for the summit's own countdown (see Countdown.tsx),
  *  built from DATE_ISO and the agenda's own opening time rather than a

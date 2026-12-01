@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AGENDA, AGENDA_SOURCE, PROGRAMME_URL } from "@/lib/event";
+import { AGENDA, AGENDA_SOURCE, PROGRAMME_2026_URL } from "@/lib/event";
 
 /* Same four-colour rotation the full agenda list used to render inline
    with, kept as a dot beside each slot. The quiet slots (arrival, anthem,
@@ -94,7 +94,7 @@ export default function AgendaPreview() {
                 Want every slot and every facilitator? Get the full confirmed programme.
               </p>
               <a
-                href={PROGRAMME_URL}
+                href={PROGRAMME_2026_URL}
                 download
                 className="btn-outline rounded-lg inline-flex items-center gap-2 px-6 py-3.5 text-[16px] font-medium"
               >
