@@ -13,9 +13,9 @@ const ACCENT_DOT = ["bg-indigo", "bg-marigold", "bg-palm", "bg-indigo", "bg-mari
 
 /**
  * The homepage programme block for 2027: five day tabs (Monday 8 to Friday
- * 12 March) over one timetable panel, with the approved PDF beneath. The main
- * summit day (Tuesday, at Ole Sereni) is the tab that opens first, so a
- * visitor lands on the day most of them are coming for.
+ * 12 March) over one timetable panel, with the programme PDF beneath. The
+ * summit day (Wednesday 10 March) is the tab that opens first, marked with a
+ * dot, so a visitor lands on the day most of them are coming for.
  *
  * A real tablist: arrow keys, Home and End move between days; only the
  * selected tab is in the tab order. Everything is rendered for the selected
@@ -88,7 +88,7 @@ export default function Timetable() {
             {dd.weekday} {dd.day} {dd.month} {dd.year}
           </h3>
           <p className="mt-1 text-[16px] font-medium text-ink">
-            {day.main ? `Main summit · ${NEXT_SUMMIT.venue}, Nairobi` : "Programme day"}
+            {day.theme}{day.place ? ` · ${day.place}` : ""}{day.main ? `, ${NEXT_SUMMIT.place.split(",")[0]}` : ""}
           </p>
         </div>
 
@@ -105,6 +105,7 @@ export default function Timetable() {
                 <div className="min-w-0">
                   <span className="block font-mono text-[16px] tabular-nums text-ink sm:hidden">{it.time}</span>
                   <p className={`text-[16px] text-ink ${quiet ? "" : "font-semibold"}`}>{it.title}</p>
+                  {it.note && <p className="mt-0.5 text-[16px] text-ink">{it.note}</p>}
                   {it.list && (
                     <ul className="mt-1.5 space-y-1">
                       {it.list.map((l) => (

@@ -6,7 +6,7 @@ import TicketBtn from "@/components/TicketBtn";
 import Countdown from "@/components/Countdown";
 import Link from "next/link";
 import {
-  EVENT, TICKETING_OPEN, TRACKS, PAPERS_TICKET, DATE_DAY_MONTH,
+  EVENT, TICKETING_OPEN, TRACKS_2026, PAPERS_TICKET, DATE_DAY_MONTH,
   PAPERS_SUBMISSION_DEADLINE, PAPERS_SUBMISSION_LABEL, PAPERS_SUBMISSIONS_OPEN,
   PAPERS_NOTIFY_DATE, PAPERS_NOTIFY_LABEL, PAPERS_NOTIFY_PENDING,
   usdFromKes, USD_NOTE,
@@ -152,7 +152,7 @@ export default function Papers() {
             {PAPERS_SUBMISSIONS_OPEN ? "The six tracks you can submit against" : "The six tracks submissions came in against"}
           </Reveal>
           <div className="grid gap-x-14 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {TRACKS.map((t, i) => (
+            {TRACKS_2026.map((t, i) => (
               <Reveal key={t.n} as="div" delay={Math.min(i, 5) * 70} className="border-t border-line pt-5">
                 <p className="font-mono text-[12px] text-marigold-t mb-3">{t.n}</p>
                 <h3 className="h-sm text-white text-lg">{t.name}</h3>

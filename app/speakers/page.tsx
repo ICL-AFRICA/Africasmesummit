@@ -93,7 +93,7 @@ export default function Speakers() {
           <div className="mx-auto max-w-[1600px] px-5 sm:px-8 pt-16 sm:pt-20">
             <Reveal>
               <p className="eyebrow text-white mb-2">Panel speakers</p>
-              <h2 className="h-sm text-white text-2xl sm:text-3xl">Across the six tracks</h2>
+              <h2 className="h-sm text-white text-2xl sm:text-3xl">Across the tracks</h2>
             </Reveal>
           </div>
           <div className="mx-auto max-w-[1600px] px-5 sm:px-8 py-12 sm:py-16 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">

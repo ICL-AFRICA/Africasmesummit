@@ -4,16 +4,16 @@ import Btn from "@/components/Btn";
 import TicketBtn from "@/components/TicketBtn";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
-import { EVENT, TRACKS, TRACK_EXTRAS, SPEAKERS, PHOTOS, DATE_LONG, DATE_DAY_MONTH } from "@/lib/event";
+import { EVENT, NEXT_SUMMIT, TRACKS, TRACK_EXTRAS, SPEAKERS, PHOTOS } from "@/lib/event";
 
 export const metadata: Metadata = {
-  title: `The six tracks — ${EVENT.name} ${EVENT.year}`,
+  title: `The five tracks — ${EVENT.name} ${NEXT_SUMMIT.year}`,
   description:
-    `The six tracks at the Africa SME Summit, ${DATE_LONG}: finance and capital, market access and cross-border trade, talent and safeguarding, AI adoption, industry-academia collaboration and Kenya's entrepreneurship ecosystem.`,
+    `The five tracks at the Africa SME Summit, ${NEXT_SUMMIT.label}: ${TRACKS.map((t) => t.name).join("; ")}.`,
   alternates: { canonical: "https://africasmesummit.com/tracks" },
 };
 
-/* Colour rotates across the six, the same sequence the homepage uses, so a
+/* Colour rotates across the five, the same sequence the homepage uses, so a
    track keeps its colour between the card you clicked and the section you
    land on. That continuity is the whole point of the anchor link. */
 const ACCENT = ["text-marigold", "text-clay", "text-indigo", "text-palm", "text-marigold", "text-clay"];
@@ -23,14 +23,14 @@ export default function Tracks() {
   return (
     <PageShell
       current="/tracks"
-      eyebrow={`Six tracks · ${DATE_DAY_MONTH}`}
+      eyebrow={`Five tracks · ${NEXT_SUMMIT.label}`}
       title="Pick what your business actually needs"
-      lede="Six parallel sessions after the tea break. You do not have to choose now — but this is what each one is, who it is for, and what you should expect to leave with."
+      lede="Five sessions on summit day, one after another from the tea break to mid-afternoon. This is what each one covers, with more detail added as the programme firms up."
     >
       {TRACKS.map((t, i) => {
         /* Who is on a track is not restated here — it is derived from the
            speakers' own `topic`, so a track cannot claim someone the speaker
-           page does not. Four of the six have nobody confirmed yet, and say
+           page does not. Most tracks have nobody confirmed yet, and say
            nothing rather than "TBC". */
         const extra = TRACK_EXTRAS[t.slug];
         const speaking = SPEAKERS
@@ -43,9 +43,9 @@ export default function Tracks() {
             <div className="mx-auto max-w-[1600px] px-5 sm:px-8 py-14 sm:py-20">
               <Reveal as="div" className="grid gap-10 lg:gap-16 lg:grid-cols-[minmax(0,22rem)_1fr]">
                 <div>
-                  <p className={`font-mono text-[12px] ${ACCENT[i]}`}>{t.n}</p>
+                  <p className={`font-mono text-[12px] ${ACCENT[i]}`}>{t.n} · {t.time}</p>
                   <h2 className="h-lg text-white text-3xl sm:text-4xl mt-4">{t.name}</h2>
-                  <p className="lede mt-4 text-[17px] text-white">{t.line}</p>
+                  {t.line && <p className="lede mt-4 text-[17px] text-white">{t.line}</p>}
                   {t.format && (
                     <p className="mt-6 inline-block border border-line px-3 py-1.5 font-mono text-[12px] text-white">
                       {t.format}
@@ -153,11 +153,11 @@ export default function Tracks() {
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 py-16 sm:py-20">
           <Reveal as="div" className="max-w-2xl">
             <h2 className="h-lg text-white text-3xl sm:text-4xl">
-              One ticket, all six.
+              One ticket, all five.
             </h2>
             <p className="lede mt-5 text-white text-[17px]">
-              The tracks run in parallel, so you pick on the day rather than in
-              advance. <span className="venue-float">{EVENT.venue}</span>, {EVENT.dateLabel}.
+              The tracks run one after another through summit day, so there is nothing to
+              choose in advance. <span className="venue-float">{NEXT_SUMMIT.venue}</span>, {NEXT_SUMMIT.label}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <TicketBtn tone="gold" />

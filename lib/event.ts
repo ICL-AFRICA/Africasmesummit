@@ -136,11 +136,11 @@ export const COUNTRIES = [
  */
 export const NEXT_SUMMIT = {
   year: 2027,
-  label: "9 March 2027",
+  label: "10 March 2027",
   /** True once a day has been announced; until then the label is month-only
    *  and the schema.org start date is left at the month. */
   dateConfirmed: true,
-  starts: "2027-03-09T00:00:00+03:00",
+  starts: "2027-03-10T00:00:00+03:00",
   venue: "Ole Sereni",
   place: "Nairobi, Kenya",
   tagline: "Connecting African businesses, capital, markets and ideas.",
@@ -213,12 +213,14 @@ export const BOOKING_URL = "/#updates";
 export const BROCHURE_URL = "/brochure/africa-sme-summit-brochure.pdf";
 
 /**
- * The approved 2027 programme, downloadable from the homepage Programme
- * section: "Africa SME Summit 2027 Timetable 27.11.2026", the approved
- * five-day timetable (8–12 March 2027).
- * TIMETABLE_2027 below is transcribed from this file, and the file stays the
- * source of truth. Same static-asset pattern as BROCHURE_URL just above:
- * no server, no download-tracking.
+ * The 2027 programme, downloadable from the homepage Programme section:
+ * "SWC 2027 Programme of Events 1.0.1" (received 7 December 2026), which
+ * replaced the 27.11.2026 timetable. TIMETABLE_2027 below is transcribed from
+ * this file, and the file stays the source of truth. Note it is Sustainable
+ * World Corporation-branded, lists ian.wangari@ichooselife.or.ke as the
+ * contact, and carries a "Scan to pay" QR for the USD 695 full-week ticket.
+ * Same static-asset pattern as BROCHURE_URL just above: no server, no
+ * download-tracking.
  */
 export const PROGRAMME_URL = "/programme/africa-sme-summit-2027-programme.pdf";
 
@@ -345,7 +347,7 @@ export const TICKETS = [
 
 /**
  * 2027 PASSES — the confirmed prices, from the "Africa SME Summit 2027
- * Booking Poster v8" (received 1 December 2026). They replace the two KES
+ * Booking Poster" (v8 received 1 December 2026; v9, 2 December). They replace the two KES
  * cards (early bird 9,000 / standard 10,000) set on 29 October 2026; there is
  * no early-bird tier any more. TICKETS above stays as the 2026 record.
  *
@@ -357,11 +359,10 @@ export const TICKETS = [
  * is the figure it carries — do not invent a dollar price for it.
  *
  * Nothing can be bought on the site yet (TICKETING_OPEN): the buttons lead to
- * the sign-up form with the pass preselected. The Student pass can also be
- * paid by Paybill, as on the poster; the bank account numbers on the poster
- * are deliberately not published here.
+ * the sign-up form with the pass preselected. v8 of the poster gave Paybill
+ * 880100 and two bank accounts; v9 drops them ("Book online"), so no payment
+ * details are published on the site.
  */
-export const STUDENT_PAYBILL = "880100";
 const num = (n: number) => n.toLocaleString("en-US");
 type Pass = {
   slug: string;
@@ -396,7 +397,7 @@ export const TICKETS_2027: readonly Pass[] = [
     slug: "student",
     tier: "Student Pass",
     kes: 8000,
-    includes: ["Special rate for students", `Pay via Paybill ${STUDENT_PAYBILL}`],
+    includes: ["Special rate for students", "Book online"],
   },
 ];
 /** The price a pass is quoted at: "USD 76", or "KES 8,000" for the Student pass. */
@@ -550,7 +551,7 @@ export const SPEAKERS = [
     name: "Dr. Henry K. Yatich",
     role: "Principal, College of Graduate Studies and Research",
     org: "Mount Kenya University",
-    topic: "Industry and Academia collaboration",
+    topic: "Industry and Academia Collaboration",
     draft: false,
     bio: [
       "Dr. Henry Yatich is a senior research fellow and the Principal, College of Graduate Studies and Research at Mount Kenya University specializing in research governance and innovation management. He is a Certified Innovation Manager with over 15 years of experience in leading high-impact donor-funded projects, with focus on university-business linkages, employability, and SME growth. He has been recognized for Improving the quality of business education by Association to Advance Collegiate Schools of Business (AACSB) and awarded the Leading EU-AU Research and Innovation Success Story-2024 by Strengthening the Europe-Africa Digital Ecosystem (SEADE) under the ACCESS project 2020-2029.",
@@ -573,7 +574,7 @@ export const SPEAKERS = [
     name: "Dr. Hilda Muteshi",
     role: "Design & Inclusive Business Modeling Expert",
     org: "SUS-AFRIC",
-    topic: "Market access & Cross-border trade",
+    topic: "Markets & Trade",
     draft: false,
     bio: [
       "Dr. Hilda Muteshi is an expert in design and inclusive business modeling, holding a PhD in Business Administration (Marketing) and an MBA in Marketing. With more than 15 years of experience across the private sector and development, including 10 years in cross-sector research and consultancy, she focuses on human-centered and behavioral design, creating inclusive business models and scalable solutions that improve livelihoods, create jobs, and increase income for the Base of the Pyramid, while empowering youth and women economically.",
@@ -648,7 +649,7 @@ export const SPEAKERS = [
     name: "Daniel Huba",
     role: "Head of Markets and Partnership Execution for Growth Segments",
     org: "Mastercard",
-    topic: "Industry and Academia collaboration",
+    topic: "Industry and Academia Collaboration",
     draft: true,
     bio: ["Daniel Huba is Head of Markets and Partnership Execution for Growth Segments at Mastercard."],
   },
@@ -657,7 +658,7 @@ export const SPEAKERS = [
     name: "Duncan Levisohn",
     role: "Associate Professor, Sustainable Enterprise",
     org: "Jönköping International Business School, Jönköping University, Sweden",
-    topic: "Industry and Academia collaboration",
+    topic: "Industry and Academia Collaboration",
     draft: true,
     bio: ["Duncan Levisohn is Associate Professor in Sustainable Enterprise at Jönköping International Business School, Jönköping University, Sweden."],
   },
@@ -666,7 +667,7 @@ export const SPEAKERS = [
     name: "Mr. Eric Nyamwaro",
     role: "Partnerships Advisor",
     org: "STEM Impact Center",
-    topic: "Industry and Academia collaboration",
+    topic: "Industry and Academia Collaboration",
     draft: true,
     bio: ["Eric Nyamwaro is Partnerships Advisor at STEM Impact Center."],
   },
@@ -675,7 +676,7 @@ export const SPEAKERS = [
     name: "Ruth Mawia",
     role: "CEO",
     org: "Koola Waters",
-    topic: "Industry and Academia collaboration",
+    topic: "Industry and Academia Collaboration",
     draft: true,
     bio: ["Ruth Mawia is CEO of Koola Waters."],
   },
@@ -684,7 +685,7 @@ export const SPEAKERS = [
     name: "Kelvin Waihura",
     role: "Director",
     org: "Biztimam Ventures Limited",
-    topic: "Industry and Academia collaboration",
+    topic: "Industry and Academia Collaboration",
     draft: true,
     bio: ["Kelvin Waihura is Director of Biztimam Ventures Limited."],
   },
@@ -780,52 +781,73 @@ const countWordCap = (n: number): string => {
 export const BOOTH_PASSES = { startup: 2, corporate: 4 } as const;
 
 /**
- * The six tracks, and what each one is for.
+ * The 2026 tracks, frozen as the record: the names and numbers the papers
+ * page lists as the tracks 2026 submissions came in against. Not used for
+ * anything live — TRACKS below is the 2027 set.
+ */
+export const TRACKS_2026 = [
+  { n: "01", name: "Finance, Capital & Investment" },
+  { n: "02", name: "Market access & Cross-border trade" },
+  { n: "03", name: "Climate action and sustainability" },
+  { n: "04", name: "Adopting AI and Technology" },
+  { n: "05", name: "Industry and Academia collaboration" },
+  { n: "06", name: "Kenya Entrepreneurship Ecosystem strengthening" },
+] as const;
+
+export type Track = {
+  n: string;
+  slug: string;
+  name: string;
+  /** When it runs on summit day, as the programme prints it. */
+  time: string;
+  line: string;
+  who: string;
+  format: string;
+  outcomes: readonly string[];
+};
+
+/**
+ * The five 2027 tracks, in the order the Wednesday (summit day) programme
+ * runs them. Reset on 7 December 2026 from "SWC 2027 Programme of Events
+ * 1.0.1": the six 2026 tracks became these five. Climate action and sustainability and
+ * Kenya Entrepreneurship Ecosystem strengthening are no longer tracks;
+ * Finance became Sustainable Finance, Market access became Markets & Trade,
+ * AI and Technology became Tech, Green Innovation & Sustainable Business
+ * Competitiveness, and Scale-up Masterclasses + Deal Room is new.
  *
  * `name` is the linking key: a speaker's `topic` matches it exactly, which is
  * how /tracks lists who is on each track without a second copy of that
- * mapping. Change a name here and change the matching topics with it.
+ * mapping. Change a name here and change the matching topics with it. Only
+ * two tracks have speakers attached, because only those two kept the same
+ * subject: Markets & Trade (was Market access & Cross-border trade) and
+ * Industry and Academia Collaboration. The 2026 finance and AI speakers are
+ * not attached to the new Sustainable Finance and Tech tracks, because
+ * nothing says they are speaking on those.
  *
- * `who` / `outcomes` / `format` come from the supplied track copy. Anything
- * that copy marked unconfirmed is simply absent rather than shown as a
- * placeholder — no half-questions in front of a delegate. That is why track
- * 02 carries none of them: its copy described cross-border trade, which is a
- * different subject from the name the running order gives it, so publishing
- * those outcomes here would have described the wrong session.
+ * Copy (`who`, `outcomes`, `format`) is carried only where the subject is the
+ * same as the 2026 track it came from. Sustainable Finance, Tech and Green
+ * Innovation, and Scale-up Masterclasses + Deal Room carry only what the
+ * programme itself says: describing them with copy written for a different
+ * session would promise things nobody has confirmed. They are empty (not
+ * "TBC") until the team supplies it. The /tracks AI use-case block
+ * (TRACK_EXTRAS, keyed "adopting-ai-technology") is therefore no longer shown.
  *
- * The doc also asked for a "preview this track" webinar link on each. None
- * exist yet, so none are rendered.
+ * `/tracks` anchors are positional (#track-1 … #track-5), from this order.
  */
-export const TRACKS = [
+export const TRACKS: readonly Track[] = [
   {
-    n: "01", slug: "finance-capital-investment",
-    name: "Finance, Capital & Investment",
-    line: "Where the money actually is, and what lenders need to see from you.",
-    who: "Business owners ready to raise capital, or fix the finances they already have.",
-    format: "Panel discussion + Q&A",
-    outcomes: [
-      "A clear map of Africa's financing options today — grants, debt, equity, and digital lending — and which one actually fits your stage",
-      "What investors and lenders are really evaluating before they say yes",
-      "The financing mistakes that quietly stall growth-stage businesses, and how to avoid them",
-    ],
+    n: "01", slug: "sustainable-finance",
+    name: "Sustainable Finance",
+    time: "11:00 AM",
+    line: "Green loans, blended finance, investor pitches.",
+    who: "",
+    format: "",
+    outcomes: [],
   },
   {
-    /* Renamed back to its original name on 31 August 2026, and this is the
-       fourth name it has carried. The order was: "Market access &
-       Cross-border trade", then "Market Acquisition, retention & growth"
-       from the 14 August programme, then a reading of "acquisition" as
-       acquiring MARKETS that let the programme's name sit over cross-border
-       copy — and now the plain name again.
-
-       The copy never moved. Every version of it has been about AfCFTA, EAC,
-       export documentation and distributor networks, which is what the name
-       now says on its face. Nothing else in this entry changed.
-
-       If it moves a fifth time: the two speaker `topic` values below have to
-       move with it or /tracks silently lists nobody on this track, and the
-       press release paragraph names it too. */
-    n: "02", slug: "market-access-cross-border-trade",
-    name: "Market access & Cross-border trade",
+    n: "02", slug: "markets-trade",
+    name: "Markets & Trade",
+    time: "12:00 PM",
     line: "Getting your product across a border and into a new market, and building the partners to keep it there.",
     who: "Businesses ready to expand beyond their local market, within Africa and under the African Continental Free Trade Area.",
     format: "Panel discussion + Q&A",
@@ -837,52 +859,20 @@ export const TRACKS = [
     ],
   },
   {
-    /* Renamed from "Talent management" (hiring and safeguarding) on 28
-       September 2026 at ICL's request — see git history for that version.
-       At the time, the 12:00 agenda slot in AGENDA below still read
-       "Talent management" with its original facilitators (Dr. James
-       Nyamu, Prof. Kellen Kiambati), because that reflected the confirmed
-       programme PDF then current, not this array. The 30 September 2026
-       confirmed programme supersedes that: its 12:00 slot now names this
-       track directly, with its own facilitator list unrelated to the old
-       Talent management one — AGENDA below has been updated to match.
-       No SPEAKERS entry points at this topic string (the new facilitators
-       are mostly organisations — Roam Electric, Cooperative Bank of
-       Kenya, Canopy Insurance, ICEA Lion — not named individuals with
-       bios), so nothing else needed to move with either change (contrast
-       the warning on Track 02 above, where two speakers' `topic` values
-       do have to move with any future rename here too, once someone is
-       confirmed for this track). */
-    n: "03", slug: "climate-action-sustainability",
-    name: "Climate action and sustainability",
-    line: "The cost of doing nothing, and the business case for doing something now.",
-    who: "MSMEs whose costs, supply chains or customers are already being shaped by climate risk — energy, water, packaging, weather.",
-    format: "Panel discussion + Q&A",
-    outcomes: [
-      "Practical, low-cost ways to cut energy, water and waste costs that pay for themselves within a year",
-      "What buyers, lenders and export markets are starting to require on sustainability — and how to get ahead of it",
-      "Real examples of African SMEs that turned environmental practice into a market advantage, not just a compliance cost",
-      "Where to find climate financing and green business support already available to MSMEs",
-    ],
+    n: "03", slug: "tech-green-innovation",
+    name: "Tech, Green Innovation & Sustainable Business Competitiveness",
+    time: "2:00 PM",
+    line: "AI, solar, circular economy.",
+    who: "",
+    format: "",
+    outcomes: [],
   },
   {
-    n: "04", slug: "adopting-ai-technology",
-    name: "Adopting AI and Technology",
-    line: "What is worth adopting this year for growth and efficiency, and what is noise.",
-    who: "MSMEs that want AI to save them time and money — not another buzzword.",
-    format: "Demo + panel",
-    outcomes: [
-      "Four specific AI use cases you can try before you leave the room — not theory",
-      "A live demo of at least one tool built for the African MSME context",
-      "Three questions to run any new tool through, so you stop chasing hype and only adopt tools that pay for themselves",
-      "The data protection basics you need before adopting any new tech",
-    ],
-  },
-  {
-    n: "05", slug: "industry-academia-collaboration",
-    name: "Industry and Academia collaboration",
+    n: "04", slug: "industry-academia-collaboration",
+    name: "Industry and Academia Collaboration",
+    time: "2:30 PM",
     line: "Putting a university research team on a problem in your business.",
-    who: "Entrepreneurs, researchers, and institutions ready to turn research into revenue.",
+    who: "Researchers, institutions and entrepreneurs ready to turn research into revenue.",
     format: "Panel discussion",
     outcomes: [
       "How MSMEs can tap into university research, talent pipelines, and innovation hubs",
@@ -892,19 +882,15 @@ export const TRACKS = [
     ],
   },
   {
-    n: "06", slug: "entrepreneurship-ecosystem-strengthening",
-    name: "Kenya Entrepreneurship Ecosystem strengthening",
-    line: "The policy, the funds, and the institutions you should know by name.",
-    who: "MSMEs and stakeholders who want a seat at the table where policy gets made.",
-    format: "Panel discussion",
-    outcomes: [
-      "Who's actually shaping MSME policy right now, and how to reach them",
-      "The real gaps in Kenya's support ecosystem, and what's being done to close them",
-      "How to engage the policy processes that affect your business, instead of just reacting to them",
-      "Where government, private sector, and development partners are — and aren't — coordinating",
-    ],
+    n: "05", slug: "scale-up-deal-room",
+    name: "Scale-up Masterclasses + Deal Room",
+    time: "3:00 PM",
+    line: "",
+    who: "",
+    format: "",
+    outcomes: [],
   },
-] as const;
+];
 
 /**
  * Three buyers, three reasons. The old page spoke to one.
@@ -945,7 +931,7 @@ export const PATHS = [
 export const BENEFITS = [
   { t: "Publish your research", d: "Papers call open to academics and practitioners." },
   { t: "Show what you have built", d: "Innovation Expo and gallery walk for products and services." },
-  { t: "Take the stage", d: "Speaking and panel opportunities across six tracks." },
+  { t: "Take the stage", d: "Speaking and panel opportunities across five tracks." },
   { t: "Get seen after the day", d: "Profile across ICL platforms and newsletters reaching over 10,000." },
   { t: "Meet the universities", d: "Research teams and student groups looking for live business problems." },
   { t: "Meet government", d: "Governments and public agencies in the room." },
@@ -1345,36 +1331,47 @@ export const AGENDA_START = AGENDA[0].time;
 export const AGENDA_END = AGENDA[AGENDA.length - 1].time;
 
 /**
- * THE 2027 TIMETABLE — five days, 8–12 March 2027, transcribed from the
- * approved PDF ("Africa SME Summit 2027 Timetable 27.11.2026"). The main
- * summit is the Tuesday, at Ole Sereni; the other four days are the
- * surrounding programme.
+ * THE 2027 TIMETABLE — five days, 8–12 March 2027, transcribed from
+ * "SWC 2027 Programme of Events 1.0.1" (received 7 December 2026), which
+ * replaces the 27.11.2026 timetable. The summit day is Wednesday 10 March
+ * (NEXT_SUMMIT); Monday and Tuesday are at Woodmere Grand Hotel; Thursday is
+ * industry visits and Friday excursions and departure.
  *
  * Dates are not typed here: each day carries `offset`, its distance in days
- * from NEXT_SUMMIT.starts (the main-summit day), so moving the summit moves
- * the whole week and the weekday names follow.
+ * from NEXT_SUMMIT.starts (the summit day), so moving the summit date moves
+ * the whole week and the weekday names follow — which also means the offsets
+ * must be changed if the five-day span ever moves relative to the summit day.
  *
- * Times are as printed. Where the PDF draws a session across several rows
- * the first row is used. The two Tuesday breakout blocks sit between printed
- * time labels, so they read "Late morning" and "Afternoon" rather than a
- * minute the PDF does not state. The PDF's 5:00 PM "Departure" bar runs
- * Tuesday to Thursday here; Friday has its own 2:00 PM departure.
+ * Times are as printed on a row. Where the PDF draws one session across
+ * several merged rows with its text centred, the session takes the time of
+ * the first row of that block, or "Morning" where the first row belongs to
+ * another line of the same block (opening prayers, then the day's topic). The
+ * PDF's 5:00 PM "Departure" bar runs Tuesday to Thursday here; Monday has no
+ * departure and Friday has its own at 2:00 PM. The 8:00 AM arrivals banner
+ * runs across all five days, Friday included, as printed.
  *
  * `kind` only changes how a row looks: "break" rows are quiet, "arrival"
- * and "departure" are the day's bookends.
+ * and "departure" are the day's bookends. `note` is the programme's own
+ * one-line description under a session; `list` is parallel sub-items.
  */
 export type TimetableItem = {
   time: string;
   title: string;
-  /** Parallel sessions, listed under the title (the breakout rooms). */
+  /** The programme's one-line description of the session. */
+  note?: string;
+  /** Sub-items listed under the title. */
   list?: readonly string[];
   kind?: "break" | "arrival" | "departure";
 };
 export type TimetableDay = {
   id: string;
-  /** Days from NEXT_SUMMIT.starts: Monday −1, Tuesday 0 … Friday +3. */
+  /** Days from NEXT_SUMMIT.starts (Wednesday 10 March): Monday −2 … Friday +2. */
   offset: number;
-  /** True for the main summit day — the tab that opens first. */
+  /** The day's heading in the programme. */
+  theme: string;
+  /** Where it is, where the programme names a place. */
+  place?: string;
+  /** True for the summit day — the tab that opens first. */
   main?: true;
   items: readonly TimetableItem[];
 };
@@ -1384,97 +1381,94 @@ const T_TEA_AM: TimetableItem = { time: "10:30 AM", title: "Tea break", kind: "b
 const T_LUNCH: TimetableItem = { time: "1:00 PM", title: "Lunch break", kind: "break" };
 const T_TEA_PM: TimetableItem = { time: "4:00 PM", title: "Tea break", kind: "break" };
 const T_DEPART: TimetableItem = { time: "5:00 PM", title: "Departure", kind: "departure" };
+const T_PD: TimetableItem = { time: "11:00 AM", title: "Personal Development", list: ["Sustainability"] };
+const T_BSC = (time: string): TimetableItem => ({ time, title: "Business Sustainability Competitiveness" });
 
 export const TIMETABLE_2027: readonly TimetableDay[] = [
   {
     id: "mon",
-    offset: -1,
+    offset: -2,
+    theme: "Personal Development",
+    place: "Woodmere Grand Hotel",
     items: [
       T_ARRIVE,
       { time: "8:30 AM", title: "Opening prayers" },
-      { time: "9:00 AM", title: "Personal Development", list: ["Sustainability Competitiveness"] },
+      { time: "Morning", title: "Personal Development", list: ["Sustainability"] },
       T_TEA_AM,
-      { time: "11:00 AM", title: "Personal Development", list: ["Sustainability Competitiveness"] },
+      T_PD,
       T_LUNCH,
-      { time: "2:00 PM", title: "Personal Development", list: ["Sustainability Competitiveness"] },
+      { ...T_PD, time: "2:00 PM" },
       T_TEA_PM,
     ],
   },
   {
     id: "tue",
-    offset: 0,
-    main: true,
+    offset: -1,
+    theme: "Business Development",
+    place: "Woodmere Grand Hotel",
     items: [
       T_ARRIVE,
-      { time: "8:30 AM", title: "National anthem and opening prayer" },
-      { time: "9:00 AM", title: "Introductions and acknowledgements" },
-      { time: "9:10 AM", title: "Sustainable World Corporation vision" },
-      { time: "9:30 AM", title: "Scaling the growth of Africa's SMEs" },
-      { time: "10:00 AM", title: "Keynote address" },
-      { time: "10:15 AM", title: "Launches" },
+      { time: "8:30 AM", title: "Business Development", list: ["Sustainability Competitiveness"] },
       T_TEA_AM,
-      { time: "11:00 AM", title: "Sustainable Business Competitiveness" },
-      {
-        time: "Late morning",
-        title: "Breakout sessions",
-        list: [
-          "Finance, Capital & Investment",
-          "Market acquisition, retention & growth",
-          "Adopting AI and Technology for business growth and efficiency",
-        ],
-      },
+      T_BSC("11:00 AM"),
       T_LUNCH,
-      {
-        time: "Afternoon",
-        title: "Breakout sessions",
-        list: [
-          "Industry and Academia collaboration",
-          "Kenya Entrepreneurship Ecosystem strengthening",
-          "Family Business Succession",
-        ],
-      },
+      T_BSC("2:00 PM"),
       T_TEA_PM,
-      { time: "4:30 PM", title: "Networking, deal making, pitching, exhibition" },
       T_DEPART,
     ],
   },
   {
     id: "wed",
-    offset: 1,
+    offset: 0,
+    theme: "Main Summit",
+    place: "Emara Ole Sereni",
+    main: true,
     items: [
       T_ARRIVE,
-      { time: "8:30 AM", title: "Opening prayers" },
-      { time: "9:00 AM", title: "ESO visit 1: Manufacturing" },
+      { time: "8:30 AM", title: "National Anthem and Opening Prayer" },
+      { time: "9:00 AM", title: "Introductions and Acknowledgements" },
+      { time: "9:10 AM", title: "Sustainable World Corporation Global" },
+      { time: "9:15 AM", title: "State of African SMEs" },
+      { time: "9:30 AM", title: "Scaling Sustainable SME Growth in Africa" },
+      { time: "10:00 AM", title: "Keynote Address" },
+      { time: "10:15 AM", title: "Launches" },
       T_TEA_AM,
-      { time: "11:00 AM", title: "ESO visit 2: Agri-Business" },
+      { time: "11:00 AM", title: "Sustainable Finance", note: "Green loans, blended finance, investor pitches" },
+      { time: "12:00 PM", title: "Markets & Trade", note: "AfCFTA, export-ready, e-commerce" },
       T_LUNCH,
-      { time: "2:00 PM", title: "Visit to Konza Technopolis in Machakos County" },
+      { time: "2:00 PM", title: "Tech, Green Innovation & Sustainable Business Competitiveness", note: "AI, solar, circular economy" },
+      { time: "2:30 PM", title: "Industry and Academia Collaboration", note: "Researchers, Institutions and Entrepreneurs ready to turn research into revenue" },
+      { time: "3:00 PM", title: "Scale-up Masterclasses + Deal Room" },
       T_TEA_PM,
-      { time: "4:30 PM", title: "Evaluation and feedback" },
+      { time: "4:30 PM", title: "SWC 2027 Winners Awards" },
       T_DEPART,
     ],
   },
   {
     id: "thu",
-    offset: 2,
+    offset: 1,
+    theme: "Industry Visits",
     items: [
       T_ARRIVE,
-      { time: "8:30 AM", title: "Business Development", list: ["Sustainability Competitiveness"] },
+      { time: "8:30 AM", title: "Opening prayers" },
+      { time: "Morning", title: "ESO visit 1", note: "Agribusiness & Manufacturing, Housing & Construction" },
       T_TEA_AM,
-      { time: "11:00 AM", title: "Business Sustainability Competitiveness" },
+      { time: "11:00 AM", title: "ESO visit 2", note: "Financial & Insurance Services & Digital Economy" },
       T_LUNCH,
-      { time: "2:00 PM", title: "Business Sustainability Competitiveness" },
+      { time: "2:00 PM", title: "Visit to Konza Technopolis, Machakos County" },
       T_TEA_PM,
+      { time: "4:30 PM", title: "Evaluation & Feedback" },
       T_DEPART,
     ],
   },
   {
     id: "fri",
-    offset: 3,
+    offset: 2,
+    theme: "Excursions & Departure",
     items: [
       T_ARRIVE,
-      { time: "8:30 AM", title: "Game safari drive at the Nairobi National Park" },
-      { time: "11:00 AM", title: "Shopping at Maasai Market" },
+      { time: "8:30 AM", title: "Game Safari Drive at the Nairobi National Park" },
+      { time: "11:00 AM", title: "Shopping at the Maasai Market" },
       { time: "2:00 PM", title: "Departure", kind: "departure" },
     ],
   },
