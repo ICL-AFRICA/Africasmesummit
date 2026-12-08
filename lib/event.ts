@@ -36,12 +36,15 @@ export const EVENT = {
   venue: "Ole Sereni",
   venueDetail: "Mombasa Road, Nairobi",
   city: "Nairobi, Kenya",
-  /* NO TICKETING PROVIDER YET (28 October 2026): the organisation is
-     reconsidering who sells its tickets, so no provider link may appear on the
-     site. This points at the homepage sign-up. When a provider is chosen, put
-     its event URL here and in BOOKING_URL, then see the checklist on
-     TICKETING_OPEN. */
-  ticketUrl: "/#updates",
+  /* TikoHub, chosen 8 December 2026: the 2027 event's listing, where a
+     registered visitor books and pays. TICKETING_OPEN stays false, so no
+     button on the site links here directly — every "Register" button goes to
+     the sign-up form (/#updates), and the form's confirmation is what sends
+     the person on to this URL (components/TicketSignupForm.tsx). If
+     TICKETING_OPEN is ever flipped, the ticket buttons would skip the form and
+     come straight here: see its checklist. BOOKING_URL is deliberately not
+     set to this, since the listing has no stand or sponsorship options. */
+  ticketUrl: "https://tikohub.com/events/africa-sme-summit-2027",
   /* ONE email address for the whole site. Everything that invites a reply
      uses it: the footer, the contact page, the exhibit and partner pages,
      the privacy page's contact for exercising data rights, and the enquiry
@@ -1507,7 +1510,7 @@ export const SUMMIT_STARTS = `${DATE_ISO}T${AGENDA_START}:00+03:00`;
 
 export const FAQ = [
   { q: `When is the Africa SME Summit ${NEXT_SUMMIT.year}?`, a: `${NEXT_SUMMIT.label}, at ${NEXT_SUMMIT.venue}, ${NEXT_SUMMIT.place}.${NEXT_SUMMIT.dateConfirmed ? "" : " The exact date is not set yet — it will be announced on this site and sent to everyone on the updates list."}` },
-  { q: "Are tickets on sale?", a: TICKETING_OPEN ? "Yes — tickets are on sale now. Use the ticket button on any page." : `Not yet. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPrice(t)}`).join(", ")}. Register and you will be told the moment booking opens.` },
+  { q: "How do I book?", a: TICKETING_OPEN ? "Tickets are on sale now. Use the ticket button on any page." : `Register on this site, and you are sent straight on to TikoHub, our ticketing partner, to choose and pay for your pass. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPrice(t)}`).join(", ")}.` },
   { q: `What is the ${NEXT_SUMMIT.year} summit for?`, a: NEXT_SUMMIT.purpose },
   { q: "What happened in 2026?", a: `The 2026 summit took place on ${DATE_LONG} at ${EVENT.venue}. The recap has the photographs, the award winners, what the speakers said and the six commitments made on the day.` },
   { q: `Can I exhibit, sponsor or speak in ${NEXT_SUMMIT.year}?`, a: "Tell us. Stand, partnership and session enquiries are open now through the exhibit, partner and contact pages, and the team will confirm 2027 terms as the date is fixed." },

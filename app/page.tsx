@@ -321,7 +321,7 @@ export default function Page() {
               </h2>
               <p className="lede mx-auto mt-6 max-w-xl text-[18px] text-ink">
                 Delegate prices for {programmeSpanLabel()}.
-                Choose a pass below and an Africa SME Summit associate will reach out to complete your booking.
+                Choose a pass below and register, then you are taken to TikoHub to book and pay.
               </p>
             </Reveal>
             <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3 lg:gap-8">
@@ -364,9 +364,9 @@ export default function Page() {
             <Reveal>
               <Head eyebrow="Register" dark>Register for {NEXT_SUMMIT.year}.</Head>
               <p className="lede mt-6 max-w-lg text-[18px] text-white">
-                Tell us who you are, pick the tracks you care about and choose a ticket. You will see
-                your price straight away, and an Africa SME Summit associate will reach out to complete
-                your booking. We will also send you the date and tell you when tickets open.
+                Tell us who you are, pick the tracks you care about and choose a pass. You will see
+                your price straight away. Once you register, you are taken to TikoHub, our ticketing
+                partner, to book and pay.
               </p>
             </Reveal>
             <Reveal delay={100}>

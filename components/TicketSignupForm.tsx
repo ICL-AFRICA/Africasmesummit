@@ -8,16 +8,21 @@ import { saveToSheet } from "@/lib/submit";
  * The homepage's ticket sign-up (rebuilt 29 October 2026). Collects full name,
  * phone, email, organisation, country, the summit tracks the person cares
  * about, and the ticket type; shows the checkout price for the ticket chosen,
- * and confirms that an Africa SME Summit associate will be in touch.
+ * and, once the details are saved, sends the person on to the event's TikoHub
+ * listing (EVENT.ticketUrl) to choose a pass and pay.
  *
- * Nothing is charged here: no ticketing provider is chosen yet, so the price is
- * what the associate will quote. Each submission is saved to the Google Sheet
+ * Nothing is charged here: payment happens on TikoHub. The redirect waits a
+ * few seconds, with a button to go now and one to stay, so the confirmation is
+ * read and nobody is moved without warning. TikoHub's page has no way to
+ * preselect a pass, so the person chooses it again there. Each submission is
+ * saved to the Google Sheet
  * behind SIGNUP_ENDPOINT (scripts/google-sheet-signups.gs). While that is not
  * set, the form opens a pre-filled email instead, so no one is ever stuck.
  *
  * Tracks come from TRACKS and prices from TICKETS_2027 (lib/event.ts), so a
  * rename or a price change there reaches this form without editing it.
  */
+const REDIRECT_SECONDS = 6;
 const FORM_NAME = `Ticket sign-up ${NEXT_SUMMIT.year}`;
 
 const input =
@@ -29,11 +34,22 @@ export default function TicketSignupForm() {
   const [done, setDone] = useState<{ name: string; email: string; phone: string; tier: string; price: string; tracks: string[]; mailto?: boolean } | null>(null);
 
   const doneRef = useRef<HTMLDivElement>(null);
+  const [secs, setSecs] = useState(REDIRECT_SECONDS);
+  const [stay, setStay] = useState(false);
 
   // The form is replaced by the confirmation, which is shorter, so bring it back into view.
   useEffect(() => {
     if (state === "sent") doneRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [state]);
+
+  // After a saved sign-up, count down and then go to TikoHub. Not for the
+  // email-fallback path, where the person still has to press send in their mail app.
+  useEffect(() => {
+    if (state !== "sent" || !done || done.mailto || stay) return;
+    if (secs <= 0) { window.location.assign(EVENT.ticketUrl); return; }
+    const id = setTimeout(() => setSecs((n) => n - 1), 1000);
+    return () => clearTimeout(id);
+  }, [state, done, stay, secs]);
 
   // A ticket button elsewhere on the page links here as /?ticket=five-day#updates.
   useEffect(() => {
@@ -101,12 +117,29 @@ export default function TicketSignupForm() {
             </div>
           )}
         </dl>
-        <p className="lede mt-6 text-[16px] text-white">
-          {done.mailto
-            ? <>Your email app has opened with your details ready. Press send to finish — we cannot see them until you do. </>
-            : null}
-          An Africa SME Summit associate will reach out to you on {done.email} or {done.phone} to complete your booking and payment.
-          Nothing has been charged. For anything urgent, call {EVENT.phone[0]}.
+        {done.mailto ? (
+          <p className="lede mt-6 text-[16px] text-white">
+            Your email app has opened with your details ready. Press send to finish — we cannot see them until you do.
+            Then book your pass on TikoHub.
+          </p>
+        ) : (
+          <p className="lede mt-6 text-[16px] text-white">
+            You are registered. Next, choose your pass and pay on TikoHub, our ticketing partner.
+            {!stay && <> Taking you there in <span aria-hidden="true">{secs}</span><span className="sr-only">a few</span> seconds.</>}
+          </p>
+        )}
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a href={EVENT.ticketUrl} className="btn-gold inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-[16px] font-medium">
+            Continue to TikoHub <span aria-hidden="true">→</span>
+          </a>
+          {!done.mailto && !stay && (
+            <button type="button" onClick={() => setStay(true)} className="btn-glass inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-[16px] font-medium">
+              Stay on this page
+            </button>
+          )}
+        </div>
+        <p className="mt-5 text-[16px] text-white">
+          Trouble booking? Call {EVENT.phone[0]} or email {EVENT.email}. Nothing has been charged on this site.
         </p>
       </div>
     );
@@ -158,9 +191,9 @@ export default function TicketSignupForm() {
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="absolute left-[-9999px]" aria-hidden="true" />
 
       <button type="submit" disabled={state === "sending"} className="btn-gold rounded-lg px-7 py-3.5 text-[16px] font-medium disabled:opacity-60">
-        {state === "sending" ? "Sending…" : "Get my ticket price"}
+        {state === "sending" ? "Sending…" : "Register and continue to TikoHub"}
       </button>
-      <p className="text-[16px] text-white">An Africa SME Summit associate will reach out to complete your booking. Nothing is charged on this page.</p>
+      <p className="text-[16px] text-white">After you register, you go straight to TikoHub to choose your pass and pay. Nothing is charged on this page.</p>
 
       {state === "error" && (
         <p role="alert" className="border border-gold bg-raise px-4 py-3 text-[16px] text-white">
