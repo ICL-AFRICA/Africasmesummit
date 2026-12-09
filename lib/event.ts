@@ -354,36 +354,46 @@ export const TICKETS = [
  * cards (early bird 9,000 / standard 10,000) set on 29 October 2026; there is
  * no early-bird tier any more. TICKETS above stays as the 2026 record.
  *
- * The site quotes the delegate passes in US dollars only (1 December 2026, at
- * ICL's request): USD 76 and USD 695. The poster also prints KES 9,500 for
- * the 1 Day pass for Kenyan residents, and a KES figure for the 5 Day pass
- * was worked out at KES 125 to the dollar; neither is shown on the site.
- * The Student Pass has no dollar price on the poster, only KES 8,000, so that
- * is the figure it carries — do not invent a dollar price for it.
+ * Both currencies are shown per pass, as on the poster and the TikoHub
+ * listing ("Non-Kenyans pay in USD · Kenyan residents pay in KES"):
+ * 1 Day USD 76 / KES 9,500; 5 Day USD 695 / KES 86,875; Student KES 8,000.
+ * The KES price of the 1 Day pass is printed on the poster. The 5 Day KES
+ * price is NOT printed anywhere — the poster gives USD only and TikoHub's
+ * "Season pass" showed no price — so it is worked out at ICL's instruction of
+ * KES 125 to the dollar (USD 695 -> KES 86,875); confirm it against what
+ * TikoHub charges. The Student pass has no dollar price on the poster or on
+ * TikoHub, only KES 8,000, so that is all it carries: do not invent one.
+ *
+ * PASS_KES_PER_USD is deliberately separate from KES_PER_USD above: that one
+ * is the market rate behind the approximate dollar figures on the stand and
+ * sponsor prices; this one is the fixed rate ICL set for pass prices (76 x
+ * 125 = the poster's 9,500). Change it together with the poster.
  *
  * Nothing can be bought on the site yet (TICKETING_OPEN): the buttons lead to
  * the sign-up form with the pass preselected. v8 of the poster gave Paybill
  * 880100 and two bank accounts; v9 drops them ("Book online"), so no payment
  * details are published on the site.
  */
+export const PASS_KES_PER_USD = 125;
 const num = (n: number) => n.toLocaleString("en-US");
 type Pass = {
   slug: string;
   tier: string;
-  /** US-dollar price. */
+  /** US-dollar price, for non-Kenyans. Absent where the pass is KES only. */
   usd?: number;
-  /** Kenya-shilling price, only where there is no dollar price. */
-  kes?: number;
+  /** Kenya-shilling price, for Kenyan residents. */
+  kes: number;
   includes: readonly string[];
 };
+const usdPass = (p: Omit<Pass, "kes"> & { usd: number }): Pass => ({ ...p, kes: p.usd * PASS_KES_PER_USD });
 export const TICKETS_2027: readonly Pass[] = [
-  {
+  usdPass({
     slug: "one-day",
     tier: "1 Day Delegate Pass",
     usd: 76,
     includes: ["Africa SME Summit entrance and conference package", "No accommodation"],
-  },
-  {
+  }),
+  usdPass({
     slug: "five-day",
     tier: "5 Day Delegate Pass",
     usd: 695,
@@ -395,7 +405,7 @@ export const TICKETS_2027: readonly Pass[] = [
       "Business Sustainability Competitiveness",
       "Konza Technopolis visit",
     ],
-  },
+  }),
   {
     slug: "student",
     tier: "Student Pass",
@@ -403,9 +413,17 @@ export const TICKETS_2027: readonly Pass[] = [
     includes: ["Special rate for students", "Book online"],
   },
 ];
-/** The price a pass is quoted at: "USD 76", or "KES 8,000" for the Student pass. */
-export function passPrice(t: Pass): string {
-  return t.usd ? `USD ${num(t.usd)}` : `KES ${num(t.kes ?? 0)}`;
+/** The price a pass is quoted at: main is "USD 76" (or "KES 8,000" for the
+ *  Student pass), kenya is "KES 9,500" where there is a dollar price too. */
+export function passPrice(t: Pass): { main: string; kenya?: string } {
+  return t.usd
+    ? { main: `USD ${num(t.usd)}`, kenya: `KES ${num(t.kes)}` }
+    : { main: `KES ${num(t.kes)}` };
+}
+/** One-line text for prose: "USD 76 (KES 9,500 for Kenyan residents)". */
+export function passPriceText(t: Pass): string {
+  const p = passPrice(t);
+  return p.kenya ? `${p.main} (${p.kenya} for Kenyan residents)` : p.main;
 }
 
 /**
@@ -1510,7 +1528,7 @@ export const SUMMIT_STARTS = `${DATE_ISO}T${AGENDA_START}:00+03:00`;
 
 export const FAQ = [
   { q: `When is the Africa SME Summit ${NEXT_SUMMIT.year}?`, a: `${NEXT_SUMMIT.label}, at ${NEXT_SUMMIT.venue}, ${NEXT_SUMMIT.place}.${NEXT_SUMMIT.dateConfirmed ? "" : " The exact date is not set yet — it will be announced on this site and sent to everyone on the updates list."}` },
-  { q: "How do I book?", a: TICKETING_OPEN ? "Tickets are on sale now. Use the ticket button on any page." : `Register on this site, and you are sent straight on to TikoHub, our ticketing partner, to choose and pay for your pass. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPrice(t)}`).join(", ")}.` },
+  { q: "How do I book?", a: TICKETING_OPEN ? "Tickets are on sale now. Use the ticket button on any page." : `Register on this site, and you are sent straight on to TikoHub, our ticketing partner, to choose and pay for your pass. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPriceText(t)}`).join(", ")}. Non-Kenyans pay in USD and Kenyan residents in KES.` },
   { q: `What is the ${NEXT_SUMMIT.year} summit for?`, a: NEXT_SUMMIT.purpose },
   { q: "What happened in 2026?", a: `The 2026 summit took place on ${DATE_LONG} at ${EVENT.venue}. The recap has the photographs, the award winners, what the speakers said and the six commitments made on the day.` },
   { q: `Can I exhibit, sponsor or speak in ${NEXT_SUMMIT.year}?`, a: "Tell us. Stand, partnership and session enquiries are open now through the exhibit, partner and contact pages, and the team will confirm 2027 terms as the date is fixed." },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COUNTRIES, EVENT, NEXT_SUMMIT, SIGNUP_ENDPOINT, TICKETS_2027, TRACKS, passPrice } from "@/lib/event";
+import { COUNTRIES, EVENT, NEXT_SUMMIT, SIGNUP_ENDPOINT, TICKETS_2027, TRACKS, passPrice, passPriceText } from "@/lib/event";
 import { saveToSheet } from "@/lib/submit";
 
 /**
@@ -58,10 +58,11 @@ export default function TicketSignupForm() {
   }, []);
 
   const chosen = TICKETS_2027.find((t) => t.slug === ticket) ?? TICKETS_2027[0];
-  const priceText = passPrice(chosen);
-  // Sheet columns keep their old names: the dollar price for the delegate passes, KES for the Student pass.
-  const kesText = chosen.usd ? "n/a" : priceText;
-  const usdText = chosen.usd ? priceText : "n/a";
+  const price = passPrice(chosen);
+  // Delegate passes: USD for non-Kenyans, KES for Kenyan residents. Student: KES.
+  const priceText = passPriceText(chosen);
+  const kesText = price.kenya ?? price.main;
+  const usdText = chosen.usd ? price.main : "n/a";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -178,7 +179,7 @@ export default function TicketSignupForm() {
           {TICKETS_2027.map((t) => (
             <label key={t.slug} className="flex cursor-pointer items-start gap-3 border border-line px-4 py-3 text-[16px] text-white has-[:checked]:border-gold has-[:checked]:bg-raise">
               <input type="radio" name="ticket" value={t.slug} checked={ticket === t.slug} onChange={() => setTicket(t.slug)} className="mt-1 h-4 w-4 flex-none accent-[#E3A428]" />
-              <span><strong>{t.tier}</strong><br />{passPrice(t)}</span>
+              <span><strong>{t.tier}</strong><br />{passPriceText(t)}</span>
             </label>
           ))}
         </div>

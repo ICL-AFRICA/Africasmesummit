@@ -320,7 +320,7 @@ export default function Page() {
                 Choose your pass
               </h2>
               <p className="lede mx-auto mt-6 max-w-xl text-[18px] text-ink">
-                Delegate prices for {programmeSpanLabel()}.
+                Delegate prices for {programmeSpanLabel()}. Non-Kenyans pay in USD; Kenyan residents pay in KES.
                 Choose a pass below and register, then you are taken to TikoHub to book and pay.
               </p>
             </Reveal>
@@ -332,7 +332,8 @@ export default function Page() {
                     <div className="flex items-baseline justify-between gap-4">
                       <p className="eyebrow text-ink/45">{t.tier}</p>
                     </div>
-                    <p className="h-lg mt-6 text-5xl text-ink">{passPrice(t)}</p>
+                    <p className="h-lg mt-6 text-5xl text-ink">{passPrice(t).main}</p>
+                    <p className="mt-2 min-h-[1.75rem] text-xl font-semibold text-ink">{passPrice(t).kenya ?? ""}</p>
                     <ul className="mt-8 space-y-3 border-t border-rule pt-6">
                       {t.includes.map((inc) => (
                         <li key={inc} className="flex gap-3 text-[16px] text-ink">
