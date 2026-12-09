@@ -354,27 +354,21 @@ export const TICKETS = [
  * cards (early bird 9,000 / standard 10,000) set on 29 October 2026; there is
  * no early-bird tier any more. TICKETS above stays as the 2026 record.
  *
- * Both currencies are shown per pass, as on the poster and the TikoHub
+ * Both currencies are shown per pass, matching the poster and the TikoHub
  * listing ("Non-Kenyans pay in USD · Kenyan residents pay in KES"):
- * 1 Day USD 76 / KES 9,500; 5 Day USD 695 / KES 86,875; Student KES 8,000.
- * The KES price of the 1 Day pass is printed on the poster. The 5 Day KES
- * price is NOT printed anywhere — the poster gives USD only and TikoHub's
- * "Season pass" showed no price — so it is worked out at ICL's instruction of
- * KES 125 to the dollar (USD 695 -> KES 86,875); confirm it against what
- * TikoHub charges. The Student pass has no dollar price on the poster or on
- * TikoHub, only KES 8,000, so that is all it carries: do not invent one.
- *
- * PASS_KES_PER_USD is deliberately separate from KES_PER_USD above: that one
- * is the market rate behind the approximate dollar figures on the stand and
- * sponsor prices; this one is the fixed rate ICL set for pass prices (76 x
- * 125 = the poster's 9,500). Change it together with the poster.
+ * 1 Day USD 76 / KES 9,500; 5 Day USD 695 / KES 90,500; Student KES 8,000.
+ * The KES figures are typed, not derived from a rate: TikoHub's 5 Day
+ * "Seasonal Pass" is KES 90,500 (checked 9 December 2026), which is not USD
+ * 695 at the 125 that gives the 1 Day pass its 9,500. If a price changes,
+ * change it here and on TikoHub together. The Student pass has no dollar
+ * price on the poster or on TikoHub, only KES 8,000 (TikoHub names it
+ * "1 Day Student Pass"), so that is all it carries: do not invent one.
  *
  * Nothing can be bought on the site yet (TICKETING_OPEN): the buttons lead to
  * the sign-up form with the pass preselected. v8 of the poster gave Paybill
  * 880100 and two bank accounts; v9 drops them ("Book online"), so no payment
  * details are published on the site.
  */
-export const PASS_KES_PER_USD = 125;
 const num = (n: number) => n.toLocaleString("en-US");
 type Pass = {
   slug: string;
@@ -385,18 +379,19 @@ type Pass = {
   kes: number;
   includes: readonly string[];
 };
-const usdPass = (p: Omit<Pass, "kes"> & { usd: number }): Pass => ({ ...p, kes: p.usd * PASS_KES_PER_USD });
 export const TICKETS_2027: readonly Pass[] = [
-  usdPass({
+  {
     slug: "one-day",
     tier: "1 Day Delegate Pass",
     usd: 76,
+    kes: 9500,
     includes: ["Africa SME Summit entrance and conference package", "No accommodation"],
-  }),
-  usdPass({
+  },
+  {
     slug: "five-day",
     tier: "5 Day Delegate Pass",
     usd: 695,
+    kes: 90500,
     includes: [
       "Conference package",
       "Half-board accommodation",
@@ -405,7 +400,7 @@ export const TICKETS_2027: readonly Pass[] = [
       "Business Sustainability Competitiveness",
       "Konza Technopolis visit",
     ],
-  }),
+  },
   {
     slug: "student",
     tier: "Student Pass",
