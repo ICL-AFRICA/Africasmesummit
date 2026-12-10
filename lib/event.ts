@@ -1558,6 +1558,7 @@ export const PARTNERS = [
   { name: "Mount Kenya University",        logo: "/img/partners/mount-kenya-university.webp" },
   { name: "ASSEK",                         logo: "/img/partners/assek.webp" },
   { name: "Zetech University",             logo: "/img/partners/zetech-university.webp" },
+  { name: "JuaPath",                       logo: "/img/partners/juapath.webp" },
 ] as const;
 
 /**

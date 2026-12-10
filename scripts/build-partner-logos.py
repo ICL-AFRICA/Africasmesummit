@@ -56,6 +56,8 @@ FILES = {
     # 1224x1193 with real alpha, replacing a 362x552 JPEG that was already at
     # its native resolution and soft on retina. README asked for exactly this.
     "zetech-university":              "Zetech University Logo_Vert RGB (5).png",
+    # Supplied by JuaPath, 716x241 with real alpha, so no knockout needed.
+    "juapath":                        "juapath.png",
 }
 
 
