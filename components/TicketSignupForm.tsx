@@ -59,7 +59,7 @@ export default function TicketSignupForm() {
 
   const chosen = TICKETS_2027.find((t) => t.slug === ticket) ?? TICKETS_2027[0];
   const price = passPrice(chosen);
-  // Delegate passes: USD for non-Kenyans, KES for Kenyan residents. Student: KES.
+  // USD for non-Kenyans, KES for Kenyan residents, on every pass including Student.
   const priceText = passPriceText(chosen);
   const kesText = price.kenya ?? price.main;
   const usdText = chosen.usd ? price.main : "n/a";

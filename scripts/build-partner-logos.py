@@ -58,6 +58,8 @@ FILES = {
     "zetech-university":              "Zetech University Logo_Vert RGB (5).png",
     # Supplied by JuaPath, 716x241 with real alpha, so no knockout needed.
     "juapath":                        "juapath.png",
+    # Supplied 11 Dec 2026, 576x347 RGB on white, so the knockout runs.
+    "build-and-restore":              "build-and-restore.png",
 }
 
 

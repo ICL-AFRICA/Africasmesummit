@@ -405,6 +405,7 @@ export const TICKETS_2027: readonly Pass[] = [
   {
     slug: "student",
     tier: "Student Pass",
+    usd: 65,
     kes: 8000,
     includes: ["Special rate for students", "Book online"],
   },
@@ -1609,6 +1610,7 @@ export const PARTNERS = [
   { name: "ASSEK",                         logo: "/img/partners/assek.webp" },
   { name: "Zetech University",             logo: "/img/partners/zetech-university.webp" },
   { name: "JuaPath",                       logo: "/img/partners/juapath.webp" },
+  { name: "Build & Restore",               logo: "/img/partners/build-and-restore.webp" },
 ] as const;
 
 /**
