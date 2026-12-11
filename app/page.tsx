@@ -24,7 +24,7 @@ import {
  * section order it had before the summit, filled with 2027 details:
  *
  *   hero → statement → keynote speakers → panel speaker wall → agenda →
- *   five tracks → three paths → five reasons → tickets → sign-up → partners →
+ *   six tracks → three paths → five reasons → tickets → sign-up → partners →
  *   questions → close
  *
  * The sign-up form is the one section the old page did not have: every
@@ -175,7 +175,7 @@ export default function Page() {
               <p className="eyebrow mb-5 text-white">On stage · {EVENT.year} line-up</p>
               <h2 className="h-lg text-4xl text-white sm:text-5xl">The people you came to meet</h2>
               <p className="lede mx-auto mt-5 max-w-xl text-[16px] text-white">
-                {SPEAKER_COUNT_CAP} panel speakers across five tracks, one room, one day.
+                {SPEAKER_COUNT_CAP} panel speakers across six tracks, one day.
               </p>
             </Reveal>
           </div>
@@ -231,11 +231,11 @@ export default function Page() {
             <img src={PHOTOS.floor} alt="" className="h-full w-full object-cover opacity-25" />
           </div>
           <div className="relative mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
-            <Reveal><Head eyebrow="Five tracks" dark>Pick what your business actually needs</Head></Reveal>
+            <Reveal><Head eyebrow="Six tracks" dark>Pick what your business actually needs</Head></Reveal>
             <div className="mt-14 grid gap-x-14 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {TRACKS.map((t, i) => (
                 <Reveal key={t.n} delay={Math.min(i, 5) * 70}>
-                  {/* Positional anchor: /tracks renders #track-1…5 from the array index. */}
+                  {/* Positional anchor: /tracks renders #track-1…6 from the array index. */}
                   <Link href={`/tracks/#track-${i + 1}`} className={`panel-card group block border-t-2 bg-raise p-6 sm:p-7 ${TRACK_HOVER[i]}`}>
                     <p className={`mb-3 font-mono text-[16px] ${TRACK_TEXT[i]}`}>{t.n} · {t.time}</p>
                     <h3 className="h-sm text-lg text-white transition-colors group-hover:text-marigold">{t.name}</h3>

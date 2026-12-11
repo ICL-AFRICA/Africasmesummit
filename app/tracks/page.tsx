@@ -7,13 +7,13 @@ import Reveal from "@/components/Reveal";
 import { EVENT, NEXT_SUMMIT, TRACKS, TRACK_EXTRAS, SPEAKERS, PHOTOS } from "@/lib/event";
 
 export const metadata: Metadata = {
-  title: `The five tracks — ${EVENT.name} ${NEXT_SUMMIT.year}`,
+  title: `The six tracks — ${EVENT.name} ${NEXT_SUMMIT.year}`,
   description:
-    `The five tracks at the Africa SME Summit, ${NEXT_SUMMIT.label}: ${TRACKS.map((t) => t.name).join("; ")}.`,
+    `The six tracks at the Africa SME Summit, ${NEXT_SUMMIT.label}: ${TRACKS.map((t) => t.name).join("; ")}.`,
   alternates: { canonical: "https://africasmesummit.com/tracks" },
 };
 
-/* Colour rotates across the five, the same sequence the homepage uses, so a
+/* Colour rotates across the six, the same sequence the homepage uses, so a
    track keeps its colour between the card you clicked and the section you
    land on. That continuity is the whole point of the anchor link. */
 const ACCENT = ["text-marigold", "text-clay", "text-indigo", "text-palm", "text-marigold", "text-clay"];
@@ -23,9 +23,9 @@ export default function Tracks() {
   return (
     <PageShell
       current="/tracks"
-      eyebrow={`Five tracks · ${NEXT_SUMMIT.label}`}
+      eyebrow={`Six tracks · ${NEXT_SUMMIT.label}`}
       title="Pick what your business actually needs"
-      lede="Five sessions on summit day, one after another from the tea break to mid-afternoon. This is what each one covers, with more detail added as the programme firms up."
+      lede="Six breakout sessions on summit day: three from 11:30 AM and three from 2:00 PM. This is what each one covers, with more detail added as the programme firms up."
     >
       {TRACKS.map((t, i) => {
         /* Who is on a track is not restated here — it is derived from the

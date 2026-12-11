@@ -217,12 +217,13 @@ export const BROCHURE_URL = "/brochure/africa-sme-summit-brochure.pdf";
 
 /**
  * The 2027 programme, downloadable from the homepage Programme section:
- * "SWC 2027 Programme of Events 1.0.1" (received 7 December 2026), which
- * replaced the 27.11.2026 timetable. TIMETABLE_2027 below is transcribed from
- * this file, and the file stays the source of truth. Note it is Sustainable
- * World Corporation-branded, lists ian.wangari@ichooselife.or.ke as the
- * contact, and carries a "Scan to pay" QR for the USD 695 full-week ticket.
- * Same static-asset pattern as BROCHURE_URL just above: no server, no
+ * "Africa SME Summit 2027 Programme of Events 1.0.1", the updated file
+ * received 11 December 2026, which replaced the 7 December version.
+ * TIMETABLE_2027 and TRACKS below are transcribed from this file, and the
+ * file stays the source of truth. Note it is Sustainable World
+ * Corporation-branded, lists ian.wangari@ichooselife.or.ke as the contact,
+ * and carries a "Scan to pay" QR for the USD 695 full-week ticket. Same
+ * static-asset pattern as BROCHURE_URL just above: no server, no
  * download-tracking.
  */
 export const PROGRAMME_URL = "/programme/africa-sme-summit-2027-programme.pdf";
@@ -554,7 +555,7 @@ export const SPEAKERS = [
        speaker's own correction (title and focus both updated at the same
        time) — confirmed with I Choose Life – Africa communications,
        16 September 2026. */
-    topic: "Adopting AI and Technology",
+    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
     draft: false,
     bio: [
       "Michael Maddy is Chief Executive Officer and Co-Founder of Fleet Planner, a Kenya-based logistics technology company using AI to transform fleet management and supply chain operations across East Africa. The platform improves fleet efficiency, real-time logistics visibility, and operational optimization. In his role, Michael leads revenue growth, market expansion, and customer adoption across a diverse portfolio of logistics and transport clients.",
@@ -567,7 +568,7 @@ export const SPEAKERS = [
     name: "Dr. Henry K. Yatich",
     role: "Principal, College of Graduate Studies and Research",
     org: "Mount Kenya University",
-    topic: "Industry and Academia Collaboration",
+    topic: "Industry and Academia Collaboration for Workforce Development",
     draft: false,
     bio: [
       "Dr. Henry Yatich is a senior research fellow and the Principal, College of Graduate Studies and Research at Mount Kenya University specializing in research governance and innovation management. He is a Certified Innovation Manager with over 15 years of experience in leading high-impact donor-funded projects, with focus on university-business linkages, employability, and SME growth. He has been recognized for Improving the quality of business education by Association to Advance Collegiate Schools of Business (AACSB) and awarded the Leading EU-AU Research and Innovation Success Story-2024 by Strengthening the Europe-Africa Digital Ecosystem (SEADE) under the ACCESS project 2020-2029.",
@@ -578,7 +579,7 @@ export const SPEAKERS = [
     name: "Mr. Victor Sila",
     role: "Founder",
     org: "JuaPath",
-    topic: "Adopting AI and Technology",
+    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
     draft: false,
     bio: [
       "Victor Sila is a Kenyan-born, San Francisco-based product builder and Founder of JuaPath, a voice-first, kid-safe AI learning platform for K–12 students. He has helped deploy AI shopping assistance at scale — at Amazon, he worked on Rufus, an AI shopping assistant that reached over 300 million customers and drove nearly $12 billion in incremental annualized sales. He currently leads AI-powered search experiences at Walmart, including the Sparky assistant.",
@@ -590,7 +591,7 @@ export const SPEAKERS = [
     name: "Dr. Hilda Muteshi",
     role: "Design & Inclusive Business Modeling Expert",
     org: "SUS-AFRIC",
-    topic: "Markets & Trade",
+    topic: "Market Access and Cross Border Trade",
     draft: false,
     bio: [
       "Dr. Hilda Muteshi is an expert in design and inclusive business modeling, holding a PhD in Business Administration (Marketing) and an MBA in Marketing. With more than 15 years of experience across the private sector and development, including 10 years in cross-sector research and consultancy, she focuses on human-centered and behavioral design, creating inclusive business models and scalable solutions that improve livelihoods, create jobs, and increase income for the Base of the Pyramid, while empowering youth and women economically.",
@@ -602,7 +603,7 @@ export const SPEAKERS = [
     name: "Salome Ayugi",
     role: "Associate Director, Special Projects & Kenya Operations",
     org: "Sinapis",
-    topic: "Kenya Entrepreneurship Ecosystem strengthening",
+    topic: "Policy & African Entrepreneurship Ecosystem Strengthening",
     draft: false,
     bio: [
       "Salome Ayugi serves as Associate Director of Special Projects and Kenya Operations at Sinapis, where she leads strategic partnerships, manages multi-country initiatives, and oversees operations across Kenya. She brings over 9 years of experience supporting startup growth, investment readiness, and business acceleration programs, including her prior role as Sinapis's Kenya Country Manager, where she managed large-scale entrepreneurship programs and drove regional strategy.",
@@ -665,7 +666,7 @@ export const SPEAKERS = [
     name: "Daniel Huba",
     role: "Head of Markets and Partnership Execution for Growth Segments",
     org: "Mastercard",
-    topic: "Industry and Academia Collaboration",
+    topic: "Industry and Academia Collaboration for Workforce Development",
     draft: true,
     bio: ["Daniel Huba is Head of Markets and Partnership Execution for Growth Segments at Mastercard."],
   },
@@ -674,7 +675,7 @@ export const SPEAKERS = [
     name: "Duncan Levisohn",
     role: "Associate Professor, Sustainable Enterprise",
     org: "Jönköping International Business School, Jönköping University, Sweden",
-    topic: "Industry and Academia Collaboration",
+    topic: "Industry and Academia Collaboration for Workforce Development",
     draft: true,
     bio: ["Duncan Levisohn is Associate Professor in Sustainable Enterprise at Jönköping International Business School, Jönköping University, Sweden."],
   },
@@ -683,7 +684,7 @@ export const SPEAKERS = [
     name: "Mr. Eric Nyamwaro",
     role: "Partnerships Advisor",
     org: "STEM Impact Center",
-    topic: "Industry and Academia Collaboration",
+    topic: "Industry and Academia Collaboration for Workforce Development",
     draft: true,
     bio: ["Eric Nyamwaro is Partnerships Advisor at STEM Impact Center."],
   },
@@ -692,7 +693,7 @@ export const SPEAKERS = [
     name: "Ruth Mawia",
     role: "CEO",
     org: "Koola Waters",
-    topic: "Industry and Academia Collaboration",
+    topic: "Industry and Academia Collaboration for Workforce Development",
     draft: true,
     bio: ["Ruth Mawia is CEO of Koola Waters."],
   },
@@ -701,7 +702,7 @@ export const SPEAKERS = [
     name: "Kelvin Waihura",
     role: "Director",
     org: "Biztimam Ventures Limited",
-    topic: "Industry and Academia Collaboration",
+    topic: "Industry and Academia Collaboration for Workforce Development",
     draft: true,
     bio: ["Kelvin Waihura is Director of Biztimam Ventures Limited."],
   },
@@ -710,7 +711,7 @@ export const SPEAKERS = [
     name: "Ms. Jacqueline Tsuma",
     role: "Chief Innovation Officer",
     org: "Timbuktoo Foundation (UNDP)",
-    topic: "Adopting AI and Technology",
+    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
     draft: true,
     bio: ["Jacqueline Tsuma is Chief Innovation Officer at Timbuktoo Foundation (UNDP)."],
   },
@@ -719,7 +720,7 @@ export const SPEAKERS = [
     name: "Dr. Njeri Ngaruiya",
     role: "Lecturer, School of Computing and Engineering Science",
     org: "Strathmore University",
-    topic: "Adopting AI and Technology",
+    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
     draft: true,
     bio: ["Dr. Njeri Ngaruiya is a Lecturer in the School of Computing and Engineering Science at Strathmore University."],
   },
@@ -728,7 +729,7 @@ export const SPEAKERS = [
     name: "Esther Mwangi",
     role: "Director of Research & Innovation",
     org: "Zetech University",
-    topic: "Adopting AI and Technology",
+    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
     draft: true,
     bio: ["Esther Mwangi is Director of Research & Innovation at Zetech University."],
   },
@@ -822,48 +823,59 @@ export type Track = {
   outcomes: readonly string[];
 };
 
+/** The two breakout blocks on summit day, as the programme times them: three
+ *  sessions after the 11:00 AM plenary, three more after lunch. */
+const TRACK_AM = "11:30 AM";
+const TRACK_PM = "2:00 PM";
+
 /**
- * The five 2027 tracks, in the order the Wednesday (summit day) programme
- * runs them. Reset on 7 December 2026 from "SWC 2027 Programme of Events
- * 1.0.1": the six 2026 tracks became these five. Climate action and sustainability and
- * Kenya Entrepreneurship Ecosystem strengthening are no longer tracks;
- * Finance became Sustainable Finance, Market access became Markets & Trade,
- * AI and Technology became Tech, Green Innovation & Sustainable Business
- * Competitiveness, and Scale-up Masterclasses + Deal Room is new.
+ * The six 2027 tracks, in the order the Wednesday (summit day) programme
+ * lists them: three breakout sessions from 11:30 AM, three from 2:00 PM.
+ * Reset on 11 December 2026 from "Africa SME Summit 2027 Programme of Events
+ * 1.0.1" (the updated file), which replaced the five-track version of 7
+ * December. The names below are the programme's own wording.
  *
  * `name` is the linking key: a speaker's `topic` matches it exactly, which is
  * how /tracks lists who is on each track without a second copy of that
- * mapping. Change a name here and change the matching topics with it. Only
- * two tracks have speakers attached, because only those two kept the same
- * subject: Markets & Trade (was Market access & Cross-border trade) and
- * Industry and Academia Collaboration. The 2026 finance and AI speakers are
- * not attached to the new Sustainable Finance and Tech tracks, because
- * nothing says they are speaking on those.
+ * mapping. Change a name here and change the matching topics with it (this
+ * is the rename that has bitten before). Speakers are attached only where
+ * the subject is the same as the 2026 track they were confirmed on: finance,
+ * market access and trade, AI and technology, industry and academia, and the
+ * entrepreneurship ecosystem. Enterprise Support is new and has nobody.
  *
- * Copy (`who`, `outcomes`, `format`) is carried only where the subject is the
- * same as the 2026 track it came from. Sustainable Finance, Tech and Green
- * Innovation, and Scale-up Masterclasses + Deal Room carry only what the
- * programme itself says: describing them with copy written for a different
- * session would promise things nobody has confirmed. They are empty (not
- * "TBC") until the team supplies it. The /tracks AI use-case block
- * (TRACK_EXTRAS, keyed "adopting-ai-technology") is therefore no longer shown.
+ * Copy (`who`, `outcomes`, `format`) is carried only where the 2026 copy
+ * described the same session: Finance, Capital & Investment, Market Access
+ * and Cross Border Trade, and Industry and Academia Collaboration. The AI
+ * track now has a cultural-transformation angle and the ecosystem track now
+ * covers policy across Africa rather than Kenya, so their 2026 copy would
+ * promise something nobody has confirmed; Enterprise Support is new. Those
+ * three are empty (not "TBC") until the team supplies it. The /tracks AI
+ * use-case block (TRACK_EXTRAS, keyed "adopting-ai-technology") is therefore
+ * not shown.
  *
- * `/tracks` anchors are positional (#track-1 … #track-5), from this order.
+ * The programme does not say whether the three sessions in a block run in
+ * parallel; the copy on the site does not claim it either way.
+ *
+ * `/tracks` anchors are positional (#track-1 \u2026 #track-6), from this order.
  */
 export const TRACKS: readonly Track[] = [
   {
-    n: "01", slug: "sustainable-finance",
-    name: "Sustainable Finance",
-    time: "11:00 AM",
-    line: "Green loans, blended finance, investor pitches.",
-    who: "",
-    format: "",
-    outcomes: [],
+    n: "01", slug: "finance-capital-investment",
+    name: "Finance, Capital & Investment",
+    time: TRACK_AM,
+    line: "Where the money actually is, and what lenders need to see from you.",
+    who: "Business owners ready to raise capital, or fix the finances they already have.",
+    format: "Panel discussion + Q&A",
+    outcomes: [
+      "A clear map of Africa's financing options today \u2014 grants, debt, equity, and digital lending \u2014 and which one actually fits your stage",
+      "What investors and lenders are really evaluating before they say yes",
+      "The financing mistakes that quietly stall growth-stage businesses, and how to avoid them",
+    ],
   },
   {
-    n: "02", slug: "markets-trade",
-    name: "Markets & Trade",
-    time: "12:00 PM",
+    n: "02", slug: "market-access-cross-border-trade",
+    name: "Market Access and Cross Border Trade",
+    time: TRACK_AM,
     line: "Getting your product across a border and into a new market, and building the partners to keep it there.",
     who: "Businesses ready to expand beyond their local market, within Africa and under the African Continental Free Trade Area.",
     format: "Panel discussion + Q&A",
@@ -875,32 +887,41 @@ export const TRACKS: readonly Track[] = [
     ],
   },
   {
-    n: "03", slug: "tech-green-innovation",
-    name: "Tech, Green Innovation & Sustainable Business Competitiveness",
-    time: "2:00 PM",
-    line: "AI, solar, circular economy.",
+    n: "03", slug: "cultural-transformation-ai-technology",
+    name: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
+    time: TRACK_AM,
+    line: "",
     who: "",
     format: "",
     outcomes: [],
   },
   {
     n: "04", slug: "industry-academia-collaboration",
-    name: "Industry and Academia Collaboration",
-    time: "2:30 PM",
+    name: "Industry and Academia Collaboration for Workforce Development",
+    time: TRACK_PM,
     line: "Putting a university research team on a problem in your business.",
     who: "Researchers, institutions and entrepreneurs ready to turn research into revenue.",
     format: "Panel discussion",
     outcomes: [
       "How MSMEs can tap into university research, talent pipelines, and innovation hubs",
       "Concrete examples of industry-academia partnerships that have worked in Africa",
-      "Where the real doors are — internships, incubation, applied-research partnerships",
+      "Where the real doors are \u2014 internships, incubation, applied-research partnerships",
       "Confirmed academic partners: Mount Kenya University",
     ],
   },
   {
-    n: "05", slug: "scale-up-deal-room",
-    name: "Scale-up Masterclasses + Deal Room",
-    time: "3:00 PM",
+    n: "05", slug: "policy-entrepreneurship-ecosystem",
+    name: "Policy & African Entrepreneurship Ecosystem Strengthening",
+    time: TRACK_PM,
+    line: "",
+    who: "",
+    format: "",
+    outcomes: [],
+  },
+  {
+    n: "06", slug: "enterprise-support",
+    name: "Enterprise Support",
+    time: TRACK_PM,
     line: "",
     who: "",
     format: "",
@@ -947,7 +968,7 @@ export const PATHS = [
 export const BENEFITS = [
   { t: "Publish your research", d: "Papers call open to academics and practitioners." },
   { t: "Show what you have built", d: "Innovation Expo and gallery walk for products and services." },
-  { t: "Take the stage", d: "Speaking and panel opportunities across five tracks." },
+  { t: "Take the stage", d: "Speaking and panel opportunities across six tracks." },
   { t: "Get seen after the day", d: "Profile across ICL platforms and newsletters reaching over 10,000." },
   { t: "Meet the universities", d: "Research teams and student groups looking for live business problems." },
   { t: "Meet government", d: "Governments and public agencies in the room." },
@@ -1398,7 +1419,10 @@ const T_LUNCH: TimetableItem = { time: "1:00 PM", title: "Lunch break", kind: "b
 const T_TEA_PM: TimetableItem = { time: "4:00 PM", title: "Tea break", kind: "break" };
 const T_DEPART: TimetableItem = { time: "5:00 PM", title: "Departure", kind: "departure" };
 const T_PD: TimetableItem = { time: "11:00 AM", title: "Personal Development", list: ["Sustainability"] };
-const T_BSC = (time: string): TimetableItem => ({ time, title: "Business Sustainability Competitiveness" });
+/** The summit day's breakout sessions, read from TRACKS so the timetable and
+ *  /tracks cannot disagree about which session runs when. */
+const BREAKOUTS_AM = TRACKS.filter((t) => t.time === TRACK_AM).map((t) => t.name);
+const BREAKOUTS_PM = TRACKS.filter((t) => t.time === TRACK_PM).map((t) => t.name);
 
 export const TIMETABLE_2027: readonly TimetableDay[] = [
   {
@@ -1409,7 +1433,7 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
     items: [
       T_ARRIVE,
       { time: "8:30 AM", title: "Opening prayers" },
-      { time: "Morning", title: "Personal Development", list: ["Sustainability"] },
+      { time: "9:00 AM", title: "Personal Development", list: ["Sustainability"] },
       T_TEA_AM,
       T_PD,
       T_LUNCH,
@@ -1424,12 +1448,28 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
     place: "Woodmere Grand Hotel",
     items: [
       T_ARRIVE,
-      { time: "8:30 AM", title: "Business Development", list: ["Sustainability Competitiveness"] },
+      { time: "8:30 AM", title: "Opening prayer, welcome and purpose of the day" },
+      { time: "8:50 AM", title: "Leader or follower? Competing in the sustainability transition" },
+      { time: "9:10 AM", title: "Kenya\u2019s move to IFRS S1 and S2: what it means for SMEs" },
+      { time: "9:30 AM", title: "Sustainability reporting: what it means for business" },
+      { time: "10:00 AM", title: "Where do you stand? Live SME readiness assessment" },
       T_TEA_AM,
-      T_BSC("11:00 AM"),
+      {
+        time: "11:00 AM",
+        title: "Training clinics: three parallel tracks",
+        list: [
+          "A \u00b7 From compliance to competitiveness",
+          "B \u00b7 Designing a sustainable business strategy",
+          "C \u00b7 AI-powered SMEs",
+        ],
+      },
+      { time: "12:15 PM", title: "Roadmap lab: my 90-day action plan" },
       T_LUNCH,
-      T_BSC("2:00 PM"),
+      { time: "2:00 PM", title: "Panel: financing the transition" },
+      { time: "2:45 PM", title: "Matchmaking hub: advisers, universities and financiers" },
+      { time: "3:30 PM", title: "Tracking the journey: 10 \u2192 20 \u2192 100" },
       T_TEA_PM,
+      { time: "4:30 PM", title: "Day 2 wrap-up: commitments, evaluation and main summit preview" },
       T_DEPART,
     ],
   },
@@ -1445,18 +1485,26 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
       { time: "9:00 AM", title: "Introductions and Acknowledgements" },
       { time: "9:10 AM", title: "Sustainable World Corporation Global" },
       { time: "9:15 AM", title: "State of African SMEs" },
-      { time: "9:30 AM", title: "Scaling Sustainable SME Growth in Africa" },
+      { time: "9:30 AM", title: "Scaling the Growth of Africa\u2019s SMEs" },
       { time: "10:00 AM", title: "Keynote Address" },
-      { time: "10:15 AM", title: "Launches" },
+      {
+        time: "10:15 AM",
+        title: "Launches",
+        list: [
+          "Nairobi City County MSMEs Policy",
+          "Kenya ESOs Assessment Report",
+          "Scaling Sustainable SMEs Growth in Africa Baseline Report",
+          "KBIT Curriculum",
+        ],
+      },
       T_TEA_AM,
-      { time: "11:00 AM", title: "Sustainable Finance", note: "Green loans, blended finance, investor pitches" },
-      { time: "12:00 PM", title: "Markets & Trade", note: "AfCFTA, export-ready, e-commerce" },
+      { time: "11:00 AM", title: "Sustainable Business Competitiveness" },
+      { time: "11:30 AM", title: "Breakout sessions", list: BREAKOUTS_AM },
       T_LUNCH,
-      { time: "2:00 PM", title: "Tech, Green Innovation & Sustainable Business Competitiveness", note: "AI, solar, circular economy" },
-      { time: "2:30 PM", title: "Industry and Academia Collaboration", note: "Researchers, Institutions and Entrepreneurs ready to turn research into revenue" },
-      { time: "3:00 PM", title: "Scale-up Masterclasses + Deal Room" },
+      { time: "2:00 PM", title: "Breakout sessions", list: BREAKOUTS_PM },
+      { time: "3:30 PM", title: "SWC 2027 Awards", list: ["Best ESOs", "Best SMEs", "Best University"] },
       T_TEA_PM,
-      { time: "4:30 PM", title: "SWC 2027 Winners Awards" },
+      { time: "4:30 PM", title: "Networking, deal making, pitching and exhibition" },
       T_DEPART,
     ],
   },
@@ -1467,11 +1515,11 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
     items: [
       T_ARRIVE,
       { time: "8:30 AM", title: "Opening prayers" },
-      { time: "Morning", title: "ESO visit 1", note: "Agribusiness & Manufacturing, Housing & Construction" },
+      { time: "9:00 AM", title: "Visit to Spring Valley Coffee" },
       T_TEA_AM,
-      { time: "11:00 AM", title: "ESO visit 2", note: "Financial & Insurance Services & Digital Economy" },
+      { time: "11:00 AM", title: "Visit to Safaricom" },
       T_LUNCH,
-      { time: "2:00 PM", title: "Visit to Konza Technopolis, Machakos County" },
+      { time: "2:30 PM", title: "Visit to Konza Technopolis, Machakos County" },
       T_TEA_PM,
       { time: "4:30 PM", title: "Evaluation & Feedback" },
       T_DEPART,
@@ -1484,7 +1532,9 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
     items: [
       T_ARRIVE,
       { time: "8:30 AM", title: "Game Safari Drive at the Nairobi National Park" },
+      T_TEA_AM,
       { time: "11:00 AM", title: "Shopping at the Maasai Market" },
+      T_LUNCH,
       { time: "2:00 PM", title: "Departure", kind: "departure" },
     ],
   },
