@@ -710,6 +710,9 @@ export const TRACKS_2026 = [
 export type Track = {
   n: string;
   slug: string;
+  /** Place in the programme's own running order (1–6), which is not the
+   *  order the site lists the tracks in. The timetable sorts by this. */
+  slot: number;
   name: string;
   /** When it runs on summit day, as the programme prints it. */
   time: string;
@@ -725,8 +728,12 @@ const TRACK_AM = "11:30 AM";
 const TRACK_PM = "2:00 PM";
 
 /**
- * The six 2027 tracks, in the order the Wednesday (summit day) programme
- * lists them: three breakout sessions from 11:30 AM, three from 2:00 PM.
+ * The six 2027 tracks. The programme runs three breakout sessions from 11:30
+ * AM and three from 2:00 PM (`slot` is that order, and the timetable sorts by
+ * it). The site lists them in a different, deliberate order, set on 12
+ * December 2026 at ICL's request: Policy, Finance, Culture, Support, Human
+ * capital, Markets. Array order is the display order and the `#track-N`
+ * anchors, so reordering here repoints every inbound track link.
  * Reset on 11 December 2026 from "Africa SME Summit 2027 Programme of Events
  * 1.0.1" (the updated file), which replaced the five-track version of 7
  * December. The names below are the programme's own wording.
@@ -756,7 +763,16 @@ const TRACK_PM = "2:00 PM";
  */
 export const TRACKS: readonly Track[] = [
   {
-    n: "01", slug: "finance-capital-investment",
+    n: "01", slug: "policy-entrepreneurship-ecosystem", slot: 5,
+    name: "Policy & African Entrepreneurship Ecosystem Strengthening",
+    time: TRACK_PM,
+    line: "",
+    who: "",
+    format: "",
+    outcomes: [],
+  },
+  {
+    n: "02", slug: "finance-capital-investment", slot: 1,
     name: "Finance, Capital & Investment",
     time: TRACK_AM,
     line: "Where the money actually is, and what lenders need to see from you.",
@@ -769,21 +785,7 @@ export const TRACKS: readonly Track[] = [
     ],
   },
   {
-    n: "02", slug: "market-access-cross-border-trade",
-    name: "Market Access and Cross Border Trade",
-    time: TRACK_AM,
-    line: "Getting your product across a border and into a new market, and building the partners to keep it there.",
-    who: "Businesses ready to expand beyond their local market, within Africa and under the African Continental Free Trade Area.",
-    format: "Panel discussion + Q&A",
-    outcomes: [
-      "Opportunities and requirements under AfCFTA and EAC trade frameworks",
-      "Export documentation, compliance, and logistics essentials",
-      "Case studies of African SMEs that successfully scaled cross-border",
-      "Building distributor and partner networks abroad",
-    ],
-  },
-  {
-    n: "03", slug: "cultural-transformation-ai-technology",
+    n: "03", slug: "cultural-transformation-ai-technology", slot: 3,
     name: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
     time: TRACK_AM,
     line: "",
@@ -792,7 +794,16 @@ export const TRACKS: readonly Track[] = [
     outcomes: [],
   },
   {
-    n: "04", slug: "industry-academia-collaboration",
+    n: "04", slug: "enterprise-support", slot: 6,
+    name: "Enterprise Support",
+    time: TRACK_PM,
+    line: "",
+    who: "",
+    format: "",
+    outcomes: [],
+  },
+  {
+    n: "05", slug: "industry-academia-collaboration", slot: 4,
     name: "Industry and Academia Collaboration for Workforce Development",
     time: TRACK_PM,
     line: "Putting a university research team on a problem in your business.",
@@ -806,22 +817,18 @@ export const TRACKS: readonly Track[] = [
     ],
   },
   {
-    n: "05", slug: "policy-entrepreneurship-ecosystem",
-    name: "Policy & African Entrepreneurship Ecosystem Strengthening",
-    time: TRACK_PM,
-    line: "",
-    who: "",
-    format: "",
-    outcomes: [],
-  },
-  {
-    n: "06", slug: "enterprise-support",
-    name: "Enterprise Support",
-    time: TRACK_PM,
-    line: "",
-    who: "",
-    format: "",
-    outcomes: [],
+    n: "06", slug: "market-access-cross-border-trade", slot: 2,
+    name: "Market Access and Cross Border Trade",
+    time: TRACK_AM,
+    line: "Getting your product across a border and into a new market, and building the partners to keep it there.",
+    who: "Businesses ready to expand beyond their local market, within Africa and under the African Continental Free Trade Area.",
+    format: "Panel discussion + Q&A",
+    outcomes: [
+      "Opportunities and requirements under AfCFTA and EAC trade frameworks",
+      "Export documentation, compliance, and logistics essentials",
+      "Case studies of African SMEs that successfully scaled cross-border",
+      "Building distributor and partner networks abroad",
+    ],
   },
 ];
 
@@ -1370,8 +1377,10 @@ const T_DEPART: TimetableItem = { time: "5:00 PM", title: "Departure", kind: "de
 const T_PD: TimetableItem = { time: "11:00 AM", title: "Personal Development", list: ["Sustainability"] };
 /** The summit day's breakout sessions, read from TRACKS so the timetable and
  *  /tracks cannot disagree about which session runs when. */
-const BREAKOUTS_AM = TRACKS.filter((t) => t.time === TRACK_AM).map((t) => t.name);
-const BREAKOUTS_PM = TRACKS.filter((t) => t.time === TRACK_PM).map((t) => t.name);
+const inProgrammeOrder = (time: string) =>
+  TRACKS.filter((t) => t.time === time).sort((x, y) => x.slot - y.slot).map((t) => t.name);
+const BREAKOUTS_AM = inProgrammeOrder(TRACK_AM);
+const BREAKOUTS_PM = inProgrammeOrder(TRACK_PM);
 
 export const TIMETABLE_2027: readonly TimetableDay[] = [
   {
