@@ -548,23 +548,6 @@ export const STUDENT_SOLD_OUT = true;
  */
 export const SPEAKERS = [
   {
-    slug: "michael-maddy",
-    name: "Mr. Michael Maddy",
-    role: "CEO and Co-Founder",
-    org: "Fleet Planner",
-    /* Moved from Market access & Cross-border trade to this track on the
-       speaker's own correction (title and focus both updated at the same
-       time) — confirmed with I Choose Life – Africa communications,
-       16 September 2026. */
-    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
-    draft: false,
-    bio: [
-      "Michael Maddy is Chief Executive Officer and Co-Founder of Fleet Planner, a Kenya-based logistics technology company using AI to transform fleet management and supply chain operations across East Africa. The platform improves fleet efficiency, real-time logistics visibility, and operational optimization. In his role, Michael leads revenue growth, market expansion, and customer adoption across a diverse portfolio of logistics and transport clients.",
-      "He brings cross-industry experience spanning fintech, healthtech, mortgage banking, and logistics, and has driven business development, strategic partnerships, and market-entry initiatives with global organizations including Wells Fargo, Boeing, and Warner Bros. Discovery, with a focus on systems integration and operational efficiency.",
-      "Michael is recognized for his expertise in technology commercialization, revenue strategy, and logistics innovation. He holds a Master's degree and a Bachelor of Science in Education, and serves as a lecturer at Africa International University (AIU).",
-    ],
-  },
-  {
     slug: "henry-yatich",
     name: "Dr. Henry K. Yatich",
     role: "Principal, College of Graduate Studies and Research",
@@ -627,15 +610,6 @@ export const SPEAKERS = [
     bio: ["Mercyline Binsari is Finance Manager at I Choose Life – Africa."],
   },
   {
-    slug: "thomas-ondigi",
-    name: "Thomas Ondigi",
-    role: "Managing Partner",
-    org: "Nolands Kenya",
-    topic: "Finance, Capital & Investment",
-    draft: true,
-    bio: ["Thomas Ondigi is Managing Partner at Nolands Kenya."],
-  },
-  {
     slug: "wanjau-nduba",
     name: "Wanjau Nduba",
     role: "Chairperson",
@@ -654,69 +628,6 @@ export const SPEAKERS = [
     bio: ["Nils Lindh is Founder of Naventure Nordic."],
   },
   {
-    slug: "jonathan-asena",
-    name: "Jonathan Asena",
-    role: "Marketing Manager",
-    org: "Kimisitu DT Sacco",
-    topic: "Finance, Capital & Investment",
-    draft: true,
-    bio: ["Jonathan Asena is Marketing Manager at Kimisitu DT Sacco."],
-  },
-  {
-    slug: "daniel-huba",
-    name: "Daniel Huba",
-    role: "Head of Markets and Partnership Execution for Growth Segments",
-    org: "Mastercard",
-    topic: "Industry and Academia Collaboration for Workforce Development",
-    draft: true,
-    bio: ["Daniel Huba is Head of Markets and Partnership Execution for Growth Segments at Mastercard."],
-  },
-  {
-    slug: "duncan-levisohn",
-    name: "Duncan Levisohn",
-    role: "Associate Professor, Sustainable Enterprise",
-    org: "Jönköping International Business School, Jönköping University, Sweden",
-    topic: "Industry and Academia Collaboration for Workforce Development",
-    draft: true,
-    bio: ["Duncan Levisohn is Associate Professor in Sustainable Enterprise at Jönköping International Business School, Jönköping University, Sweden."],
-  },
-  {
-    slug: "eric-nyamwaro",
-    name: "Mr. Eric Nyamwaro",
-    role: "Partnerships Advisor",
-    org: "STEM Impact Center",
-    topic: "Industry and Academia Collaboration for Workforce Development",
-    draft: true,
-    bio: ["Eric Nyamwaro is Partnerships Advisor at STEM Impact Center."],
-  },
-  {
-    slug: "ruth-mawia",
-    name: "Ruth Mawia",
-    role: "CEO",
-    org: "Koola Waters",
-    topic: "Industry and Academia Collaboration for Workforce Development",
-    draft: true,
-    bio: ["Ruth Mawia is CEO of Koola Waters."],
-  },
-  {
-    slug: "kelvin-waihura",
-    name: "Kelvin Waihura",
-    role: "Director",
-    org: "Biztimam Ventures Limited",
-    topic: "Industry and Academia Collaboration for Workforce Development",
-    draft: true,
-    bio: ["Kelvin Waihura is Director of Biztimam Ventures Limited."],
-  },
-  {
-    slug: "jacqueline-tsuma",
-    name: "Ms. Jacqueline Tsuma",
-    role: "Chief Innovation Officer",
-    org: "Timbuktoo Foundation (UNDP)",
-    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
-    draft: true,
-    bio: ["Jacqueline Tsuma is Chief Innovation Officer at Timbuktoo Foundation (UNDP)."],
-  },
-  {
     slug: "njeri-ngaruiya",
     name: "Dr. Njeri Ngaruiya",
     role: "Lecturer, School of Computing and Engineering Science",
@@ -724,37 +635,6 @@ export const SPEAKERS = [
     topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
     draft: true,
     bio: ["Dr. Njeri Ngaruiya is a Lecturer in the School of Computing and Engineering Science at Strathmore University."],
-  },
-  {
-    slug: "esther-mwangi",
-    name: "Esther Mwangi",
-    role: "Director of Research & Innovation",
-    org: "Zetech University",
-    topic: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
-    draft: true,
-    bio: ["Esther Mwangi is Director of Research & Innovation at Zetech University."],
-  },
-  {
-    slug: "catherine-odhiambo",
-    name: "CPA Catherine Odhiambo",
-    role: "Acting Chief Executive Officer",
-    org: "Kimisitu DT Sacco",
-    /* Added 24 September 2026 at ICL's request, placed at the end of the
-       array next to Esther Mwangi (no track order was specified). Topic
-       set to Finance, Capital & Investment as the closest fit to a SACCO/
-       banking background, but this is an inference, not an organiser-
-       confirmed placement; correct it once one is given. bio is drafted
-       from public reporting (Kimisitu Sacco's own leadership page, Co-op
-       News, ZoomInfo), not her own submitted words — hence draft: true,
-       per the rule at the top of this array: nothing here may be
-       presented as her approved biography until she has signed off on
-       it. */
-    topic: "Finance, Capital & Investment",
-    draft: true,
-    bio: [
-      "Catherine Odhiambo is the Acting Chief Executive Officer of Kimisitu DT Sacco, appointed by the board in October 2025 to steer the organisation following the departure of the previous CEO. She brings more than 20 years of experience in Kenya's co-operative movement, including eleven years at Vest Sacco, before returning to Kimisitu Sacco as Credit Manager overseeing its credit operations.",
-      "She holds a Bachelor's degree in Business Administration (Finance) from Kenya Methodist University and a Diploma in Co-operative Management from the Co-operative College of Kenya, and is a Certified Public Accountant (CPA-K).",
-    ],
   },
   {
     /* Added 12 December 2026 at ICL's request: a panelist from Sustainable
@@ -2202,28 +2082,15 @@ export const PHOTOS = {
      seeded Picsum URL, e.g.
        floor: "https://picsum.photos/seed/asm-floor/1600/900"                */
   speakers: [
-    "/img/speaker-3.jpg",
     "/img/speaker-4.jpg",
     "/img/speaker-5.jpg",
     "/img/speaker-6.jpg",
     "/img/speaker-7.jpg",
     "/img/speaker-8.jpg",
-    "/img/speaker-9.jpg",
     "/img/speaker-10.jpg",
     "/img/speaker-11.jpg",
-    "/img/speaker-12.jpg",
-    "/img/speaker-13.jpg",
-    "/img/speaker-14.jpg",
-    "/img/speaker-15.jpg",
-    "/img/speaker-16.jpg",
-    "/img/speaker-17.jpg", // Kelvin Waihura (ex "Kelvin Karobio" — name
-                           // corrected and photo replaced 1 October 2026,
-                           // supplied portrait already 4:5, resized not cropped)
-    "/img/speaker-18.jpg",
     "/img/speaker-19.jpg",
-    "/img/speaker-20.jpg",
-    "/img/speaker-21.jpg",
-    "/img/speaker-22.jpg", // Nabintu (SWC), supplied portrait 659x824 resized to 800x1000
+    "/img/speaker-22.jpg", // Nabintu Mujambere (SWC), supplied portrait 659x824 resized to 800x1000
   ],
   floor: "/img/floor.jpg",
 
