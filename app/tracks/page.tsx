@@ -41,7 +41,7 @@ export default function Tracks() {
         return (
           <section key={t.slug} id={`track-${i + 1}`} className={`border-b border-line scroll-mt-24 ${TINTS[i]}`}>
             <div className="mx-auto max-w-[1600px] px-5 sm:px-8 py-14 sm:py-20">
-              <Reveal as="div" className="grid gap-10 lg:gap-16 lg:grid-cols-[minmax(0,22rem)_1fr]">
+              <Reveal as="div" className="grid gap-10 lg:gap-16 lg:grid-cols-[minmax(0,26rem)_1fr]">
                 <div>
                   <p className={`font-mono text-[12px] ${ACCENT[i]}`}>{t.n} · {t.time}</p>
                   <h2 className="h-lg text-white text-3xl sm:text-4xl mt-4">{t.name}</h2>
@@ -54,10 +54,17 @@ export default function Tracks() {
                 </div>
 
                 <div className="max-w-2xl">
-                  {t.who && (
+                  {t.who ? (
                     <>
                       <p className="eyebrow text-white mb-2">Who it is for</p>
                       <p className="lede text-[18px] text-white">{t.who}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="eyebrow text-white mb-2">About this session</p>
+                      <p className="lede text-[18px] text-white">
+                        Full details of this session will be added as the programme firms up.
+                      </p>
                     </>
                   )}
 
@@ -153,11 +160,10 @@ export default function Tracks() {
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 py-16 sm:py-20">
           <Reveal as="div" className="max-w-2xl">
             <h2 className="h-lg text-white text-3xl sm:text-4xl">
-              One ticket, all five.
+              Six sessions, one summit day.
             </h2>
             <p className="lede mt-5 text-white text-[17px]">
-              The tracks run one after another through summit day, so there is nothing to
-              choose in advance. <span className="venue-float">{NEXT_SUMMIT.venue}</span>, {NEXT_SUMMIT.label}.
+              Three breakout sessions from 11:30 AM and three from 2:00 PM. <span className="venue-float">{NEXT_SUMMIT.venue}</span>, {NEXT_SUMMIT.label}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <TicketBtn tone="gold" />

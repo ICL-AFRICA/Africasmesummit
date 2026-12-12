@@ -151,7 +151,7 @@ export default function Page() {
                 {KEYNOTE_SUMMARY} &mdash; setting the tone before the tracks open.
               </p>
             </Reveal>
-            <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
+            <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-4">
               {KEYNOTES.map((k, i) => (
                 <Reveal key={k.slug} delay={Math.min(i, 5) * 80}>
                   <div className="keynote-frame portrait-tint aspect-[4/5] overflow-hidden bg-raise">
@@ -160,7 +160,7 @@ export default function Page() {
                   </div>
                   <p className="eyebrow mb-2 mt-5 text-ink/45">{k.label}</p>
                   <h3 className="h-sm text-2xl">{k.name}</h3>
-                  <p className="mt-2 text-[16px] text-ink/70">{k.role}</p>
+                  {k.role && <p className="mt-2 text-[16px] text-ink/70">{k.role}</p>}
                   <p className="text-[16px] font-medium text-ink">{k.org}</p>
                 </Reveal>
               ))}
@@ -183,13 +183,13 @@ export default function Page() {
             <div className="grid grid-cols-2 gap-x-6 gap-y-11 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
               {SPEAKERS.map((s, i) => (
                 <Reveal key={s.slug} delay={(i % 6) * 60}>
-                  <Link href={`/speakers/#${s.slug}`} className="group block" aria-label={`${s.name} — ${s.role}, ${s.org}`}>
+                  <Link href={`/speakers/#${s.slug}`} className="group block" aria-label={[s.name, s.role, s.org].filter(Boolean).join(", ")}>
                     <div className="portrait-tint aspect-[4/5] overflow-hidden bg-raise">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={PHOTOS.speakers[i]} alt={s.name} loading="lazy" decoding="async" className="portrait h-full w-full object-cover" />
                     </div>
                     <p className="h-sm mt-3 text-[17px] leading-snug text-white transition-colors group-hover:text-marigold">{s.name}</p>
-                    <p className="mt-0.5 text-[16px] leading-snug text-white">{s.role}</p>
+                    {s.role && <p className="mt-0.5 text-[16px] leading-snug text-white">{s.role}</p>}
                     <p className="text-[16px] leading-snug text-white">{s.org}</p>
                   </Link>
                 </Reveal>
@@ -234,15 +234,15 @@ export default function Page() {
             <Reveal><Head eyebrow="Six tracks" dark>Pick what your business actually needs</Head></Reveal>
             <div className="mt-14 grid gap-x-14 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {TRACKS.map((t, i) => (
-                <Reveal key={t.n} delay={Math.min(i, 5) * 70}>
+                <Reveal key={t.n} delay={Math.min(i, 5) * 70} className="h-full">
                   {/* Positional anchor: /tracks renders #track-1…6 from the array index. */}
-                  <Link href={`/tracks/#track-${i + 1}`} className={`panel-card group block border-t-2 bg-raise p-6 sm:p-7 ${TRACK_HOVER[i]}`}>
+                  <Link href={`/tracks/#track-${i + 1}`} className={`panel-card group flex h-full flex-col border-t-2 bg-raise p-6 sm:p-7 ${TRACK_HOVER[i]}`}>
                     <p className={`mb-3 font-mono text-[16px] ${TRACK_TEXT[i]}`}>{t.n} · {t.time}</p>
                     <h3 className="h-sm text-lg text-white transition-colors group-hover:text-marigold">{t.name}</h3>
                     {t.line && <p className="lede mt-2.5 text-[16px] text-white">{t.line}</p>}
                     {t.who && <p className="mt-3 text-[16px] font-light text-white">{t.who}</p>}
-                    <p className="mt-4 text-[16px] text-marigold">
-                      {t.outcomes.length > 0 ? "What you will leave with" : "About this track"}{" "}
+                    <p className="mt-auto pt-5 text-[16px] text-marigold">
+                      About this track{" "}
                       <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                     </p>
                   </Link>

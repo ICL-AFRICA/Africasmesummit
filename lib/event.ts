@@ -756,6 +756,20 @@ export const SPEAKERS = [
       "She holds a Bachelor's degree in Business Administration (Finance) from Kenya Methodist University and a Diploma in Co-operative Management from the Co-operative College of Kenya, and is a Certified Public Accountant (CPA-K).",
     ],
   },
+  {
+    /* Added 12 December 2026 at ICL's request: a panelist from Sustainable
+       World Corporation. Only a first name, the organisation and a photograph
+       have been supplied, so `role`, `topic` and `bio` are empty rather than
+       guessed, and the pages skip them. An empty `topic` matches no track on
+       /tracks. Fill in the full name, title, track and bio when they arrive. */
+    slug: "nabintu",
+    name: "Nabintu",
+    role: "",
+    org: "Sustainable World Corporation",
+    topic: "",
+    draft: false,
+    bio: [],
+  },
 ] as const;
 
 /**
@@ -1204,7 +1218,30 @@ export const KEYNOTES = [
       "Dr. Anastasia Mutethya Nyalita is a distinguished Kenyan pharmacist, healthcare specialist, and public administrator who serves as the Nairobi City County Government's County Executive Committee Member (CECM) for Business and Hustler Opportunities. With over 20 years of senior leadership experience spanning multinational corporations, trade associations, and public service, she has built a reputation as a highly efficient, action-oriented corporate governance expert.",
     ],
   },
+  {
+    /* Added 12 December 2026 at ICL's request, for the 2027 programme: a
+       keynote from Sustainable World Corporation, the summit's co-host.
+       Name, organisation and photograph are all that has been supplied.
+       `role` and `bio` are deliberately empty rather than guessed: the SWC
+       website does not list him, and nothing published may assert
+       biography the person has not signed off. The pages skip an empty role
+       and bio. Fill both in when they arrive.
+
+       `since: 2027` keeps him out of the 2026 recap, which derives from
+       KEYNOTES_2026 below: seven keynotes took the stage in 2026. */
+    slug: "charles-white",
+    name: "Charles White",
+    role: "",
+    org: "Sustainable World Corporation",
+    photo: "/img/keynote-charles-white.jpg",
+    label: "Keynote speaker",
+    since: 2027,
+    bio: [],
+  },
 ] as const;
+
+/** The keynotes who took the stage in 2026, for the recap's records. */
+export const KEYNOTES_2026 = KEYNOTES.filter((k) => !("since" in k));
 
 /**
  * One sentence that says who the keynote speakers are, in words.
@@ -1218,8 +1255,12 @@ export const KEYNOTES = [
  * have to be kept true by hand when KEYNOTES changes — the count is derived,
  * the description of who they are is not.
  */
-export const KEYNOTE_SUMMARY =
+export const KEYNOTE_SUMMARY_2026 =
   "Two Vice-Chancellors, the summit\u2019s own convener, the CEO of the Teachers Service Commission, Nairobi County\u2019s CECM for Business and Hustler Opportunities, and two Principal Secretaries \u2014 Basic Education, and Science, Research & Innovation";
+
+/** The 2027 line-up in words: SWC's Charles White first, then the 2026 names. */
+export const KEYNOTE_SUMMARY =
+  `Charles White of Sustainable World Corporation, ${KEYNOTE_SUMMARY_2026.charAt(0).toLowerCase()}${KEYNOTE_SUMMARY_2026.slice(1)}`;
 
 /**
  * Written-out keynote count, same "derive, don't retype" reasoning as
@@ -2155,6 +2196,7 @@ export const PHOTOS = {
     "/img/speaker-19.jpg",
     "/img/speaker-20.jpg",
     "/img/speaker-21.jpg",
+    "/img/speaker-22.jpg", // Nabintu (SWC), supplied portrait 659x824 resized to 800x1000
   ],
   floor: "/img/floor.jpg",
 
@@ -3179,8 +3221,8 @@ export const SUMMIT_UPDATES: readonly SummitUpdate[] = [
        has been held. */
     date: "2026-10-03",
     tag: "Speakers",
-    title: `${countWordCap(KEYNOTES.length)} keynote speakers took the stage before the tracks opened`,
-    body: `${KEYNOTE_SUMMARY}: the keynote lineup that set the tone for everything that followed.`,
+    title: `${countWordCap(KEYNOTES_2026.length)} keynote speakers took the stage before the tracks opened`,
+    body: `${KEYNOTE_SUMMARY_2026}: the keynote lineup that set the tone for everything that followed.`,
     link: { href: "/speakers", text: "Meet the full keynote lineup" },
     // Images and alt text pulled straight from KEYNOTES rather than
     // retyped — added 21 September 2026 at ICL's request, replacing the
@@ -3191,7 +3233,7 @@ export const SUMMIT_UPDATES: readonly SummitUpdate[] = [
     // hand edit the way the other cards' media does.
     media: {
       type: "gallery",
-      images: KEYNOTES.map((k) => ({
+      images: KEYNOTES_2026.map((k) => ({
         src: k.photo,
         alt: `${k.name}, ${k.role}, ${k.org}`,
         // Shown as the crossfading caption under the portrait — kept short

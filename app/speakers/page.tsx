@@ -68,16 +68,18 @@ export default function Speakers() {
                   <div className={i % 2 ? "lg:[direction:ltr]" : ""}>
                     <p className="font-mono text-[12px] text-marigold">{k.label}</p>
                     <h2 className="h-lg text-white text-3xl sm:text-4xl mt-4">{k.name}</h2>
-                    <p className="text-[16px] text-white mt-3">{k.role}</p>
+                    {k.role && <p className="text-[16px] text-white mt-3">{k.role}</p>}
                     <p className="text-[16px] text-white font-medium">{k.org}</p>
 
-                    <div className="mt-8 max-w-2xl space-y-5">
-                      {k.bio.map((para, n) => (
-                        <p key={n} className="lede text-[17px] sm:text-[18px] text-white">
-                          {para}
-                        </p>
-                      ))}
-                    </div>
+                    {k.bio.length > 0 && (
+                      <div className="mt-8 max-w-2xl space-y-5">
+                        {k.bio.map((para, n) => (
+                          <p key={n} className="lede text-[17px] sm:text-[18px] text-white">
+                            {para}
+                          </p>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -108,21 +110,25 @@ export default function Speakers() {
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="h-sm text-white text-xl sm:text-2xl mt-2">{s.name}</h3>
-                <p className="text-[15px] text-white mt-2">{s.role}</p>
+                {s.role && <p className="text-[15px] text-white mt-2">{s.role}</p>}
                 <p className="text-[15px] text-white font-medium">{s.org}</p>
 
-                <div className="mt-4 max-w-md space-y-3">
-                  {s.bio.map((para, n) => (
-                    <p key={n} className="lede text-[15px] text-white">
-                      {para}
-                    </p>
-                  ))}
-                </div>
+                {s.bio.length > 0 && (
+                  <div className="mt-4 max-w-md space-y-3">
+                    {s.bio.map((para, n) => (
+                      <p key={n} className="lede text-[15px] text-white">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+                )}
 
-                <div className="mt-4 pt-4 border-t border-line max-w-md">
-                  <p className="eyebrow text-white mb-1 text-[11px]">Speaking on</p>
-                  <p className="h-sm text-white text-base">{s.topic}</p>
-                </div>
+                {s.topic && (
+                  <div className="mt-4 pt-4 border-t border-line max-w-md">
+                    <p className="eyebrow text-white mb-1 text-[11px]">Speaking on</p>
+                    <p className="h-sm text-white text-base">{s.topic}</p>
+                  </div>
+                )}
               </Reveal>
             ))}
           </div>
