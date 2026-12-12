@@ -1147,6 +1147,10 @@ export const KEYNOTES = [
 /** The keynotes who took the stage in 2026, for the recap's records. */
 export const KEYNOTES_2026 = KEYNOTES.filter((k) => !("since" in k));
 
+/** 2026 keynotes who stay on the 2027 line-up. Eng. Mike Mutungi, the
+ *  summit's convener, was reinstated on 12 December 2026 at ICL's request. */
+const KEYNOTES_2027_CARRYOVER: readonly string[] = ["mike-mutungi"];
+
 /**
  * The 2027 keynote line-up: what the homepage and /speakers show. On
  * 12 December 2026 ICL asked for the 2026 keynotes to come off the live
@@ -1155,7 +1159,9 @@ export const KEYNOTES_2026 = KEYNOTES.filter((k) => !("since" in k));
  * (the recap's photographs and the press item read it); only these pages
  * switched to this list.
  */
-export const KEYNOTES_2027 = KEYNOTES.filter((k) => "since" in k);
+export const KEYNOTES_2027 = KEYNOTES.filter(
+  (k) => "since" in k || KEYNOTES_2027_CARRYOVER.includes(k.slug),
+);
 
 /**
  * One sentence that says who the keynote speakers are, in words.
@@ -1174,7 +1180,7 @@ export const KEYNOTE_SUMMARY_2026 =
 
 /** The 2027 keynote line-up in words. Update it when a keynote is added. */
 export const KEYNOTE_SUMMARY =
-  "Charles White of Sustainable World Corporation and Jenny Jacobsson";
+  "Eng. Mike Mutungi, the summit\u2019s own convener, Charles White of Sustainable World Corporation and Jenny Jacobsson";
 
 /**
  * Written-out keynote count, same "derive, don't retype" reasoning as

@@ -151,7 +151,7 @@ export default function Page() {
                 {KEYNOTE_SUMMARY} &mdash; setting the tone before the tracks open.
               </p>
             </Reveal>
-            <div className="mx-auto grid max-w-3xl gap-12 sm:grid-cols-2">
+            <div className="mx-auto grid max-w-5xl gap-12 sm:grid-cols-3">
               {KEYNOTES_2027.map((k, i) => (
                 <Reveal key={k.slug} delay={Math.min(i, 5) * 80}>
                   <div className="keynote-frame portrait-tint aspect-[4/5] overflow-hidden bg-raise">
