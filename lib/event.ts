@@ -758,12 +758,13 @@ export const SPEAKERS = [
   },
   {
     /* Added 12 December 2026 at ICL's request: a panelist from Sustainable
-       World Corporation. Only a first name, the organisation and a photograph
-       have been supplied, so `role`, `topic` and `bio` are empty rather than
-       guessed, and the pages skip them. An empty `topic` matches no track on
-       /tracks. Fill in the full name, title, track and bio when they arrive. */
-    slug: "nabintu",
-    name: "Nabintu",
+       World Corporation. Only a name, the organisation and a photograph
+       have been supplied (the surname was added the same day), so `role`, `topic`
+       and `bio` are empty rather than guessed, and the pages skip them. An
+       empty `topic` matches no track on /tracks. Fill in the title, track and
+       bio when they arrive. */
+    slug: "nabintu-mujambere",
+    name: "Nabintu Mujambere",
     role: "",
     org: "Sustainable World Corporation",
     topic: "",
@@ -1238,6 +1239,22 @@ export const KEYNOTES = [
     since: 2027,
     bio: [],
   },
+  {
+    /* Added 12 December 2026 at ICL's request, same terms as Charles White
+       above: a photograph and a name are all that has been supplied, so
+       `role`, `org` and `bio` are empty rather than guessed (nothing found
+       online confirms her organisation). The pages skip empty fields. Fill
+       them in when they arrive. Supplied photo was 480x384 landscape,
+       cropped to 4:5 around the face and enlarged, so it is soft. */
+    slug: "jenny-jacobsson",
+    name: "Jenny Jacobsson",
+    role: "",
+    org: "",
+    photo: "/img/keynote-jenny-jacobsson.jpg",
+    label: "Keynote speaker",
+    since: 2027,
+    bio: [],
+  },
 ] as const;
 
 /** The keynotes who took the stage in 2026, for the recap's records. */
@@ -1258,9 +1275,9 @@ export const KEYNOTES_2026 = KEYNOTES.filter((k) => !("since" in k));
 export const KEYNOTE_SUMMARY_2026 =
   "Two Vice-Chancellors, the summit\u2019s own convener, the CEO of the Teachers Service Commission, Nairobi County\u2019s CECM for Business and Hustler Opportunities, and two Principal Secretaries \u2014 Basic Education, and Science, Research & Innovation";
 
-/** The 2027 line-up in words: SWC's Charles White first, then the 2026 names. */
+/** The 2027 line-up in words: the two 2027 additions first, then the 2026 names. */
 export const KEYNOTE_SUMMARY =
-  `Charles White of Sustainable World Corporation, ${KEYNOTE_SUMMARY_2026.charAt(0).toLowerCase()}${KEYNOTE_SUMMARY_2026.slice(1)}`;
+  `Charles White of Sustainable World Corporation, Jenny Jacobsson, ${KEYNOTE_SUMMARY_2026.charAt(0).toLowerCase()}${KEYNOTE_SUMMARY_2026.slice(1)}`;
 
 /**
  * Written-out keynote count, same "derive, don't retype" reasoning as

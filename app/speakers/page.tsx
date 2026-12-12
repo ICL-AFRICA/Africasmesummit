@@ -69,7 +69,7 @@ export default function Speakers() {
                     <p className="font-mono text-[12px] text-marigold">{k.label}</p>
                     <h2 className="h-lg text-white text-3xl sm:text-4xl mt-4">{k.name}</h2>
                     {k.role && <p className="text-[16px] text-white mt-3">{k.role}</p>}
-                    <p className="text-[16px] text-white font-medium">{k.org}</p>
+                    {k.org && <p className="text-[16px] text-white font-medium">{k.org}</p>}
 
                     {k.bio.length > 0 && (
                       <div className="mt-8 max-w-2xl space-y-5">

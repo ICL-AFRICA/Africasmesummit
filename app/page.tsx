@@ -151,7 +151,7 @@ export default function Page() {
                 {KEYNOTE_SUMMARY} &mdash; setting the tone before the tracks open.
               </p>
             </Reveal>
-            <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-4">
+            <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-3">
               {KEYNOTES.map((k, i) => (
                 <Reveal key={k.slug} delay={Math.min(i, 5) * 80}>
                   <div className="keynote-frame portrait-tint aspect-[4/5] overflow-hidden bg-raise">
@@ -161,7 +161,7 @@ export default function Page() {
                   <p className="eyebrow mb-2 mt-5 text-ink/45">{k.label}</p>
                   <h3 className="h-sm text-2xl">{k.name}</h3>
                   {k.role && <p className="mt-2 text-[16px] text-ink/70">{k.role}</p>}
-                  <p className="text-[16px] font-medium text-ink">{k.org}</p>
+                  {k.org && <p className="text-[16px] font-medium text-ink">{k.org}</p>}
                 </Reveal>
               ))}
             </div>
