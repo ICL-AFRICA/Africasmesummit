@@ -1261,6 +1261,16 @@ export const KEYNOTES = [
 export const KEYNOTES_2026 = KEYNOTES.filter((k) => !("since" in k));
 
 /**
+ * The 2027 keynote line-up: what the homepage and /speakers show. On
+ * 12 December 2026 ICL asked for the 2026 keynotes to come off the live
+ * line-up and leave only the new additions, Charles White and Jenny
+ * Jacobsson. KEYNOTES above stays whole because it is also the 2026 record
+ * (the recap's photographs and the press item read it); only these pages
+ * switched to this list.
+ */
+export const KEYNOTES_2027 = KEYNOTES.filter((k) => "since" in k);
+
+/**
  * One sentence that says who the keynote speakers are, in words.
  *
  * Exists because the homepage and /press described the same lineup in two
@@ -1275,9 +1285,9 @@ export const KEYNOTES_2026 = KEYNOTES.filter((k) => !("since" in k));
 export const KEYNOTE_SUMMARY_2026 =
   "Two Vice-Chancellors, the summit\u2019s own convener, the CEO of the Teachers Service Commission, Nairobi County\u2019s CECM for Business and Hustler Opportunities, and two Principal Secretaries \u2014 Basic Education, and Science, Research & Innovation";
 
-/** The 2027 line-up in words: the two 2027 additions first, then the 2026 names. */
+/** The 2027 keynote line-up in words. Update it when a keynote is added. */
 export const KEYNOTE_SUMMARY =
-  `Charles White of Sustainable World Corporation, Jenny Jacobsson, ${KEYNOTE_SUMMARY_2026.charAt(0).toLowerCase()}${KEYNOTE_SUMMARY_2026.slice(1)}`;
+  "Charles White of Sustainable World Corporation and Jenny Jacobsson";
 
 /**
  * Written-out keynote count, same "derive, don't retype" reasoning as
@@ -1291,8 +1301,8 @@ export const KEYNOTE_SUMMARY =
  * since "two Vice-Chancellors, the convener and the TSC CEO" isn't
  * something `countWord` can write.
  */
-export const KEYNOTE_COUNT = countWord(KEYNOTES.length);
-export const KEYNOTE_COUNT_CAP = countWordCap(KEYNOTES.length);
+export const KEYNOTE_COUNT = countWord(KEYNOTES_2027.length);
+export const KEYNOTE_COUNT_CAP = countWordCap(KEYNOTES_2027.length);
 
 /**
  * A slot in the running order.

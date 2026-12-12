@@ -15,7 +15,7 @@ import TicketSignupForm from "@/components/TicketSignupForm";
 import { HEADLINE, figure } from "@/lib/africa-data";
 import {
   EVENT, VENUE_SHORT, SPEAKERS, TRACKS, PATHS, FAQ, PARTNERS, PHOTOS, REASONS,
-  SPEAKER_COUNT_CAP, KEYNOTES, KEYNOTE_SUMMARY, NEXT_SUMMIT, SUMMIT_PHOTOS,
+  SPEAKER_COUNT_CAP, KEYNOTES_2027, KEYNOTE_SUMMARY, NEXT_SUMMIT, SUMMIT_PHOTOS,
   TICKETS_2027, passPrice, programmeSpanLabel,
 } from "@/lib/event";
 
@@ -145,14 +145,14 @@ export default function Page() {
         <section className="border-t border-rule bg-card tint-clay">
           <div className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 sm:py-24">
             <Reveal className="mb-14 text-center" as="div">
-              <p className="eyebrow mb-5 text-ink/45">Keynote · {EVENT.year} line-up</p>
+              <p className="eyebrow mb-5 text-ink/45">Keynote · {NEXT_SUMMIT.year} line-up</p>
               <h2 className="h-lg mx-auto max-w-2xl text-4xl sm:text-5xl">Before the tracks open</h2>
               <p className="lede mx-auto mt-5 max-w-2xl text-[16px] text-ink/70">
                 {KEYNOTE_SUMMARY} &mdash; setting the tone before the tracks open.
               </p>
             </Reveal>
-            <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-3">
-              {KEYNOTES.map((k, i) => (
+            <div className="mx-auto grid max-w-3xl gap-12 sm:grid-cols-2">
+              {KEYNOTES_2027.map((k, i) => (
                 <Reveal key={k.slug} delay={Math.min(i, 5) * 80}>
                   <div className="keynote-frame portrait-tint aspect-[4/5] overflow-hidden bg-raise">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

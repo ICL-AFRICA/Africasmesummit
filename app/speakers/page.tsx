@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import StickyBar from "@/components/StickyBar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { EVENT, VENUE_SHORT, SPEAKERS, PHOTOS, SPEAKER_COUNT, DATE_LONG, DATE_DAY_MONTH, KEYNOTES, KEYNOTE_COUNT, KEYNOTE_COUNT_CAP } from "@/lib/event";
+import { EVENT, VENUE_SHORT, SPEAKERS, PHOTOS, SPEAKER_COUNT, DATE_LONG, DATE_DAY_MONTH, KEYNOTES_2027, KEYNOTE_SUMMARY, KEYNOTE_COUNT, KEYNOTE_COUNT_CAP } from "@/lib/event";
 
 export const metadata: Metadata = {
   title: `Speakers — ${EVENT.name} ${EVENT.year}`,
@@ -43,20 +43,16 @@ export default function Speakers() {
         {/* ── Keynote speakers ──────────────────────────────────────── */}
         {/* Full-width alternating rows, same shape this page always used for
             every profile — kept deliberately larger than the panelist grid
-            below, since there are seven of these rather than nineteen. */}
+            below, since there are only a handful of these. */}
         <section className="border-b border-line bg-raise/40 tint-clay">
           <div className="mx-auto max-w-[1600px] px-5 sm:px-8 pt-12 sm:pt-16">
             <Reveal as="p" className="eyebrow text-marigold mb-2">Keynote</Reveal>
             <h2 className="h-sm text-white text-2xl sm:text-3xl">Before the tracks open</h2>
             <p className="lede mt-3 text-white/70 max-w-2xl text-[16px]">
-              Two Vice-Chancellors, the summit&rsquo;s own convener, the CEO of the
-              Teachers Service Commission, Nairobi County&rsquo;s CECM for Business
-              and Hustler Opportunities, and two Principal Secretaries &mdash;
-              Basic Education, and Science, Research &amp; Innovation &mdash; on
-              stage before the panel speakers below.
+              {KEYNOTE_SUMMARY}, on stage before the panel speakers below.
             </p>
           </div>
-          {KEYNOTES.map((k, i) => (
+          {KEYNOTES_2027.map((k, i) => (
             <Reveal key={k.slug} as="div" id={k.slug} className={i > 0 ? "border-t border-line" : ""}>
               <div className="mx-auto max-w-[1600px] px-5 sm:px-8 py-14 sm:py-20">
                 <div className={`grid gap-10 lg:gap-16 lg:grid-cols-[minmax(0,26rem)_1fr] items-start ${i % 2 ? "lg:[direction:rtl]" : ""}`}>
