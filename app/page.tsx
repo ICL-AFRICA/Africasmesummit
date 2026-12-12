@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Btn from "@/components/Btn";
 import TicketBtn from "@/components/TicketBtn";
+import TikoHubBtn from "@/components/TikoHubBtn";
 import HeroVideo from "@/components/HeroVideo";
 import StickyBar from "@/components/StickyBar";
 import TicketTicker from "@/components/TicketTicker";
@@ -102,6 +103,7 @@ export default function Page() {
                   tag="Recap"
                   label={String(EVENT.year)}
                 />
+                <TikoHubBtn tone="onDark" />
                 <TicketBtn tone="gold" />
               </div>
             </div>
@@ -350,6 +352,12 @@ export default function Page() {
                   </Reveal>
                 );
               })}
+            </div>
+            <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-4 border-t border-rule pt-10 text-center">
+              <p className="text-[16px] text-ink">
+                Know which pass you want? Skip the form and book and pay directly on TikoHub.
+              </p>
+              <TikoHubBtn tone="primary" />
             </div>
             <p className="mt-8 text-center text-[16px] text-ink">
               Exhibiting or sponsoring?{" "}

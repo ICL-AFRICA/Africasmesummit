@@ -479,6 +479,19 @@ export const TICKET_CTA = `Grab a ticket — ${TICKET_PRICE}`;
  * read this) and the switch above decides. Selling: the price label and the
  * TikoHub listing. Not selling: "Register" and the sign-up form.
  */
+/**
+ * The direct route to TikoHub, added 12 December 2026 at ICL's request. It
+ * is NOT the ticket button: "Register" (TICKET_ACTION) goes through the
+ * sign-up form first so we capture the delegate, then sends them to
+ * TikoHub. This one skips the form for people who would rather go straight
+ * to the booking page. Always goes to TikoHub whatever TICKETING_OPEN says,
+ * and is rendered only by <TikoHubBtn />.
+ */
+export const TIKOHUB_ACTION = {
+  label: "Book on TikoHub",
+  href: EVENT.ticketUrl,
+} as const;
+
 export const TICKET_ACTION = TICKETING_OPEN
   ? ({ label: TICKET_CTA, href: EVENT.ticketUrl, internal: false } as const)
   : ({ label: "Register", href: "/#updates", internal: true } as const);
