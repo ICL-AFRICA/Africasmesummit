@@ -223,8 +223,8 @@ export const BROCHURE_URL = "/brochure/africa-sme-summit-brochure.pdf";
 
 /**
  * The 2027 programme, downloadable from the homepage Programme section:
- * "Africa SME Summit 2027 Programme of Events 1.0.1", the updated file
- * received 11 December 2026, which replaced the 7 December version.
+ * "Africa SME Summit 2027 Programme of Events (revised)", received 15
+ * December 2026, which replaced 1.0.1 (11 December).
  * TIMETABLE_2027 and TRACKS below are transcribed from this file, and the
  * file stays the source of truth. Note it is Sustainable World
  * Corporation-branded, lists ian.wangari@ichooselife.or.ke as the contact,
@@ -719,6 +719,9 @@ export type Track = {
    *  order the site lists the tracks in. The timetable sorts by this. */
   slot: number;
   name: string;
+  /** The revised programme's own title for the session (A–F). The site keeps
+   *  `name` as the track's name; the timetable shows both. */
+  session: { code: string; title: string; lead: string };
   /** When it runs on summit day, as the programme prints it. */
   time: string;
   line: string;
@@ -729,11 +732,11 @@ export type Track = {
 
 /** The two breakout blocks on summit day, as the programme times them: three
  *  sessions after the 11:00 AM plenary, three more after lunch. */
-const TRACK_AM = "11:30 AM";
-const TRACK_PM = "2:00 PM";
+export const TRACK_AM = "11:45 AM";
+export const TRACK_PM = "2:00 PM";
 
 /**
- * The six 2027 tracks. The programme runs three breakout sessions from 11:30
+ * The six 2027 tracks. The programme runs three breakout sessions from 11:45
  * AM and three from 2:00 PM (`slot` is that order, and the timetable sorts by
  * it). The site lists them in a different, deliberate order, set on 12
  * December 2026 at ICL's request: Policy, Finance, Culture, Support, Human
@@ -742,6 +745,11 @@ const TRACK_PM = "2:00 PM";
  * Reset on 11 December 2026 from "Africa SME Summit 2027 Programme of Events
  * 1.0.1" (the updated file), which replaced the five-track version of 7
  * December. The names below are the programme's own wording.
+ *
+ * `session` carries the revised programme's own title and lead for the same
+ * session (received 15 December 2026, which renamed the breakouts A-F). It
+ * appears in the timetable only: ICL chose to keep the track names above on
+ * the homepage and /tracks.
  *
  * `name` is the linking key: a speaker's `topic` matches it exactly, which is
  * how /tracks lists who is on each track without a second copy of that
@@ -768,8 +776,9 @@ const TRACK_PM = "2:00 PM";
  */
 export const TRACKS: readonly Track[] = [
   {
-    n: "01", slug: "policy-entrepreneurship-ecosystem", slot: 5,
+    n: "01", slug: "policy-entrepreneurship-ecosystem", slot: 4,
     name: "Policy & African Entrepreneurship Ecosystem Strengthening",
+    session: { code: "D", title: "From Policy to Practice", lead: "Nairobi City County" },
     time: TRACK_PM,
     line: "",
     who: "",
@@ -779,6 +788,7 @@ export const TRACKS: readonly Track[] = [
   {
     n: "02", slug: "finance-capital-investment", slot: 1,
     name: "Finance, Capital & Investment",
+    session: { code: "A", title: "Show Me the Money", lead: "CMA" },
     time: TRACK_AM,
     line: "Where the money actually is, and what lenders need to see from you.",
     who: "Business owners ready to raise capital, or fix the finances they already have.",
@@ -792,6 +802,7 @@ export const TRACKS: readonly Track[] = [
   {
     n: "03", slug: "cultural-transformation-ai-technology", slot: 3,
     name: "Cultural Transformation Through Adopting AI and Technology for Business Growth",
+    session: { code: "C", title: "Smart & Green", lead: "I Choose Life-Africa" },
     time: TRACK_AM,
     line: "",
     who: "",
@@ -799,8 +810,9 @@ export const TRACKS: readonly Track[] = [
     outcomes: [],
   },
   {
-    n: "04", slug: "enterprise-support", slot: 6,
+    n: "04", slug: "enterprise-support", slot: 5,
     name: "Enterprise Support",
+    session: { code: "E", title: "Who Has Your Back?", lead: "ASSEK & University of Leipzig" },
     time: TRACK_PM,
     line: "",
     who: "",
@@ -808,8 +820,9 @@ export const TRACKS: readonly Track[] = [
     outcomes: [],
   },
   {
-    n: "05", slug: "industry-academia-collaboration", slot: 4,
+    n: "05", slug: "industry-academia-collaboration", slot: 6,
     name: "Industry and Academia Collaboration for Workforce Development",
+    session: { code: "F", title: "Skills for a Green Economy", lead: "I Choose Life-Africa & universities" },
     time: TRACK_PM,
     line: "Putting a university research team on a problem in your business.",
     who: "Researchers, institutions and entrepreneurs ready to turn research into revenue.",
@@ -824,6 +837,7 @@ export const TRACKS: readonly Track[] = [
   {
     n: "06", slug: "market-access-cross-border-trade", slot: 2,
     name: "Market Access and Cross Border Trade",
+    session: { code: "B", title: "Beyond the County Line", lead: "SWC" },
     time: TRACK_AM,
     line: "Getting your product across a border and into a new market, and building the partners to keep it there.",
     who: "Businesses ready to expand beyond their local market, within Africa and under the African Continental Free Trade Area.",
@@ -1336,8 +1350,8 @@ export const AGENDA_END = AGENDA[AGENDA.length - 1].time;
 
 /**
  * THE 2027 TIMETABLE — five days, 8–12 March 2027, transcribed from
- * "SWC 2027 Programme of Events 1.0.1" (received 7 December 2026), which
- * replaces the 27.11.2026 timetable. The summit day is Wednesday 10 March
+ * "Africa SME Summit 2027 Programme of Events (revised)" (received 15
+ * December 2026), which replaces version 1.0.1 of 11 December. The summit day is Wednesday 10 March
  * (NEXT_SUMMIT); Monday and Tuesday are at Woodmere Grand Hotel; Thursday is
  * industry visits and Friday excursions and departure.
  *
@@ -1385,13 +1399,16 @@ const T_TEA_AM: TimetableItem = { time: "10:30 AM", title: "Tea break", kind: "b
 const T_LUNCH: TimetableItem = { time: "1:00 PM", title: "Lunch break", kind: "break" };
 const T_TEA_PM: TimetableItem = { time: "4:00 PM", title: "Tea break", kind: "break" };
 const T_DEPART: TimetableItem = { time: "5:00 PM", title: "Departure", kind: "departure" };
-const T_PD: TimetableItem = { time: "11:00 AM", title: "Personal Development", list: ["Sustainability"] };
 /** The summit day's breakout sessions, read from TRACKS so the timetable and
- *  /tracks cannot disagree about which session runs when. */
-const inProgrammeOrder = (time: string) =>
-  TRACKS.filter((t) => t.time === time).sort((x, y) => x.slot - y.slot).map((t) => t.name);
-const BREAKOUTS_AM = inProgrammeOrder(TRACK_AM);
-const BREAKOUTS_PM = inProgrammeOrder(TRACK_PM);
+ *  /tracks cannot disagree about which session runs when. Each line is the
+ *  programme's own title for the session (A to F) followed by the site's
+ *  name for the track and the programme's lead. */
+const breakoutsAt = (time: string) =>
+  TRACKS.filter((t) => t.time === time)
+    .sort((x, y) => x.slot - y.slot)
+    .map((t) => `${t.session.code} \u00b7 ${t.session.title} \u2014 ${t.name} \u00b7 Lead: ${t.session.lead}`);
+const BREAKOUTS_AM = breakoutsAt(TRACK_AM);
+const BREAKOUTS_PM = breakoutsAt(TRACK_PM);
 
 export const TIMETABLE_2027: readonly TimetableDay[] = [
   {
@@ -1402,11 +1419,41 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
     items: [
       T_ARRIVE,
       { time: "8:30 AM", title: "Opening prayers" },
-      { time: "9:00 AM", title: "Personal Development", list: ["Sustainability"] },
+      {
+        time: "9:00 AM",
+        title: "Sustaining personal growth",
+        list: [
+          "1. Sustaining personal growth",
+          "2. Energy and pace management",
+          "3. Habit architecture and systems",
+          "4. Adaptive resilience and mindset",
+          "5. Lifelong learning and unlearning",
+          "6. Values alignment and purpose",
+        ],
+      },
       T_TEA_AM,
-      T_PD,
+      {
+        time: "11:00 AM",
+        title: "Personal development for sustainability",
+        list: [
+          "1. Systems thinking and complexity",
+          "2. Sustainable lifestyle and conscious consumption",
+          "3. Future-oriented thinking",
+          "4. Empathy, inclusion and collaboration",
+          "5. Ethical leadership and agency",
+        ],
+      },
       T_LUNCH,
-      { ...T_PD, time: "2:00 PM" },
+      {
+        time: "2:00 PM",
+        title: "Personal development sustainability clinics",
+        list: [
+          "1. Baseline and reality assessment clinics",
+          "2. Target-setting and architecture clinics",
+          "3. Sustainability and burnout-proofing clinics",
+          "4. Execution, accountability and course-correction clinics",
+        ],
+      },
       T_TEA_PM,
     ],
   },
@@ -1418,27 +1465,26 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
     items: [
       T_ARRIVE,
       { time: "8:30 AM", title: "Opening prayer, welcome and purpose of the day" },
-      { time: "8:50 AM", title: "Leader or follower? Competing in the sustainability transition" },
-      { time: "9:10 AM", title: "Kenya\u2019s move to IFRS S1 and S2: what it means for SMEs" },
-      { time: "9:30 AM", title: "Sustainability reporting: what it means for business" },
-      { time: "10:00 AM", title: "Where do you stand? Live SME readiness assessment" },
+      { time: "8:45 AM", title: "Why sustainability pays: lessons from European reporting", note: "Sustainable World Corporation" },
+      { time: "9:10 AM", title: "Kenya\u2019s move to IFRS S1 and S2: what it means for SMEs", note: "ICPAK" },
+      { time: "9:40 AM", title: "From cost centre to competitive edge: fireside chat", note: "A public interest entity and an SME supplier" },
+      { time: "10:05 AM", title: "Where do you stand? Live SME readiness check", note: "ICPAK" },
       T_TEA_AM,
       {
         time: "11:00 AM",
-        title: "Training clinics: three parallel tracks",
+        title: "Masterclass clinics (choose one)",
         list: [
-          "A \u00b7 From compliance to competitiveness",
-          "B \u00b7 Designing a sustainable business strategy",
-          "C \u00b7 AI-powered SMEs",
+          "A \u00b7 Measure it: IFRS S1 and S2 basics for SMEs \u00b7 ICPAK",
+          "B \u00b7 Waste to wealth: circular business models \u00b7 Ministry of Environment, Nairobi City County, Taka Taka Ni Mali and KEPSA",
+          "C \u00b7 Get investor-ready: build your green finance pitch \u00b7 I&M Bank and Villgro Africa",
+          "D \u00b7 Family business and succession \u00b7 ICEA LION",
         ],
       },
-      { time: "12:15 PM", title: "Roadmap lab: my 90-day action plan" },
       T_LUNCH,
-      { time: "2:00 PM", title: "Panel: financing the transition" },
-      { time: "2:45 PM", title: "Matchmaking hub: advisers, universities and financiers" },
-      { time: "3:30 PM", title: "Tracking the journey: 10 \u2192 20 \u2192 100" },
+      { time: "2:00 PM", title: "Roadmap lab: my 90-day action plan", note: "Sustainable World Corporation" },
+      { time: "3:00 PM", title: "Meet your match: book your Wednesday deal room meetings" },
       T_TEA_PM,
-      { time: "4:30 PM", title: "Day 2 wrap-up: commitments, evaluation and main summit preview" },
+      { time: "4:30 PM", title: "10 \u2192 20 \u2192 100: join the reporting cohort and main summit preview" },
       T_DEPART,
     ],
   },
@@ -1449,31 +1495,41 @@ export const TIMETABLE_2027: readonly TimetableDay[] = [
     place: "Emara Ole Sereni",
     main: true,
     items: [
-      T_ARRIVE,
-      { time: "8:30 AM", title: "National Anthem and Opening Prayer" },
-      { time: "9:00 AM", title: "Introductions and Acknowledgements" },
-      { time: "9:10 AM", title: "Sustainable World Corporation Global" },
-      { time: "9:15 AM", title: "State of African SMEs" },
-      { time: "9:30 AM", title: "Scaling the Growth of Africa\u2019s SMEs" },
-      { time: "10:00 AM", title: "Keynote Address" },
+      { ...T_ARRIVE, note: "The exhibition and the \u201cAsk the Regulator\u201d desks are open all day" },
+      { time: "8:30 AM", title: "National Anthem, EAC Anthem and opening prayer" },
+      { time: "8:40 AM", title: "Introductions, acknowledgements and purpose of the day", note: "MC / I Choose Life-Africa" },
+      { time: "8:50 AM", title: "Opening remarks: the State of African SMEs 2027, a global view", note: "Sustainable World Corporation" },
+      { time: "9:10 AM", title: "Nairobi: building Africa\u2019s most SME-friendly city", note: "Nairobi City County" },
+      { time: "9:20 AM", title: "Keynote: scaling sustainable SME growth in Africa" },
       {
-        time: "10:15 AM",
+        time: "9:40 AM",
+        title: "Opening remarks and official opening: turning waste into wealth",
+        note: "How SMEs can tap into Kenya\u2019s KES 45.4B circular economy strategy \u00b7 Ministry of Environment, Climate Change and Forestry (Guest of Honour)",
+      },
+      {
+        time: "9:55 AM",
         title: "Launches",
         list: [
-          "Nairobi City County MSMEs Policy",
-          "Kenya ESOs Assessment Report",
-          "Scaling Sustainable SMEs Growth in Africa Baseline Report",
-          "KBIT Curriculum",
+          "Nairobi City County MSMEs Policy \u00b7 Nairobi City County",
+          "Kenya ESOs Assessment Report \u00b7 Allan Gray Philanthropy",
+          "Scaling Sustainable SMEs Growth in Africa Baseline Report \u00b7 ASSEK",
+          "KBIT Curriculum \u00b7 Ministry of Co-operatives and MSMEs Development",
         ],
       },
-      T_TEA_AM,
-      { time: "11:00 AM", title: "Sustainable Business Competitiveness" },
-      { time: "11:30 AM", title: "Breakout sessions", list: BREAKOUTS_AM },
-      T_LUNCH,
-      { time: "2:00 PM", title: "Breakout sessions", list: BREAKOUTS_PM },
-      { time: "3:30 PM", title: "SWC 2027 Awards", list: ["Best ESOs", "Best SMEs", "Best University"] },
-      T_TEA_PM,
-      { time: "4:30 PM", title: "Networking, deal making, pitching and exhibition" },
+      { time: "10:25 AM", title: "Group photo" },
+      { ...T_TEA_AM, title: "Tea break and exhibition" },
+      {
+        time: "11:00 AM",
+        title: "Grow Greener \u00b7 plenary panel: your customer is already reporting",
+        note: "What IFRS S1 and S2 mean for SME suppliers \u00b7 ICPAK, Capital Markets Authority, a listed company and an SME",
+      },
+      { time: "11:45 AM", title: "Grow Bigger \u00b7 breakout sessions (choose one)", list: BREAKOUTS_AM },
+      { ...T_LUNCH, note: "Hosted tables by sector" },
+      { time: "2:00 PM", title: "Grow Together \u00b7 breakout sessions (choose one)", list: BREAKOUTS_PM },
+      { time: "3:00 PM", title: "Report-back: what we heard, what we\u2019ll do", note: "One commitment per room" },
+      { time: "3:20 PM", title: "Tea, deal room, pitch stage and exhibition", note: "Book 1-to-1 meetings in advance" },
+      { time: "4:15 PM", title: "SWC 2027 Awards", list: ["Best ESOs", "Best SMEs", "Best University"] },
+      { time: "4:50 PM", title: "Closing commitments, vote of thanks, evaluation and prayer", note: "ICL / SWC" },
       T_DEPART,
     ],
   },

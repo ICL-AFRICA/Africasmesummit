@@ -4,7 +4,7 @@ import Btn from "@/components/Btn";
 import TicketBtn from "@/components/TicketBtn";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
-import { EVENT, NEXT_SUMMIT, TRACKS, TRACK_EXTRAS, SPEAKERS, PHOTOS } from "@/lib/event";
+import { EVENT, NEXT_SUMMIT, TRACKS, TRACK_AM, TRACK_PM, TRACK_EXTRAS, SPEAKERS, PHOTOS } from "@/lib/event";
 
 export const metadata: Metadata = {
   title: `The six tracks — ${EVENT.name} ${NEXT_SUMMIT.year}`,
@@ -25,7 +25,7 @@ export default function Tracks() {
       current="/tracks"
       eyebrow={`Six tracks · ${NEXT_SUMMIT.label}`}
       title="Pick what your business actually needs"
-      lede="Six breakout sessions on summit day: three from 11:30 AM and three from 2:00 PM. This is what each one covers, with more detail added as the programme firms up."
+      lede={`Six breakout sessions on summit day: three from ${TRACK_AM} and three from ${TRACK_PM}. This is what each one covers, with more detail added as the programme firms up.`}
     >
       {TRACKS.map((t, i) => {
         /* Who is on a track is not restated here — it is derived from the
@@ -163,7 +163,7 @@ export default function Tracks() {
               Six sessions, one summit day.
             </h2>
             <p className="lede mt-5 text-white text-[17px]">
-              Three breakout sessions from 11:30 AM and three from 2:00 PM. <span className="venue-float">{NEXT_SUMMIT.venue}</span>, {NEXT_SUMMIT.label}.
+              Three breakout sessions from {TRACK_AM} and three from {TRACK_PM}. <span className="venue-float">{NEXT_SUMMIT.venue}</span>, {NEXT_SUMMIT.label}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <TicketBtn tone="gold" />
