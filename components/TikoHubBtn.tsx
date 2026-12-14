@@ -2,11 +2,10 @@ import Btn from "@/components/Btn";
 import { TIKOHUB_ACTION } from "@/lib/event";
 
 /**
- * The direct-to-TikoHub button. Deliberately a different button from
- * <TicketBtn />: that one says "Register" and goes through our sign-up form
- * first; this one skips the form and opens the TikoHub booking page, for
- * people who already know which pass they want. Label and destination come
- * from TIKOHUB_ACTION in lib/event.ts, never typed here.
+ * No longer rendered anywhere. "Pay now" is now the ticket button itself
+ * (<TicketBtn />), so a separate direct-to-TikoHub button is redundant. Kept
+ * only so the file does not vanish under someone's feet: delete it with
+ * `git rm components/TikoHubBtn.tsx` when convenient.
  */
 export default function TikoHubBtn({
   tone,

@@ -4,7 +4,8 @@ import Reveal from "@/components/Reveal";
 import StandBooking from "@/components/StandBooking";
 import Btn from "@/components/Btn";
 import TicketBtn from "@/components/TicketBtn";
-import { EVENT, STAND_OPTIONS, FLOOR_PLAN, DATE_LONG, BOOKING_ACTION, TICKETING_OPEN, RATES_NOTE_2026, USD_NOTE, usdFromKes } from "@/lib/event";
+import PayDialog from "@/components/PayDialog";
+import { EVENT, STAND_OPTIONS, FLOOR_PLAN, DATE_LONG, USD_NOTE, usdFromKes } from "@/lib/event";
 
 export const metadata: Metadata = {
   title: `Book a stand — ${EVENT.name} ${EVENT.year}`,
@@ -52,20 +53,18 @@ export default function Exhibit() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={BOOKING_ACTION.href}
+                <PayDialog
+                  item={s.name}
+                  amount={s.price}
+                  currency={s.currency}
                   className={`rounded-lg mt-8 inline-flex justify-center px-6 py-3.5 text-[16px] font-medium ${
                     i === 0 ? "btn-gold" : "btn-glass"}`}
-                >
-                  {BOOKING_ACTION.book}
-                </a>
+                />
               </Reveal>
             ))}
           </div>
           <p className="mt-6 text-[16px] text-white">
-            {TICKETING_OPEN
-              ? "Booths are bookable directly and allocated in the order they are paid for. Questions about position or what fits? Ask below. " + USD_NOTE
-              : RATES_NOTE_2026}
+            Stands are paid by M-Pesa Paybill and allocated in the order they are paid for. Press Pay now on a stand to see the payment details. {USD_NOTE}
           </p>
         </div>
       </section>
@@ -79,9 +78,9 @@ export default function Exhibit() {
             <p className="eyebrow text-white mb-5">Reserve a stand</p>
             <h2 className="h-lg text-white text-3xl sm:text-4xl">Choose your spot in the hall</h2>
             <p className="lede mt-5 text-white text-[17px] max-w-2xl">
-              {totalStands} stands in {FLOOR_PLAN[0].name}. Pick the one you want and
-              tell us what you are bringing — stands are allocated in the order
-              enquiries arrive, and we confirm within two working days.
+              {totalStands} stands in {FLOOR_PLAN[0].name}. Pick the one you want
+              on the plan and the payment details appear below. Stands are
+              allocated in the order they are paid for.
             </p>
           </Reveal>
 

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Btn from "@/components/Btn";
 import TicketBtn from "@/components/TicketBtn";
-import TikoHubBtn from "@/components/TikoHubBtn";
 import HeroVideo from "@/components/HeroVideo";
 import StickyBar from "@/components/StickyBar";
 import TicketTicker from "@/components/TicketTicker";
@@ -12,12 +11,11 @@ import SiteFooter from "@/components/SiteFooter";
 import VenueHoverButton from "@/components/VenueHoverButton";
 import Reveal from "@/components/Reveal";
 import Timetable from "@/components/Timetable";
-import TicketSignupForm from "@/components/TicketSignupForm";
 import { HEADLINE, figure } from "@/lib/africa-data";
 import {
   EVENT, VENUE_SHORT, SPEAKERS, TRACKS, PATHS, FAQ, PARTNERS, PHOTOS, REASONS,
   SPEAKER_COUNT_CAP, KEYNOTES_2027, KEYNOTE_SUMMARY, NEXT_SUMMIT, SUMMIT_PHOTOS,
-  TICKETS_2027, passPrice, programmeSpanLabel,
+  TICKETS_2027, TICKET_ACTION, passPrice, programmeSpanLabel,
 } from "@/lib/event";
 
 /**
@@ -25,12 +23,11 @@ import {
  * section order it had before the summit, filled with 2027 details:
  *
  *   hero → statement → keynote speakers → panel speaker wall → agenda →
- *   six tracks → three paths → five reasons → tickets → sign-up → partners →
+ *   six tracks → three paths → five reasons → tickets → partners →
  *   questions → close
  *
- * The sign-up form is the one section the old page did not have: every
- * Register button on the site goes to #updates, so it sits right after the
- * tickets. The eight-chapter "one story" version is kept in
+ * There is no sign-up form: removed 15 December 2026. Every "Pay now" button
+ * goes straight to TikoHub. The eight-chapter "one story" version is kept in
  * archive/homepage-story. Speakers, the running order and the partner strip
  * are the 2026 ones and are labelled as such; prices, date and buttons are
  * 2027 and follow TICKETING_OPEN in lib/event.ts.
@@ -103,7 +100,6 @@ export default function Page() {
                   tag="Recap"
                   label={String(EVENT.year)}
                 />
-                <TikoHubBtn tone="onDark" />
                 <TicketBtn tone="gold" />
               </div>
             </div>
@@ -311,8 +307,7 @@ export default function Page() {
         </section>
 
         {/* ── Tickets: the confirmed 2027 passes ───────────────────────── */}
-        {/* Nothing is on sale yet (TICKETING_OPEN in lib/event.ts), so each
-            button goes to the sign-up form below with the pass preselected.
+        {/* Each button is "Pay now" and goes straight to TikoHub.
             Prices come from TICKETS_2027; accents rotate, clay is left out. */}
         <section id="tickets" className="scroll-mt-24 bg-paper tint-indigo">
           <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 sm:py-28">
@@ -323,7 +318,7 @@ export default function Page() {
               </h2>
               <p className="lede mx-auto mt-6 max-w-xl text-[18px] text-ink">
                 Delegate prices for {programmeSpanLabel()}. Non-Kenyans pay in USD; Kenyan residents pay in KES.
-                Choose a pass below and register, then you are taken to TikoHub to book and pay.
+                Choose a pass below and press Pay now to book and pay on TikoHub.
               </p>
             </Reveal>
             <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3 lg:gap-8">
@@ -345,42 +340,22 @@ export default function Page() {
                       ))}
                     </ul>
                     <div className="mt-auto pt-9">
-                      <Link href={`/?ticket=${t.slug}#updates`} className={`inline-flex w-full justify-center rounded-lg px-6 py-3.5 text-[16px] font-medium ${i === 1 ? "btn-gold" : "btn-navy"}`}>
-                        Choose {t.tier}
-                      </Link>
+                      <a href={TICKET_ACTION.href} className={`inline-flex w-full justify-center rounded-lg px-6 py-3.5 text-[16px] font-medium ${i === 1 ? "btn-gold" : "btn-navy"}`}>
+                        {TICKET_ACTION.label}<span className="sr-only"> for the {t.tier}</span>
+                      </a>
                     </div>
                   </Reveal>
                 );
               })}
             </div>
-            <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-4 border-t border-rule pt-10 text-center">
-              <p className="text-[16px] text-ink">
-                Know which pass you want? Skip the form and book and pay directly on TikoHub.
-              </p>
-              <TikoHubBtn tone="primary" />
-            </div>
+            <p className="mt-10 text-center text-[16px] text-ink">
+              Passes are booked and paid on TikoHub, our ticketing partner.
+            </p>
             <p className="mt-8 text-center text-[16px] text-ink">
               Exhibiting or sponsoring?{" "}
               <Link href="/exhibit" className="underline underline-offset-4 hover:text-ink">Exhibit</Link> ·{" "}
               <Link href="/partner" className="underline underline-offset-4 hover:text-ink">Partner</Link>.
             </p>
-          </div>
-        </section>
-
-        {/* ── Register: the sign-up form every Register button goes to ──── */}
-        <section id="updates" className="scroll-mt-24 bg-ink tint-marigold">
-          <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-2">
-            <Reveal>
-              <Head eyebrow="Register" dark>Register for {NEXT_SUMMIT.year}.</Head>
-              <p className="lede mt-6 max-w-lg text-[18px] text-white">
-                Tell us who you are, pick the tracks you care about and choose a pass. You will see
-                your price straight away. Once you register, you are taken to TikoHub, our ticketing
-                partner, to book and pay.
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <TicketSignupForm />
-            </Reveal>
           </div>
         </section>
 

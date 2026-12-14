@@ -41,7 +41,7 @@ Nothing on this site stops working if you do.`,
   },
   {
     h: "What we do with it",
-    p: `We use what you send us to reply to you and to organise the summit. If you register for a ticket, that transaction happens with our ticketing provider under its own terms and we receive your name and contact details for the delegate list. Payment details never reach this website.`,
+    p: `We use what you send us to reply to you and to organise the summit. If you buy a ticket, that transaction happens with our ticketing provider under its own terms and we receive your name and contact details for the delegate list. Payment details never reach this website.`,
   },
   {
     h: "Who else sees it",

@@ -36,14 +36,12 @@ export const EVENT = {
   venue: "Ole Sereni",
   venueDetail: "Mombasa Road, Nairobi",
   city: "Nairobi, Kenya",
-  /* TikoHub, chosen 8 December 2026: the 2027 event's listing, where a
-     registered visitor books and pays. TICKETING_OPEN stays false, so no
-     button on the site links here directly — every "Register" button goes to
-     the sign-up form (/#updates), and the form's confirmation is what sends
-     the person on to this URL (components/TicketSignupForm.tsx). If
-     TICKETING_OPEN is ever flipped, the ticket buttons would skip the form and
-     come straight here: see its checklist. BOOKING_URL is deliberately not
-     set to this, since the listing has no stand or sponsorship options. */
+  /* TikoHub, chosen 8 December 2026: the 2027 event's listing. Every "Pay now"
+     button on the site goes straight here (TICKET_ACTION). There is no
+     registration step on the site any more: removed 15 December 2026 at ICL's
+     request. Stands and partnership packages are not on TikoHub (the listing
+     has no stand or sponsorship options); they are paid by M-Pesa Paybill,
+     see PAYBILL. */
   ticketUrl: "https://tikohub.com/events/africa-sme-summit-2027",
   /* ONE email address for the whole site. Everything that invites a reply
      uses it: the footer, the contact page, the exhibit and partner pages,
@@ -161,6 +159,13 @@ export const NEXT_SUMMIT = {
 /**
  * THE PHASE SWITCH. false = nothing is for sale; true = tickets are on sale.
  *
+ * NOTE, 15 December 2026: the registration form and every "Register" button
+ * are gone. Whatever this says, the ticket button now reads "Pay now" and goes
+ * to TikoHub (TICKET_ACTION), and stands and partner packages show the
+ * Paybill details (PAYBILL). This switch still drives the early-bird bar, the
+ * ticker, the price labels and the schema.org price; the wording below about
+ * "Register" and the sign-up form describes the earlier behaviour.
+ *
  * Added 19 October 2026, when the 2026 summit was over and the 2027 one had a
  * month but no date and no ticket listing. Until 2027 tickets exist, every
  * "Get a ticket" button on the site (hero, nav, mobile menu, every page
@@ -171,8 +176,7 @@ export const NEXT_SUMMIT = {
  *
  * WHEN 2027 TICKETING OPENS — the whole checklist:
  *   1. Choose the ticketing provider, create the 2027 event there and put its
- *      URL in EVENT.ticketUrl and BOOKING_URL — both point at the sign-up
- *      form for now, deliberately: no provider link may appear until then.
+ *      URL in EVENT.ticketUrl (the "Pay now" buttons follow it).
  *   2. Set the 2027 prices in TICKETS and the early-bird deadline in
  *      EARLY_BIRD_ENDS (still 15 September 2026).
  *   3. Set NEXT_SUMMIT.starts, .label and .dateConfirmed, above.
@@ -187,23 +191,25 @@ export const TICKETING_OPEN = false;
 
 
 /**
- * Where the sponsorship tiers and the exhibition booths send people.
+ * How stands and partnership packages are paid: M-Pesa Paybill. Added
+ * 15 December 2026 at ICL's request. Choosing a stand on /exhibit or a package
+ * on /partner shows these details (components/PayDialog.tsx and
+ * components/PaybillDetails.tsx); there is no booking form. Prices are the
+ * fixed ones in STAND_OPTIONS and SPONSOR_TIERS, so the amount is always
+ * that price in KES, and the account number is the same for everyone.
  *
- * A literal, not derived. It used to be `${EVENT.ticketUrl}/booking`, which
- * skipped the event page and landed on TikoHub's booking step — one click
- * closer to paying for someone who had already chosen. This slug has no
- * /booking path (it 404s), so that shortcut is gone: these buttons now land
- * on the event page, the same place the general "Grab a ticket" buttons go,
- * reached by a different URL.
- *
- * Both URLs are live and serve the same event — /events/562 and this slug —
- * so the two constants are aliases rather than different destinations. If the
- * extra click matters, https://tikohub.com/events/562/booking still works.
- *
- * The odd-looking "sme-s" is correct: the listing is titled "Africa SME's
- * Summit". Verified — the tidier africa-sme-summit returns 404.
+ * !! PLACEHOLDER DIGITS. `number` and `account` below are NOT real. Replace
+ * both with ICL's real Paybill and account number, and check `name` matches
+ * what M-Pesa shows when the Paybill is typed in, BEFORE this goes live.
+ * `isPlaceholder` makes the page say so out loud while it is true; set it to
+ * false when the real numbers are in.
  */
-export const BOOKING_URL = "/#updates";
+export const PAYBILL = {
+  number: "000000",
+  account: "0000000000",
+  name: "I Choose Life Africa",
+  isPlaceholder: true,
+} as const;
 
 /**
  * The sponsorship/partnership brochure, downloadable from /partner.
@@ -366,9 +372,7 @@ export const TICKETS = [
  * "1 Day Student Pass"), so that is all it carries: do not invent one.
  *
  * Nothing can be bought on the site yet (TICKETING_OPEN): the buttons lead to
- * the sign-up form with the pass preselected. v8 of the poster gave Paybill
- * 880100 and two bank accounts; v9 drops them ("Book online"), so no payment
- * details are published on the site.
+ * TikoHub. Stands and partner packages show the PAYBILL details instead.
  */
 const num = (n: number) => n.toLocaleString("en-US");
 type Pass = {
@@ -480,37 +484,25 @@ export const TICKET_CTA = `Grab a ticket — ${TICKET_PRICE}`;
  * TikoHub listing. Not selling: "Register" and the sign-up form.
  */
 /**
- * The direct route to TikoHub, added 12 December 2026 at ICL's request. It
- * is NOT the ticket button: "Register" (TICKET_ACTION) goes through the
- * sign-up form first so we capture the delegate, then sends them to
- * TikoHub. This one skips the form for people who would rather go straight
- * to the booking page. Always goes to TikoHub whatever TICKETING_OPEN says,
- * and is rendered only by <TikoHubBtn />.
+ * THE ticket button: "Pay now", straight to the TikoHub listing, whatever
+ * TICKETING_OPEN says. Until 15 December 2026 this was "Register" and went
+ * through a sign-up form first, with a second "Book on TikoHub" button beside
+ * it for people who wanted to skip the form. The form is gone, so there is
+ * one button. TIKOHUB_ACTION is kept as the same object for the older
+ * components/TikoHubBtn.tsx, which nothing renders any more.
  */
-export const TIKOHUB_ACTION = {
-  label: "Book on TikoHub",
+export const TICKET_ACTION = {
+  label: "Pay now",
   href: EVENT.ticketUrl,
+  internal: false,
 } as const;
+export const TIKOHUB_ACTION = TICKET_ACTION;
 
-export const TICKET_ACTION = TICKETING_OPEN
-  ? ({ label: TICKET_CTA, href: EVENT.ticketUrl, internal: false } as const)
-  : ({ label: "Register", href: "/#updates", internal: true } as const);
-
-/**
- * Where a stand or sponsorship "Book" button goes. Selling: the TikoHub
- * listing. Not selling: the enquiry form on the same page (the 2026 listing
- * must not take 2027 bookings), and the button says so.
- */
-export const BOOKING_ACTION = TICKETING_OPEN
-  ? ({ href: BOOKING_URL, book: "Book this booth", pay: "Book and pay online →" } as const)
-  : ({ href: "#enquire", book: "Enquire about this booth", pay: "Ask about a 2027 stand →" } as const);
-
-/** Shown above 2026 price lists while TICKETING_OPEN is false. */
-export const RATES_NOTE_2026 =
-  `These are the 2026 rates, shown for reference. 2027 terms will be confirmed once the date is fixed — send an enquiry and you will hear first. ${USD_NOTE}`;
+/** Label on the buttons that open the Paybill details for a stand or package. */
+export const PAY_NOW_LABEL = TICKET_ACTION.label;
 
 /** The nav bar's short form (the nav is the one place the full label does not fit). */
-export const NAV_CTA = TICKETING_OPEN ? "Get ticket" : "Register";
+export const NAV_CTA = TICKET_ACTION.label;
 
 /**
  * "KES 5,800" — always the early-bird price, whatever the date.
@@ -1550,10 +1542,10 @@ export const SUMMIT_STARTS = `${DATE_ISO}T${AGENDA_START}:00+03:00`;
 
 export const FAQ = [
   { q: `When is the Africa SME Summit ${NEXT_SUMMIT.year}?`, a: `${NEXT_SUMMIT.label}, at ${NEXT_SUMMIT.venue}, ${NEXT_SUMMIT.place}.${NEXT_SUMMIT.dateConfirmed ? "" : " The exact date is not set yet — it will be announced on this site and sent to everyone on the updates list."}` },
-  { q: "How do I book?", a: TICKETING_OPEN ? "Tickets are on sale now. Use the ticket button on any page." : `Register on this site, and you are sent straight on to TikoHub, our ticketing partner, to choose and pay for your pass. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPriceText(t)}`).join(", ")}. Non-Kenyans pay in USD and Kenyan residents in KES.` },
+  { q: "How do I book?", a: `Press Pay now on any page and you go straight to TikoHub, our ticketing partner, to choose and pay for your pass. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPriceText(t)}`).join(", ")}. Non-Kenyans pay in USD and Kenyan residents in KES. Exhibition stands and partnership packages are paid by M-Pesa Paybill: choose yours on the Exhibit or Partner page and the payment details appear.` },
   { q: `What is the ${NEXT_SUMMIT.year} summit for?`, a: NEXT_SUMMIT.purpose },
   { q: "What happened in 2026?", a: `The 2026 summit took place on ${DATE_LONG} at ${EVENT.venue}. The recap has the photographs, the award winners, what the speakers said and the six commitments made on the day.` },
-  { q: `Can I exhibit, sponsor or speak in ${NEXT_SUMMIT.year}?`, a: "Tell us. Stand, partnership and session enquiries are open now through the exhibit, partner and contact pages, and the team will confirm 2027 terms as the date is fixed." },
+  { q: `Can I exhibit, sponsor or speak in ${NEXT_SUMMIT.year}?`, a: "Yes. Stands and partnership packages are open now: choose yours on the exhibit or partner page and the payment details appear. To propose a session, use the contact page." },
 ] as const;
 
 /**
@@ -2330,9 +2322,10 @@ export const PARTNERSHIP_PROPOSAL_URL = "/partnership/africa-sme-summit-2026-par
  *
  * `cta` is the proposal's own button copy per tier, and it is not uniform
  * on purpose: Bronze/Silver/Gold are a direct booking ("Secure", "Claim a
- * track"), Platinum is not — the proposal calls it a negotiated enquiry,
- * not a checkout, so its button points at the enquiry form on this page
- * rather than BOOKING_URL. See the tier === "Platinum" check on /partner.
+ * track"), Platinum is not — the proposal calls it a negotiated enquiry.
+ * Since 15 December 2026 the buttons on /partner all read "Pay now" and show
+ * the PAYBILL details for the chosen tier, Platinum included, at ICL's
+ * request; `cta` is no longer shown on the page.
  *
  * MODEL CHANGED 5 October 2026. `includes` USED TO hold only what was
  * genuinely new at each tier, with /partner flattening every tier up to

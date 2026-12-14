@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EVENT, NEXT_SUMMIT, TICKETING_OPEN } from "@/lib/event";
+import { EVENT, NEXT_SUMMIT, TICKET_ACTION } from "@/lib/event";
 
 /**
  * One footer for every page, and the site's safety net: every page is
@@ -28,7 +28,7 @@ export default function SiteFooter() {
           <p className="eyebrow text-marigold mb-3">The summit</p>
           <ul className="space-y-1.5">
             {[["2026 recap", "/2026"], ["Speakers", "/speakers"], ["Tracks", "/tracks"],
-              ["SMEs", "/network"], [TICKETING_OPEN ? "Tickets" : "Register", TICKETING_OPEN ? EVENT.ticketUrl : "/#updates"], ["Questions", "/#faq"]].map(([l, h]) => (
+              ["SMEs", "/network"], [TICKET_ACTION.label, TICKET_ACTION.href], ["Questions", "/#faq"]].map(([l, h]) => (
               <li key={h}><Link href={h} className="hover:text-white transition-colors">{l}</Link></li>
             ))}
           </ul>

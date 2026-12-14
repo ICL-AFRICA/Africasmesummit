@@ -3,10 +3,9 @@ import { TICKET_ACTION } from "@/lib/event";
 
 /**
  * THE ticket button. Every page footer, hero and menu renders this instead of
- * a hand-written <Btn href={EVENT.ticketUrl}>, so the TICKETING_OPEN switch in
- * lib/event.ts changes them all at once: "Get a ticket — KES …" to TikoHub
- * while tickets are on sale, "Register" to the sign-up form on the
- * homepage while they are not.
+ * a hand-written <Btn href={EVENT.ticketUrl}>. It reads "Pay now" and goes
+ * straight to TikoHub (TICKET_ACTION in lib/event.ts). There is no sign-up
+ * step any more (removed 15 December 2026).
  */
 export default function TicketBtn({
   tone,

@@ -5,9 +5,10 @@ import Reveal from "@/components/Reveal";
 import EnquiryForm from "@/components/EnquiryForm";
 import Btn from "@/components/Btn";
 import TicketBtn from "@/components/TicketBtn";
+import PayDialog from "@/components/PayDialog";
 import {
   EVENT, SPONSOR_TIERS, SIGNATURE_OPPORTUNITIES, PARTNER_PRINT_LABEL,
-  DATE_LONG, BOOKING_ACTION, TICKETING_OPEN, BROCHURE_URL, PARTNERSHIP_PROPOSAL_URL,
+  DATE_LONG, BROCHURE_URL, PARTNERSHIP_PROPOSAL_URL,
   usdFromKes, USD_NOTE,
 } from "@/lib/event";
 
@@ -110,12 +111,12 @@ export default function Partner() {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={t.tier === "Platinum" ? "#enquire" : BOOKING_ACTION.href}
-                    className="btn-navy rounded-lg mt-7 inline-flex justify-center px-5 py-3 text-[16px] font-medium"
-                  >
-                    {TICKETING_OPEN || t.tier === "Platinum" ? t.cta : "Enquire"}
-                  </a>
+                  <PayDialog
+                    item={`${t.tier} — ${t.title}`}
+                    amount={t.price}
+                    currency={t.currency}
+                    className="btn-navy rounded-lg mt-7 inline-flex w-full justify-center px-5 py-3 text-[16px] font-medium"
+                  />
                 </Reveal>
               );
             })}
@@ -135,8 +136,9 @@ export default function Partner() {
 
           <div className="mt-10 flex flex-col items-center gap-4 text-center">
             <p className="text-[16px] text-white max-w-xl">
-              Packages are bookable directly. If you need something shaped differently,
-              tell us who you are trying to reach and we will come back with a proposal.
+              Packages are paid by M-Pesa Paybill: press Pay now on a package to see the payment
+              details. If you need something shaped differently, tell us who you are trying to
+              reach and we will come back with a proposal.
             </p>
             {/* Pure CSS hover preview — no JS, so it costs nothing on a page
                 that otherwise ships none. The thumbnail is a 336px WebP
