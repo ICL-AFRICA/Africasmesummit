@@ -54,10 +54,12 @@ export default function PaybillDetails({
         <li>Enter the amount, then your M-Pesa PIN, and send.</li>
       </ol>
 
-      <p className="mt-5 text-[16px]">
-        When you enter the business number, M-Pesa shows the name{" "}
-        <strong className="font-semibold">{PAYBILL.name}</strong>. If it shows a different name, stop and do not pay.
-      </p>
+      {PAYBILL.name && (
+        <p className="mt-5 text-[16px]">
+          When you enter the business number, M-Pesa shows the name{" "}
+          <strong className="font-semibold">{PAYBILL.name}</strong>. If it shows a different name, stop and do not pay.
+        </p>
+      )}
 
       {PAYBILL.isPlaceholder && (
         <p className={`mt-5 border-l-4 border-marigold pl-4 text-[16px] font-medium`}>

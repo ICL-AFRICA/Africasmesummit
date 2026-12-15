@@ -198,17 +198,24 @@ export const TICKETING_OPEN = false;
  * fixed ones in STAND_OPTIONS and SPONSOR_TIERS, so the amount is always
  * that price in KES, and the account number is the same for everyone.
  *
- * !! PLACEHOLDER DIGITS. `number` and `account` below are NOT real. Replace
- * both with ICL's real Paybill and account number, and check `name` matches
- * what M-Pesa shows when the Paybill is typed in, BEFORE this goes live.
- * `isPlaceholder` makes the page say so out loud while it is true; set it to
- * false when the real numbers are in.
+ * SOURCE OF THE NUMBERS: "Africa SME Summit 2027 Booking Poster v8" (received
+ * 1 December 2026), which prints "PAYBILL 880100" with a KES account
+ * 6766730016 and a USD account 6443250384. M-Pesa pays in shillings, so the
+ * KES account is the one used here; the USD account is deliberately not on the
+ * site. Poster v9 and the approved flier dropped these details ("Book
+ * online"), so confirm with ICL's finance team that they are still current.
+ *
+ * `name` is the business name M-Pesa shows when the Paybill is typed in. It
+ * is empty because nobody has confirmed it; while it is empty the page does
+ * not mention a name. Fill it in once checked, so payers can verify it.
+ * `isPlaceholder` makes the page warn visitors off paying; it is false now
+ * that real numbers are in.
  */
 export const PAYBILL = {
-  number: "000000",
-  account: "0000000000",
-  name: "I Choose Life Africa",
-  isPlaceholder: true,
+  number: "880100",
+  account: "6766730016",
+  name: "",
+  isPlaceholder: false,
 } as const;
 
 /**
