@@ -39,8 +39,9 @@ export const EVENT = {
   /* TikoHub, chosen 8 December 2026: the 2027 event's listing. Every "Pay now"
      button on the site goes straight here (TICKET_ACTION). There is no
      registration step on the site any more: removed 15 December 2026 at ICL's
-     request. Stands and partnership packages are not on TikoHub (the listing
-     has no stand or sponsorship options); they are paid by M-Pesa Paybill,
+     request. Exhibition stands are sold on TikoHub too (added to the listing
+     on 16 December 2026), so /exhibit's "Pay now" goes here as well.
+     Partnership packages are not on TikoHub; they are paid by M-Pesa Paybill,
      see PAYBILL. */
   ticketUrl: "https://tikohub.com/events/africa-sme-summit-2027",
   /* ONE email address for the whole site. Everything that invites a reply
@@ -191,12 +192,13 @@ export const TICKETING_OPEN = false;
 
 
 /**
- * How stands and partnership packages are paid: M-Pesa Paybill. Added
- * 15 December 2026 at ICL's request. Choosing a stand on /exhibit or a package
- * on /partner shows these details (components/PayDialog.tsx and
- * components/PaybillDetails.tsx); there is no booking form. Prices are the
- * fixed ones in STAND_OPTIONS and SPONSOR_TIERS, so the amount is always
- * that price in KES, and the account number is the same for everyone.
+ * How partnership packages are paid: M-Pesa Paybill. Added 15 December 2026
+ * at ICL's request. Choosing a package on /partner shows these details
+ * (components/PayDialog.tsx and components/PaybillDetails.tsx); there is no
+ * booking form. Exhibition stands were on Paybill for a day and moved to
+ * TikoHub on 16 December 2026. Prices are the fixed ones in SPONSOR_TIERS, so
+ * the amount is always that price in KES, and the account number is the same
+ * for everyone.
  *
  * SOURCE OF THE NUMBERS: "Africa SME Summit 2027 Booking Poster v8" (received
  * 1 December 2026), which prints "PAYBILL 880100" with a KES account
@@ -505,7 +507,7 @@ export const TICKET_ACTION = {
 } as const;
 export const TIKOHUB_ACTION = TICKET_ACTION;
 
-/** Label on the buttons that open the Paybill details for a stand or package. */
+/** Label on the buttons that open the Paybill details for a partner package. */
 export const PAY_NOW_LABEL = TICKET_ACTION.label;
 
 /** The nav bar's short form (the nav is the one place the full label does not fit). */
@@ -1605,10 +1607,10 @@ export const SUMMIT_STARTS = `${DATE_ISO}T${AGENDA_START}:00+03:00`;
 
 export const FAQ = [
   { q: `When is the Africa SME Summit ${NEXT_SUMMIT.year}?`, a: `${NEXT_SUMMIT.label}, at ${NEXT_SUMMIT.venue}, ${NEXT_SUMMIT.place}.${NEXT_SUMMIT.dateConfirmed ? "" : " The exact date is not set yet — it will be announced on this site and sent to everyone on the updates list."}` },
-  { q: "How do I book?", a: `Press Pay now on any page and you go straight to TikoHub, our ticketing partner, to choose and pay for your pass. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPriceText(t)}`).join(", ")}. Non-Kenyans pay in USD and Kenyan residents in KES. Exhibition stands and partnership packages are paid by M-Pesa Paybill: choose yours on the Exhibit or Partner page and the payment details appear.` },
+  { q: "How do I book?", a: `Press Pay now on any page and you go straight to TikoHub, our ticketing partner, to choose and pay for your pass. The 2027 passes are ${TICKETS_2027.map((t) => `${t.tier} ${passPriceText(t)}`).join(", ")}. Non-Kenyans pay in USD and Kenyan residents in KES. Exhibition stands are booked and paid on TikoHub too: press Pay now on the Exhibit page. Partnership packages are paid by M-Pesa Paybill: choose yours on the Partner page and the payment details appear.` },
   { q: `What is the ${NEXT_SUMMIT.year} summit for?`, a: NEXT_SUMMIT.purpose },
   { q: "What happened in 2026?", a: `The 2026 summit took place on ${DATE_LONG} at ${EVENT.venue}. The recap has the photographs, the award winners, what the speakers said and the six commitments made on the day.` },
-  { q: `Can I exhibit, sponsor or speak in ${NEXT_SUMMIT.year}?`, a: "Yes. Stands and partnership packages are open now: choose yours on the exhibit or partner page and the payment details appear. To propose a session, use the contact page." },
+  { q: `Can I exhibit, sponsor or speak in ${NEXT_SUMMIT.year}?`, a: "Yes. Stands and partnership packages are open now: pay for a stand on TikoHub from the exhibit page, or choose a partnership package on the partner page and the payment details appear. To propose a session, use the contact page." },
 ] as const;
 
 /**

@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import FloorPicker from "@/components/FloorPicker";
-import PaybillDetails from "@/components/PaybillDetails";
-import { FLOOR_PLAN, STAND_OPTIONS, usdFromKes } from "@/lib/event";
+import { FLOOR_PLAN, STAND_OPTIONS, TICKET_ACTION, usdFromKes } from "@/lib/event";
 
 type Spot = { readonly id: string; readonly kind: string };
 
@@ -14,10 +13,12 @@ type Spot = { readonly id: string; readonly kind: string };
  * the plan has to reach the panel below it, and the page itself is a server
  * component. Everything else on this page stays static.
  *
- * Until 15 December 2026 this ended in an enquiry form. Now choosing a stand
- * shows how to pay for it (PAYBILL in lib/event.ts); there is no form. Paying
- * does not need a stand chosen here to be reserved by anyone but the payer:
- * stands are allocated in the order they are paid for.
+ * Until 15 December 2026 this ended in an enquiry form. Then, for a day, it
+ * showed the Paybill details. From 16 December 2026 TikoHub sells the stands
+ * (ICL put the exhibition prices on the listing), so choosing a stand shows
+ * its price and a "Pay now" button to TikoHub, the same button as the pass
+ * buttons. The stand picked here is not carried to TikoHub: stands are
+ * allocated in the order they are paid for.
  */
 export default function StandBooking() {
   const [selected, setSelected] = useState("");
@@ -38,17 +39,23 @@ export default function StandBooking() {
       >
         {spot && stand ? (
           <>
-            <PaybillDetails
-              tone="dark"
-              item={`${spot.id} — ${stand.name}`}
-              amount={stand.price}
-              currency={stand.currency}
-            />
-            <p className="mt-5 text-[16px] text-white">About {usdFromKes(stand.price)}.</p>
+            <p className="h-sm text-white text-xl">
+              {spot.id} — {stand.name}
+            </p>
+            <p className="lede mt-2 text-[16px] text-white">
+              {stand.currency} {stand.price} (about {usdFromKes(stand.price)}). Press Pay now to book and pay for the{" "}
+              {stand.name} on TikoHub, our ticketing partner.
+            </p>
+            <a
+              href={TICKET_ACTION.href}
+              className="btn-gold mt-5 inline-flex rounded-lg px-6 py-3.5 text-[16px] font-medium"
+            >
+              {TICKET_ACTION.label}<span className="sr-only"> for stand {spot.id} on TikoHub</span>
+            </a>
           </>
         ) : (
           <p className="lede text-[16px] text-white">
-            No stand chosen yet. Pick one off the plan to see how to pay for it.
+            No stand chosen yet. Pick one off the plan, then press Pay now to book it on TikoHub.
           </p>
         )}
       </div>

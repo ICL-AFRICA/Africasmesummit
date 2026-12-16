@@ -4,8 +4,7 @@ import Reveal from "@/components/Reveal";
 import StandBooking from "@/components/StandBooking";
 import Btn from "@/components/Btn";
 import TicketBtn from "@/components/TicketBtn";
-import PayDialog from "@/components/PayDialog";
-import { EVENT, STAND_OPTIONS, FLOOR_PLAN, DATE_LONG, USD_NOTE, usdFromKes } from "@/lib/event";
+import { EVENT, STAND_OPTIONS, FLOOR_PLAN, DATE_LONG, USD_NOTE, TICKET_ACTION, usdFromKes } from "@/lib/event";
 
 export const metadata: Metadata = {
   title: `Book a stand — ${EVENT.name} ${EVENT.year}`,
@@ -53,18 +52,18 @@ export default function Exhibit() {
                     </li>
                   ))}
                 </ul>
-                <PayDialog
-                  item={s.name}
-                  amount={s.price}
-                  currency={s.currency}
+                <a
+                  href={TICKET_ACTION.href}
                   className={`rounded-lg mt-8 inline-flex justify-center px-6 py-3.5 text-[16px] font-medium ${
                     i === 0 ? "btn-gold" : "btn-glass"}`}
-                />
+                >
+                  {TICKET_ACTION.label}<span className="sr-only"> for the {s.name} on TikoHub</span>
+                </a>
               </Reveal>
             ))}
           </div>
           <p className="mt-6 text-[16px] text-white">
-            Stands are paid by M-Pesa Paybill and allocated in the order they are paid for. Press Pay now on a stand to see the payment details. {USD_NOTE}
+            Stands are booked and paid on TikoHub, our ticketing partner, and allocated in the order they are paid for. Press Pay now on a stand to go there. {USD_NOTE}
           </p>
         </div>
       </section>
@@ -79,7 +78,7 @@ export default function Exhibit() {
             <h2 className="h-lg text-white text-3xl sm:text-4xl">Choose your spot in the hall</h2>
             <p className="lede mt-5 text-white text-[17px] max-w-2xl">
               {totalStands} stands in {FLOOR_PLAN[0].name}. Pick the one you want
-              on the plan and the payment details appear below. Stands are
+              on the plan, then press Pay now to book it on TikoHub. Stands are
               allocated in the order they are paid for.
             </p>
           </Reveal>
